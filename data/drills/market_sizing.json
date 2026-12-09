@@ -1,0 +1,329 @@
+[
+  {
+    "id": "ms-taiwan-hand-shaken-drinks",
+    "question": {
+      "zh": "台灣一年賣出多少杯手搖飲（包含珍珠奶茶）？",
+      "en": "How many cups of hand-shaken tea drinks (including bubble tea) are sold in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M; people who drink hand-shaken drinks (roughly ages 10–65) ≈ 70% → 23.4M × 0.7 ≈ 16.4M drinkers",
+      "Segment by frequency: heavy 25% at 3 cups/week, medium 40% at 1 cup/week, light 35% at 1 cup/month (≈ 0.23/week)",
+      "Weighted average = 0.25 × 3 + 0.40 × 1 + 0.35 × 0.23 ≈ 0.75 + 0.40 + 0.08 ≈ 1.23 cups/week",
+      "Annual cups = 16.4M × 1.23 × 52 ≈ 1.05B",
+      "Pearl milk tea / bubble tea ≈ one third of cups → ≈ 350M cups"
+    ],
+    "keyAssumptions": [
+      "70% of the population drinks hand-shaken drinks at least occasionally",
+      "Frequency mix 25% heavy / 40% medium / 35% light",
+      "Bubble tea (with tapioca pearls) ≈ 1/3 of all hand-shaken cups"
+    ],
+    "referenceEstimate": "≈ 1.0 billion cups a year of hand-shaken drinks, of which ≈ 350 million are bubble tea",
+    "sanityCheck": "Supply side: ≈ 25,000 drink shops × ≈ 115 cups a day × 365 ≈ 1.05B cups. Per resident ≈ 45 cups a year, a little under one a week, which feels right for Taiwan."
+  },
+  {
+    "id": "ms-taipei-dentists",
+    "question": {
+      "zh": "台北市大約有多少位牙醫師？",
+      "en": "How many dentists are there in Taipei City?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Demand: Taipei City residents ≈ 2.5M; add ≈ 15% for commuters and New Taipei residents who see dentists in Taipei → 2.5M × 1.15 ≈ 2.9M people served",
+      "Dental visits per person per year ≈ 2.2 (check-ups and cleaning about twice a year for many, plus treatment visits) → 2.875M × 2.2 ≈ 6.3M visits",
+      "Supply per dentist: ≈ 10 patients a day × ≈ 230 working days ≈ 2,300 visits a year",
+      "Dentists needed = 6.3M ÷ 2,300 ≈ 2,750"
+    ],
+    "keyAssumptions": [
+      "≈ 15% net inflow of patients from outside the city",
+      "≈ 2.2 dental visits per person per year",
+      "≈ 10 patients per dentist per day, 230 working days"
+    ],
+    "referenceEstimate": "≈ 2,750 dentists (range 2,500–3,000)",
+    "sanityCheck": "Taiwan has roughly 15,000–16,000 dentists for 23.4M people (≈ 1 per 1,500). Taipei has a much higher clinic density, around 1 per 900 residents → 2.5M ÷ 900 ≈ 2,800. Consistent."
+  },
+  {
+    "id": "ms-taiwan-cvs-coffee-revenue",
+    "question": {
+      "zh": "台灣便利商店一年的現煮咖啡營收大約多少？",
+      "en": "What is the annual revenue from freshly brewed coffee at Taiwan's convenience stores?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Taiwan has ≈ 13,500 convenience stores, almost all selling fresh coffee",
+      "Average store sells ≈ 100 cups a day (busy urban stores 200+, rural stores ≈ 40)",
+      "Annual cups = 13,500 × 100 × 365 ≈ 490M",
+      "Average price ≈ NT$50 (Americano ≈ NT$45, lattes NT$55–65, frequent 'second cup' promotions)",
+      "Revenue ≈ 490M × NT$50 ≈ NT$24.6B"
+    ],
+    "keyAssumptions": [
+      "≈ 13,500 convenience stores",
+      "≈ 100 cups per store per day on average",
+      "≈ NT$50 average realized price after promotions"
+    ],
+    "referenceEstimate": "≈ NT$25 billion a year (≈ 490 million cups)",
+    "sanityCheck": "Demand side: ≈ 14M adult coffee drinkers × ≈ 0.7 convenience-store cups a week × 52 ≈ 510M cups, close to the supply-side 490M."
+  },
+  {
+    "id": "ms-taiwan-scooter-tires",
+    "question": {
+      "zh": "台灣一年賣出多少條機車輪胎？",
+      "en": "How many scooter tires are sold in Taiwan each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Registered scooters ≈ 14M; actively ridden ≈ 11M",
+      "Average riding ≈ 5,000 km a year",
+      "Tire life: rear ≈ 12,000 km, front ≈ 20,000 km → replacements per scooter per year = 5,000/12,000 + 5,000/20,000 ≈ 0.42 + 0.25 ≈ 0.67",
+      "Replacement tires = 11M × 0.67 ≈ 7.3M",
+      "Original-equipment tires on new scooters: ≈ 800k new scooters × 2 = 1.6M",
+      "Total ≈ 7.3M + 1.6M ≈ 8.9M"
+    ],
+    "keyAssumptions": [
+      "≈ 11M scooters actively used",
+      "≈ 5,000 km per scooter per year",
+      "Rear tire lasts ≈ 12,000 km, front ≈ 20,000 km",
+      "≈ 800k new scooters sold a year"
+    ],
+    "referenceEstimate": "≈ 9 million scooter tires a year (≈ 7.3M replacement + ≈ 1.6M on new scooters)",
+    "sanityCheck": "Retail check: roughly 10,000 scooter shops that sell tires × ≈ 3 tires a day × 300 days ≈ 9M. Consistent."
+  },
+  {
+    "id": "ms-taiwan-wedding-banquets",
+    "question": {
+      "zh": "台灣一年有多少場婚宴？婚宴市場規模大約多少？",
+      "en": "How many wedding banquets are held in Taiwan each year, and how large is the wedding-banquet market?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Marriages in Taiwan ≈ 125k a year",
+      "≈ 80% hold a banquet → ≈ 100k couples",
+      "Many hold more than one banquet (engagement banquet, separate banquets in each family's hometown) → ≈ 1.4 banquets per couple → ≈ 140k banquets",
+      "Average banquet ≈ 22 tables × NT$14,000 per table (10 guests) ≈ NT$308k",
+      "Market ≈ 140k × NT$308k ≈ NT$43B"
+    ],
+    "keyAssumptions": [
+      "≈ 125k marriages a year, 80% with a banquet",
+      "≈ 1.4 banquets per couple",
+      "≈ 22 tables at ≈ NT$14,000 each"
+    ],
+    "referenceEstimate": "≈ 140,000 banquets and ≈ NT$43 billion a year (food and venue only)",
+    "sanityCheck": "Per marriage ≈ NT$345k of banquet spend (43B ÷ 125k), largely offset by red-envelope gifts, consistent with typical Taiwanese wedding budgets. Supply side: ≈ 1,000 banquet venues × ≈ 140 banquets a year ≈ 140k."
+  },
+  {
+    "id": "ms-taiwan-high-school-cram-schools",
+    "question": {
+      "zh": "台灣高中生補習班市場一年營收大約多少？",
+      "en": "What is the annual revenue of cram schools serving senior-high-school students in Taiwan?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Senior high and vocational students: ≈ 190k per grade × 3 grades ≈ 570k",
+      "Participation ≈ 50% (higher in grade 12 before university entrance exams) → ≈ 285k students",
+      "Average spend ≈ NT$5,000 a month × 10 months ≈ NT$50k a year (mix of group classes at NT$3–4k a month and pricier 1-on-1 or online courses)",
+      "Revenue ≈ 285k × NT$50k ≈ NT$14B"
+    ],
+    "keyAssumptions": [
+      "≈ 190k students per grade (low-birth-rate cohorts)",
+      "≈ 50% attend cram school",
+      "≈ NT$50k average annual spend per attending student"
+    ],
+    "referenceEstimate": "≈ NT$14 billion a year",
+    "sanityCheck": "Supply side: ≈ 1,500 cram schools focused on senior-high students × ≈ 190 students × NT$50k ≈ NT$14B. NT$50k a year is about 4% of a typical household's annual income, plausible for families prioritizing exams."
+  },
+  {
+    "id": "ms-taiwan-umbrellas",
+    "question": {
+      "zh": "台灣一年賣出多少把雨傘？",
+      "en": "How many umbrellas are sold in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M; excluding young children and some elderly → ≈ 20M umbrella users",
+      "Purchases per user per year: planned replacement (broken or lost) ≈ 0.5 + emergency purchases at convenience stores ≈ 0.3 → ≈ 0.8",
+      "Consumer purchases ≈ 20M × 0.8 ≈ 16M",
+      "Corporate and promotional umbrellas ≈ 2M",
+      "Total ≈ 18M"
+    ],
+    "keyAssumptions": [
+      "≈ 20M people use umbrellas",
+      "≈ 0.8 umbrellas bought per user per year in a rainy, typhoon-prone climate",
+      "≈ 2M promotional umbrellas"
+    ],
+    "referenceEstimate": "≈ 18 million umbrellas a year",
+    "sanityCheck": "≈ 0.8 per resident per year, i.e. one every 15 months or so. Given frequent rain, sun use in summer and how often umbrellas are left on trains and in shops, this feels right."
+  },
+  {
+    "id": "ms-taiwan-pet-food",
+    "question": {
+      "zh": "台灣寵物食品市場一年大約多少錢？",
+      "en": "How large is Taiwan's pet food market in a year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Pet dogs ≈ 1.4M, pet cats ≈ 1.5M (cats now slightly outnumber dogs)",
+      "Monthly food spend: dogs ≈ NT$700 (mostly small breeds), cats ≈ NT$600 (dry plus wet food)",
+      "Dogs: 1.4M × 700 × 12 ≈ NT$11.8B",
+      "Cats: 1.5M × 600 × 12 ≈ NT$10.8B",
+      "Total ≈ NT$22.6B"
+    ],
+    "keyAssumptions": [
+      "≈ 1.4M dogs and ≈ 1.5M cats kept as pets",
+      "≈ NT$700 a month per dog and NT$600 per cat on food",
+      "Treats included in the monthly spend"
+    ],
+    "referenceEstimate": "≈ NT$23 billion a year",
+    "sanityCheck": "Per pet-owning household (≈ 2.2M) ≈ NT$10k a year, about NT$850 a month, reasonable. If food is ≈ 40% of total pet spending, the pet economy would be ≈ NT$55B, a plausible order of magnitude."
+  },
+  {
+    "id": "ms-taiwan-bento-boxes",
+    "question": {
+      "zh": "台灣一年賣出多少個便當？",
+      "en": "How many bento boxes are sold in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Working population ≈ 11.5M; on a workday ≈ 70% buy lunch outside → ≈ 8M people",
+      "Bento share of bought lunches ≈ 35% → 8.05M × 0.35 ≈ 2.8M bentos a day",
+      "× 250 workdays ≈ 700M bentos from workers' lunches",
+      "Students, retirees, dinners and weekends add ≈ 50% → ≈ 1.05B bentos a year"
+    ],
+    "keyAssumptions": [
+      "70% of workers buy lunch on workdays",
+      "Bento is ≈ 35% of those lunches (vs noodles, convenience-store meals, buffets)",
+      "Non-work-lunch occasions add ≈ 50%"
+    ],
+    "referenceEstimate": "≈ 1 billion bento boxes a year",
+    "sanityCheck": "Supply side: ≈ 20,000 bento shops × 80 a day × 310 days ≈ 500M, plus ≈ 13,500 convenience stores × 80 a day × 365 ≈ 400M → ≈ 0.9B. Same order of magnitude."
+  },
+  {
+    "id": "ms-taiwan-gym-market",
+    "question": {
+      "zh": "台灣健身房市場一年營收大約多少？",
+      "en": "What is the annual revenue of Taiwan's gym and fitness-club market?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Adults aged 18–64 ≈ 15.8M",
+      "Gym membership penetration ≈ 6% → ≈ 950k members",
+      "Average membership fee ≈ NT$1,200 a month → 0.948M × 1,200 × 12 ≈ NT$13.7B",
+      "Personal training and other services add ≈ 40% → ≈ NT$5.5B",
+      "Total ≈ NT$19B"
+    ],
+    "keyAssumptions": [
+      "≈ 6% of adults hold a gym membership",
+      "≈ NT$1,200 average monthly fee (budget 24-hour gyms ≈ NT$800, premium clubs NT$2,500+)",
+      "Personal training ≈ 40% on top of membership revenue"
+    ],
+    "referenceEstimate": "≈ NT$19 billion a year (≈ 950k members)",
+    "sanityCheck": "Supply side: ≈ 600 sizeable gyms × ≈ 1,600 members each ≈ 960k members. 6% penetration is well below mature markets such as the US (around 20%), consistent with a growing market."
+  },
+  {
+    "id": "ms-taiwan-pineapple-cakes",
+    "question": {
+      "zh": "台灣一年賣出多少顆鳳梨酥？市場規模多大？",
+      "en": "How many pineapple cakes are sold in Taiwan each year, and what is the market worth?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Segment by occasion: inbound tourists, domestic gifting, corporate gifts, self-consumption",
+      "Tourists: ≈ 8M visitor arrivals × 50% buy × 2 boxes × 10 pieces ≈ 80M pieces",
+      "Domestic gifting: ≈ 9M households × 1.5 boxes a year (Mid-Autumn, Lunar New Year, visits) × 10 pieces ≈ 135M pieces",
+      "Corporate gifts ≈ 30M pieces; self-consumption ≈ 25M pieces",
+      "Total ≈ 270M pieces × average ≈ NT$35 per piece ≈ NT$9.5B"
+    ],
+    "keyAssumptions": [
+      "≈ 8M visitor arrivals, half buying ≈ 2 boxes",
+      "≈ 1.5 gift boxes per household per year",
+      "≈ 10 pieces per box, ≈ NT$35 average price per piece (mass-market ≈ NT$20, premium brands NT$50+)"
+    ],
+    "referenceEstimate": "≈ 270 million pieces, ≈ NT$9–10 billion a year",
+    "sanityCheck": "Residents (excluding tourists) ≈ 190M pieces ÷ 23.4M ≈ 8 pieces each, about one box per person per year; tourists average ≈ 10 pieces each, consistent with pineapple cake being Taiwan's signature souvenir."
+  },
+  {
+    "id": "ms-taiwan-food-delivery-gmv",
+    "question": {
+      "zh": "台灣外送平台一年的 GMV（總交易額）大約多少？",
+      "en": "What is the annual GMV (gross merchandise value) of food-delivery platforms in Taiwan?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Smartphone users aged 15–64 in urban and suburban areas ≈ 16M",
+      "Monthly active food-delivery users ≈ 40% → ≈ 6.4M",
+      "Orders per active user per month ≈ 3.5 → 6.4M × 3.5 ≈ 22.4M orders a month ≈ 270M a year",
+      "Average order value ≈ NT$350",
+      "GMV ≈ 268.8M × NT$350 ≈ NT$94B"
+    ],
+    "keyAssumptions": [
+      "≈ 40% of urban/suburban working-age smartphone users order at least monthly",
+      "≈ 3.5 orders per active user per month",
+      "≈ NT$350 average order value including grocery delivery"
+    ],
+    "referenceEstimate": "≈ NT$95 billion a year in GMV (≈ 270 million orders)",
+    "sanityCheck": "Supply side: 270M orders ≈ 740k a day; ≈ 120k active riders × ≈ 6 orders each ≈ 720k a day. Consistent."
+  },
+  {
+    "id": "ms-global-smartphones",
+    "question": {
+      "zh": "全球一年賣出多少支新智慧型手機？",
+      "en": "How many new smartphones are sold worldwide each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "World population ≈ 8.1B; people aged 10+ ≈ 6.8B",
+      "Smartphone penetration ≈ 70% → ≈ 4.8B users",
+      "Average replacement cycle ≈ 3.5 years → 4.76B ÷ 3.5 ≈ 1.36B replacements",
+      "≈ 15% of replacements are second-hand or refurbished → new ≈ 1.16B",
+      "First-time smartphone users ≈ 50M → total ≈ 1.2B new smartphones"
+    ],
+    "keyAssumptions": [
+      "≈ 70% of people aged 10+ use a smartphone",
+      "≈ 3.5-year replacement cycle",
+      "≈ 15% of replacements are used devices"
+    ],
+    "referenceEstimate": "≈ 1.2 billion new smartphones a year",
+    "sanityCheck": "Market trackers have reported global shipments of roughly 1.2B units a year recently; the largest vendors ship around 200–250M each and the top five hold roughly 70% of the market, which also implies ≈ 1.2B."
+  },
+  {
+    "id": "ms-global-daily-flights",
+    "question": {
+      "zh": "全球每天大約有多少架次商業客運航班？",
+      "en": "How many commercial passenger flights take off around the world each day?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Commercial passenger aircraft in service ≈ 25,000 (incl. regional jets and turboprops)",
+      "≈ 90% active on a given day → ≈ 22,500 aircraft",
+      "Average flights per active aircraft per day ≈ 4.3 (narrow-bodies ≈ 5, wide-bodies ≈ 2, regional ≈ 6)",
+      "Flights ≈ 22,500 × 4.3 ≈ 97k a day ≈ 100k",
+      "Per year ≈ 100k × 365 ≈ 35M flights"
+    ],
+    "keyAssumptions": [
+      "≈ 25,000 passenger aircraft in the global fleet",
+      "≈ 90% daily utilization of the fleet",
+      "≈ 4.3 sectors per aircraft per day on average"
+    ],
+    "referenceEstimate": "≈ 100,000 commercial flights a day (≈ 35 million a year)",
+    "sanityCheck": "Passenger check: ≈ 4.7B passenger trips a year ÷ 365 ≈ 13M a day ÷ ≈ 130 passengers per flight ≈ 100k flights a day."
+  },
+  {
+    "id": "ms-global-coffee-cups",
+    "question": {
+      "zh": "全世界每天喝掉多少杯咖啡？",
+      "en": "How many cups of coffee are consumed in the world each day?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "World population ≈ 8.1B; adults (15+) ≈ 6.2B",
+      "Coffee drinkers ≈ 35% of adults (high in Europe and the Americas, low in much of Asia and Africa) → ≈ 2.2B",
+      "Average ≈ 1.0 cup a day per drinker (Nordic drinkers 3–4, occasional drinkers under 0.5)",
+      "≈ 2.2B cups a day → ≈ 800B cups a year"
+    ],
+    "keyAssumptions": [
+      "≈ 35% of adults drink coffee",
+      "≈ 1 cup per drinker per day on average"
+    ],
+    "referenceEstimate": "≈ 2.2 billion cups a day (≈ 800 billion a year)",
+    "sanityCheck": "Supply side: world production ≈ 170M 60-kg bags ≈ 10B kg; at ≈ 10 g per cup that is ≈ 1 trillion cups a year. The gap to 800B is plausibly waste, stronger brews and non-beverage use, so the order of magnitude holds."
+  }
+]

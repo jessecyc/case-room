@@ -1,0 +1,479 @@
+{
+  "id": "diabetes-drug-launch-pricing",
+  "version": 1,
+  "title": {
+    "zh": "新一代週打型糖尿病藥：上市定價與健保給付策略",
+    "en": "Once-Weekly Diabetes Drug: Launch Pricing under National Health Insurance"
+  },
+  "summary": {
+    "zh": "一家中型亞洲藥廠準備在台灣上市一款每週注射一次的 GLP-1 糖尿病新藥，必須在健保給付規則與預算壓力下決定價格與給付範圍。",
+    "en": "A mid-size Asian pharma company is about to launch a once-weekly GLP-1 diabetes drug in Taiwan and must set its price and access strategy under National Health Insurance rules and budget pressure."
+  },
+  "industry": "Pharmaceuticals / Healthcare",
+  "caseType": "pricing",
+  "formats": [
+    "candidate_led",
+    "interviewer_led"
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 35,
+  "firmFit": [
+    "lek",
+    "zs",
+    "bcg",
+    "mckinsey"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Norvale Pharma, is a mid-size Asian pharmaceutical company about to launch NV-301, a once-weekly injectable GLP-1 drug for type 2 diabetes, in Taiwan. In its Phase III trial, NV-301 lowered blood sugar and weight more than the market-leading weekly injection, with fewer side effects. In Taiwan almost every patient is covered by National Health Insurance, which decides both the reimbursed price and which patients qualify. Norvale's finance team proposes a cost-plus price, marketing wants a premium, and the country manager is worried about NHI's budget. What price and market-access strategy should Norvale pursue?",
+  "promptZh": "我們的客戶 Norvale Pharma 是一家中型的亞洲藥廠，準備在台灣上市 NV-301——一款每週注射一次的 GLP-1 第二型糖尿病新藥。三期臨床試驗顯示，它的降血糖和減重效果都優於目前市占第一的週打針劑，副作用也比較少。在台灣，幾乎所有病人都由健保給付，而健保署同時決定給付價格和哪些病人符合給付條件。Norvale 的財務團隊主張用 cost-plus 定價，行銷團隊想走 premium pricing，台灣區總經理則擔心健保的預算衝擊（budget impact）。Norvale 應該採取什麼樣的定價和 market access 策略？",
+  "objective": "Maximize NV-301's annual contribution in Taiwan at peak (year 5) while securing NHI reimbursement and protecting the price reference used by other Asian markets.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metric",
+      "answer": "Maximize peak-year (year 5) contribution in Taiwan, defined as net revenue minus cost of goods and launch field-force costs. Secondary goal: don't undermine prices in other Asian markets that reference Taiwan."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "Taiwan FDA approval is expected in Q2 2027, and the NHI listing decision usually comes 6–12 months after submission. The pricing proposal goes in with the reimbursement dossier in 3 months."
+    },
+    {
+      "topic": "How NHI sets prices (simplified for this case)",
+      "answer": "NHI classifies each new drug against an existing comparator. A drug with a clinically significant improvement, as NV-301 is expected to be, can get up to a 15% premium over the comparator's price. NHI also sets the reimbursement criteria (which patients qualify), scrutinizes the 5-year budget impact, and can sign confidential price-volume agreements (managed entry agreements)."
+    },
+    {
+      "topic": "Product and clinical data",
+      "answer": "Once-weekly pre-filled pen, about 52 pens per patient-year. In the head-to-head trial vs. the incumbent weekly GLP-1, HbA1c fell 1.8 points vs. 1.4, weight fell 6 kg vs. 4 kg, and 6% of patients discontinued for side effects vs. 12%."
+    },
+    {
+      "topic": "Competitors",
+      "answer": "The incumbent weekly GLP-1, from a large multinational, is reimbursed at NT$40,000 per patient-year. A daily GLP-1 injection costs NT$30,000, and oral drugs cost NHI NT$8,000–10,000 (Exhibit 1). A competing next-generation drug is about three years behind NV-301."
+    },
+    {
+      "topic": "Patient population",
+      "answer": "About 2.5M people with type 2 diabetes are treated under NHI. GLP-1 reimbursement is currently restricted to patients still uncontrolled on two or more oral drugs, with HbA1c ≥ 8.5% and BMI ≥ 27. That is about 100,000 patients."
+    },
+    {
+      "topic": "International reference pricing",
+      "answer": "Taiwan is Norvale's first Asian launch. Three other markets in the region use Taiwan's public list price as a reference when they set their own prices; two of them are larger than Taiwan."
+    },
+    {
+      "topic": "Price changes after listing",
+      "answer": "Prices only go down after listing: NHI's biennial price-volume survey typically cuts prices by 3–5% every two years. Realistically, Norvale cannot raise the price later."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Cost of goods",
+      "detail": "COGS is NT$5,000 per patient-year (pens, active ingredient, distribution)."
+    },
+    {
+      "topic": "Finance's cost-plus proposal",
+      "detail": "COGS NT$5,000 + allocated R&D and launch costs of NT$15,000 per patient-year (at Finance's volume forecast) + 25% margin = NT$25,000 per patient-year."
+    },
+    {
+      "topic": "Health-economic value",
+      "detail": "Norvale's health-economic model (Exhibit 2) estimates NHI cost offsets of NT$5,000 per patient-year vs. the incumbent: avoided cardiovascular and kidney hospitalizations NT$3,000, fewer hypoglycaemia and GI-related visits NT$500, less drug wasted on early discontinuation NT$1,500."
+    },
+    {
+      "topic": "Uptake under narrow criteria",
+      "detail": "Under the current narrow criteria (100,000 eligible patients), NV-301 is expected to reach 30% share by year 5 = 30,000 patients (Exhibit 3)."
+    },
+    {
+      "topic": "Uptake under broad criteria",
+      "detail": "If NHI reimbursed second-line use after metformin (HbA1c ≥ 7.5%, no BMI requirement), about 400,000 patients would be eligible. NV-301 would be the only GLP-1 reimbursed in second line and is expected to reach 20% = 80,000 patients by year 5 (Exhibit 3)."
+    },
+    {
+      "topic": "NHI pre-submission feedback",
+      "detail": "NHI would accept a premium price only with the narrow criteria. Broad second-line listing would require a list price at parity (NT$40,000) plus a price-volume agreement capping NHI's annual gross spend on NV-301 at NT$2.4 billion; Norvale would confidentially refund anything above the cap (Exhibit 4)."
+    },
+    {
+      "topic": "Field force and medical costs",
+      "detail": "Narrow access means targeting endocrinologists in ~80 hospitals, at NT$200M a year. Broad access also requires reaching clinics and GPs, at NT$400M a year."
+    },
+    {
+      "topic": "What NV-301 displaces",
+      "detail": "In the narrow population, NV-301 mainly replaces other GLP-1s (average NT$36,000 per patient-year). In the broader second-line population, it mainly replaces oral combinations that cost NHI about NT$10,000 per patient-year."
+    },
+    {
+      "topic": "NHI budget context",
+      "detail": "NHI's drug budget is about NT$250 billion a year, of which diabetes drugs are about NT$15 billion."
+    },
+    {
+      "topic": "Competitive window",
+      "detail": "A competing next-generation weekly drug is expected about three years after NV-301's launch. Whichever drug establishes second-line use first is likely to keep prescriber habits."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Bucket 1 – Price corridor from three lenses: cost floor (COGS), competitor/comparator reference (what NHI already pays), value to the payer and patient (clinical differentiation → cost offsets).",
+      "Bucket 2 – Payer response: NHI classification rules (max premium), reimbursement criteria (narrow vs. broad population), budget impact and possible agreements (price-volume, confidential rebates).",
+      "Bucket 3 – Volume × price → contribution for each access scenario: eligible patients × share × net price − COGS − field-force costs.",
+      "Bucket 4 – Strategic constraints: international reference pricing (list vs. net price), one-way price erosion, competitor timing, implementation (field force, patient support)."
+    ],
+    "keyHypotheses": [
+      "Cost-plus is irrelevant in a payer-driven market except as a floor; the real anchor is the comparator NHI already reimburses.",
+      "NV-301's clinical value justifies a premium, but a premium may restrict which patients NHI reimburses, so volume matters more than unit price.",
+      "A confidential agreement can separate the public list price (for reference pricing) from the net price (for economics)."
+    ],
+    "redFlags": [
+      "Generic 'cost / competitor / value' framework with no payer or reimbursement-criteria dimension",
+      "Treating the price decision as unit-margin maximization without volume",
+      "Ignoring international reference pricing or confidential rebates",
+      "Not asking who pays and who decides which patients are eligible"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach NV-301's pricing and access decision?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Three pricing lenses (cost floor, comparator reference, value to payer and patient), combined with the payer process: NHI's premium rules, reimbursement criteria and budget impact. Each access scenario is then translated into volume (eligible patients × share) and contribution. Strategic constraints: international reference pricing, one-way price erosion, competitor timing.",
+      "calculation": null,
+      "insight": "In a single-payer market, the payer sets both the price and the volume. Price and access have to be decided together.",
+      "goodAnswerSignals": [
+        "Puts the payer (NHI) at the center, not just the three generic pricing methods",
+        "Links price to reimbursement criteria and therefore to volume",
+        "Mentions list vs. net price or international reference pricing"
+      ],
+      "followUps": [
+        "Who is the real customer here: the doctor, the patient or NHI?",
+        "Which of your buckets would you tackle first?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is the treatment landscape. Where would you position NV-301's price, and what do you think of Finance's cost-plus proposal of NT$25,000?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: COGS NT$5,000 per patient-year; Finance's cost-plus = (COGS NT$5,000 + allocated R&D/launch NT$15,000) × 1.25 = NT$25,000. NHI allows up to a 15% premium for clinically significant improvement.",
+      "expectedAnswer": "The relevant comparator is the incumbent weekly GLP-1 at NT$40,000; the daily GLP-1 at NT$30,000 is a lower anchor. NV-301 beats the incumbent on every clinical measure, so it should qualify for the premium of up to 15% (NT$46,000). Cost-plus at NT$25,000 is 37.5% below parity and even below the daily GLP-1, which would signal an inferior product, give away value and set a low reference price for three other markets. It is also circular, because the cost allocation depends on a volume forecast that itself depends on price. Cost only sets the floor (COGS NT$5,000).",
+      "calculation": "Premium ceiling = 40,000 × 1.15 = NT$46,000. Cost-plus = (5,000 + 15,000) × 1.25 = NT$25,000 → 15,000 ÷ 40,000 = 37.5% below parity.",
+      "insight": "When a single payer already reimburses a comparator, that comparator is the anchor, not the product's cost. Cost-plus would leave money on the table and damage the regional price corridor.",
+      "goodAnswerSignals": [
+        "Identifies the incumbent weekly GLP-1 as the comparator",
+        "Calculates the NT$46,000 ceiling",
+        "Explains why cost-plus is wrong (value, signal, reference pricing, circularity)"
+      ],
+      "followUps": [
+        "Is there any situation in which cost-plus makes sense in pharma?",
+        "Why not compare NV-301 with the cheap oral drugs?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Norvale's health economists built this model. What is NV-301 worth to NHI per patient-year, and how does that compare with NHI's ceiling?",
+      "exhibitId": "ex2",
+      "dataToGive": null,
+      "expectedAnswer": "Value-equivalent price ≈ NT$45,000: the incumbent's NT$40,000 plus NT$5,000 of offsets. That is a 12.5% premium, inside the 15% cap (NT$46,000), so a premium of about NT$45,000 is clinically and economically defensible. Contribution per patient at that price would be NT$40,000. A strong candidate then asks how NHI will react and which patients it will reimburse at that price.",
+      "calculation": "40,000 + 3,000 + 500 + 1,500 = NT$45,000 → premium 5,000 ÷ 40,000 = 12.5% (< 15% cap of NT$46,000). Contribution per patient = 45,000 − 5,000 = NT$40,000.",
+      "insight": "Value-based pricing supports ~NT$45,000. The natural instinct is to stop here and ask for it, but that ignores how many patients NHI will let NV-301 treat at that price.",
+      "goodAnswerSignals": [
+        "Adds the offsets correctly and expresses the premium as a percentage",
+        "Questions the robustness of the offsets (long-term hospitalizations, discounting)",
+        "Raises volume and payer reaction before recommending the premium"
+      ],
+      "followUps": [
+        "Would NHI accept all three offsets? Which is the weakest?",
+        "Is there value that NHI's budget doesn't capture, such as productivity or weekly convenience?",
+        "So would you submit at NT$45,000?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "At the pre-submission meeting NHI laid out two options (Exhibit 4), and here is Norvale's uptake forecast (Exhibit 3). Which option creates more value for Norvale at year 5?",
+      "exhibitId": "ex4",
+      "dataToGive": "Show Exhibit 3 as well. COGS NT$5,000 per patient-year. Field force NT$200M a year for narrow access, NT$400M a year for broad access. Year-5 patients: 30,000 (narrow) vs. 80,000 (broad).",
+      "expectedAnswer": "Option A (premium at NT$45,000, narrow): about NT$1.0B of contribution. Option B (parity list price with a NT$2.4B cap, broad): gross NT$3.2B is capped at NT$2.4B, an effective net price of NT$30,000, giving NT$1.6B of contribution, 60% more than A. B stays ahead unless second-line uptake falls below 40,000 patients (half the forecast). Even at the NT$46,000 maximum, A reaches only ~NT$1.03B. The public list price under B stays at NT$40,000.",
+      "calculation": "A: revenue 30,000 × 45,000 = NT$1.35B; COGS 30,000 × 5,000 = NT$0.15B; field force NT$0.2B → contribution NT$1.0B (at NT$46,000: 30,000 × 41,000 − 0.2B ≈ NT$1.03B). B: gross 80,000 × 40,000 = NT$3.2B → capped at NT$2.4B (refund NT$0.8B = 25%) → effective net price 2.4B ÷ 80,000 = NT$30,000; COGS 80,000 × 5,000 = NT$0.4B; field force NT$0.4B → contribution NT$1.6B. Difference +NT$0.6B (+60%). Breakeven for B (below the cap): patients × (40,000 − 5,000) − 0.4B = 1.0B → 1.4B ÷ 35,000 = 40,000 patients (10% share of the broad pool vs. 20% forecast).",
+      "insight": "The premium price wins on unit margin but loses on total value. Broad access at a lower effective price quadruples the eligible pool and yields ~60% more contribution, while the confidential refund keeps the public list price at NT$40,000.",
+      "goodAnswerSignals": [
+        "Applies the cap rather than booking NT$3.2B of revenue",
+        "Includes COGS and the extra field-force cost in both options",
+        "Computes a breakeven or sensitivity on uptake",
+        "Notes that the list price stays at NT$40,000 under B"
+      ],
+      "followUps": [
+        "NHI says the cap is fixed at NT$2.4B whatever the volume. What happens if uptake beats forecast? (Above 60,000 patients each extra patient adds no revenue but costs NT$5,000 of COGS; contribution peaks at NT$1.7B at 60,000 patients and falls to NT$1.6B at 80,000. Negotiate a tiered cap.)",
+        "From NHI's side, what is the net budget impact of each option? (A: 30,000 × (45,000 − 36,000) ≈ NT$0.27B. B: 2.4B − 80,000 × 10,000 = NT$1.6B. That is why NHI insists on a cap.)",
+        "What could make second-line uptake fall short of 40,000 patients?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "How could Norvale structure the deal with NHI to secure broad access while protecting its price and limiting its downside?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Ideas, structured by deal terms, evidence and execution. Deal terms: confidential refund or managed entry agreement (keeps the list price at parity); a tiered price-volume agreement where the cap grows with treated patients or the price steps down by volume band rather than a hard cap; an outcomes-based agreement (refund if HbA1c targets aren't met or patients discontinue early); a phased expansion (narrow now, second line after 18 months of real-world evidence); indication- or subgroup-specific terms (e.g., patients with cardiovascular disease). Evidence: local real-world study, budget-impact model showing net impact and avoided hospitalizations. Execution: patient support program for injection start and adherence, GP education, pen-needle and nurse support, digital adherence tools.",
+      "calculation": null,
+      "insight": "The deal structure, not the headline price, is where value is created: separate list from net price and share risk on volume and outcomes.",
+      "goodAnswerSignals": [
+        "Proposes a tiered or volume-linked cap instead of a hard cap",
+        "Mentions outcomes-based or risk-sharing agreements",
+        "Includes adherence and patient support to make the volume real"
+      ],
+      "followUps": [
+        "Why would NHI agree to a tiered cap?",
+        "Would you start narrow at a premium and expand later? What are the risks? (Price can only go down, so it is feasible, but it delays volume, the competitor may take second line first, and a later public price cut hits reference pricing.)"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The regional CFO objects: 'An effective NT$30,000 is barely above Finance's cost-plus price, and if word gets out, other markets will demand the same. Let's take the premium.' How do you respond?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "First, the comparison with cost-plus is misleading. R&D is sunk, the variable cost is NT$5,000, so NT$30,000 net still earns NT$25,000 per patient, and total contribution is NT$1.6B vs. NT$1.0B. Second, the list price stays at NT$40,000, so the three referencing markets see parity, and the refund is confidential; it should be protected with strict confidentiality clauses and structured as a volume refund rather than a price. Third, strategically, owning second-line use before the next-generation competitor arrives in ~3 years builds prescriber habit and share. Acknowledge the risk: if uptake stays below ~40,000 patients the premium would have been better, so invest in access and adherence and track early uptake.",
+      "calculation": "Contribution per patient under B = 30,000 − 5,000 = NT$25,000 vs. NT$40,000 under A; but total = NT$1.6B (B) vs. NT$1.0B (A).",
+      "insight": "Judge by total contribution, not unit margin, and keep the list price (reference) separate from the net price (economics).",
+      "goodAnswerSignals": [
+        "Distinguishes sunk R&D from variable cost",
+        "Uses list vs. net price to address the reference-pricing concern",
+        "Acknowledges the uptake risk instead of dismissing the CFO"
+      ],
+      "followUps": [
+        "What if a referencing market demands to see the agreement?",
+        "Which early indicator would tell you the broad strategy is failing?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "Norvale's CEO asks for your recommendation in one minute. What do you say?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: seek broad second-line listing at a NT$40,000 parity list price with a confidential price-volume agreement (effective net ~NT$30,000), not a NT$45,000 premium with narrow access. That gives ~NT$1.6B vs. ~NT$1.0B of peak contribution and protects the regional reference price. Then the supporting reasons, key risks (uptake, the hard cap, leakage) and next steps (negotiate a tiered cap, build the budget-impact dossier, plan the second-line field force and patient support).",
+      "calculation": null,
+      "insight": "Lead with the counter-intuitive choice (lower net price, broader access) and the NT$0.6B difference.",
+      "goodAnswerSignals": [
+        "Answer-first with the quantified comparison",
+        "Mentions list vs. net price",
+        "Concrete next steps on the NHI negotiation"
+      ],
+      "followUps": [
+        "What is your fallback if NHI refuses broad listing?",
+        "What would change your recommendation?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Type 2 diabetes treatments reimbursed by NHI: annual cost and clinical profile",
+      "kind": "table",
+      "unit": "NT$ per patient-year; clinical outcomes",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Treatment",
+          "Dosing",
+          "NHI cost per patient-year (NT$)",
+          "HbA1c reduction (points)",
+          "Weight change (kg)",
+          "Discontinuation due to side effects"
+        ],
+        "rows": [
+          [
+            "Metformin (generic)",
+            "Oral, daily",
+            "1,000",
+            "−1.0",
+            "~0",
+            "5%"
+          ],
+          [
+            "DPP-4 inhibitor",
+            "Oral, daily",
+            "8,000",
+            "−0.7",
+            "0",
+            "3%"
+          ],
+          [
+            "SGLT2 inhibitor",
+            "Oral, daily",
+            "10,000",
+            "−0.8",
+            "−2",
+            "4%"
+          ],
+          [
+            "Daily GLP-1 injection",
+            "Injection, daily",
+            "30,000",
+            "−1.2",
+            "−3",
+            "10%"
+          ],
+          [
+            "Incumbent weekly GLP-1",
+            "Injection, weekly",
+            "40,000",
+            "−1.4",
+            "−4",
+            "12%"
+          ],
+          [
+            "NV-301 (Norvale)",
+            "Injection, weekly",
+            "To be set",
+            "−1.8",
+            "−6",
+            "6%"
+          ]
+        ]
+      },
+      "source": "NHI drug price list; published trials; Norvale Phase III head-to-head trial vs. incumbent weekly GLP-1",
+      "note": "Clinical outcomes for comparators come from separate trials and are indicative only."
+    },
+    {
+      "id": "ex2",
+      "title": "Modelled annual NHI cost offsets per patient: NV-301 vs. incumbent weekly GLP-1",
+      "kind": "waterfall",
+      "unit": "NT$ per patient-year",
+      "categories": [
+        "Incumbent weekly GLP-1 annual price",
+        "Avoided CV & kidney hospitalizations",
+        "Fewer hypoglycaemia & GI-related visits",
+        "Less drug wasted on early discontinuation"
+      ],
+      "series": [
+        {
+          "name": "NT$ per patient-year",
+          "values": [
+            40000,
+            3000,
+            500,
+            1500
+          ]
+        }
+      ],
+      "totals": [
+        0
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Norvale health-economic model (5-year horizon, discounted, annualized)",
+      "note": "Offsets are expected savings to NHI per treated patient per year relative to the incumbent weekly GLP-1."
+    },
+    {
+      "id": "ex3",
+      "title": "Projected NV-301 treated patients by reimbursement scope, years 1–5",
+      "kind": "line",
+      "unit": "thousand patients",
+      "categories": [
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5"
+      ],
+      "series": [
+        {
+          "name": "Narrow criteria (~100k eligible)",
+          "values": [
+            6,
+            14,
+            22,
+            27,
+            30
+          ]
+        },
+        {
+          "name": "Broad second-line criteria (~400k eligible)",
+          "values": [
+            12,
+            30,
+            52,
+            70,
+            80
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Norvale market forecast",
+      "note": "Narrow: uncontrolled on ≥2 oral drugs, HbA1c ≥ 8.5%, BMI ≥ 27. Broad: after metformin, HbA1c ≥ 7.5%, no BMI requirement."
+    },
+    {
+      "id": "ex4",
+      "title": "NHI pre-submission feedback: listing options for NV-301",
+      "kind": "table",
+      "unit": "NT$ per patient-year; NT$ billion per year",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Option",
+          "Reimbursement criteria",
+          "Eligible patients",
+          "Price terms",
+          "Budget condition"
+        ],
+        "rows": [
+          [
+            "A. Premium listing",
+            "Narrow (third line)",
+            "~100,000",
+            "Up to +15% vs. incumbent: ≤ NT$46,000 per patient-year",
+            "Standard review only"
+          ],
+          [
+            "B. Broad listing",
+            "Broad (second line after metformin)",
+            "~400,000",
+            "List price at parity: NT$40,000 per patient-year",
+            "Price-volume agreement: NHI gross spend on NV-301 capped at NT$2.4 billion per year; spend above the cap refunded confidentially by Norvale"
+          ]
+        ]
+      },
+      "source": "Norvale market-access team, notes from NHI pre-submission meeting",
+      "note": "Simplified for this case. The refund under option B is confidential; the public list price remains NT$40,000."
+    }
+  ],
+  "recommendation": {
+    "answer": "Seek broad second-line listing at a NT$40,000 parity list price with a confidential price-volume agreement (effective net ~NT$30,000), rather than a NT$45,000 premium with narrow access. It generates about NT$1.6B vs. NT$1.0B of annual contribution at peak and protects the price reference for other Asian markets.",
+    "reasons": [
+      "Cost-plus (NT$25,000) is the wrong anchor. Value-based analysis supports ~NT$45,000 (+12.5%), but NHI will pay that only for the narrow 100,000-patient pool.",
+      "Broad access quadruples the eligible pool to 400,000 patients. At 80,000 treated patients, the capped NT$2.4B of revenue yields NT$1.6B of contribution vs. NT$1.0B for the premium option (+60%), and broad access stays ahead unless uptake falls below 40,000 patients, half the forecast.",
+      "The public list price stays at parity (NT$40,000), so the three referencing markets see no discount, and NV-301 secures second-line use before a next-generation competitor arrives in ~3 years."
+    ],
+    "risks": [
+      "Second-line uptake may be slower (GP habits, reluctance to inject). Below ~40,000 patients the premium option would have been better.",
+      "Under a hard cap, every patient above ~60,000 adds COGS but no revenue.",
+      "Confidential terms could leak to referencing markets; NHI's biennial price surveys erode price by 3–5%.",
+      "NHI may still push for a lower list price or tighter criteria during review."
+    ],
+    "nextSteps": [
+      "Negotiate a tiered price-volume agreement (cap that grows with treated patients, or lower price per volume band) instead of a hard cap.",
+      "Build the budget-impact dossier showing net impact (displaced therapies, avoided hospitalizations) and propose an outcomes-based element.",
+      "Plan second-line execution: clinic/GP field force, patient support program for injection start and adherence.",
+      "Align the regional price corridor and confidentiality clauses with the three referencing markets before submission."
+    ]
+  },
+  "commonMistakes": [
+    "Anchoring on cost-plus pricing in a payer-driven market.",
+    "Stopping at the value-based price (NT$45,000) without asking which patients NHI will reimburse at that price.",
+    "Comparing unit margins instead of total contribution (volume × margin − fixed costs).",
+    "Ignoring the cap and booking 80,000 × NT$40,000 = NT$3.2B as revenue.",
+    "Forgetting international reference pricing and recommending a low public list price.",
+    "Leaving out the extra field-force cost of broad access."
+  ],
+  "interviewerNotes": [
+    "Candidate-led (L.E.K./ZS style): let the candidate drive. Reveal Exhibit 1 when they ask about competitors, Exhibit 2 when they ask about value, and Exhibits 3–4 when they ask about volumes or how NHI will respond. If the payer hasn't come up by minute 12, nudge: 'How do you think NHI will react to a premium?'",
+    "Let the candidate recommend the NT$45,000 premium first; that is the trap. Then reveal NHI's feedback in Exhibit 4.",
+    "Watch the cap. Many candidates compute NT$3.2B of revenue for option B. Push: 'Is that what Norvale actually collects?'",
+    "Curveball: 'NHI says the NT$2.4B cap is fixed whatever the volume.' Great candidates see that contribution falls by NT$5,000 for every patient above 60,000 and propose a tiered agreement.",
+    "Great vs. good: great candidates separate list price from net price, think in total contribution, quantify the uptake breakeven (40,000 patients) and use the three-year competitive window."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

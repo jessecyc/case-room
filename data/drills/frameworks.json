@@ -1,0 +1,393 @@
+[
+  {
+    "id": "fw-profitability-bakery-chain",
+    "caseType": "profitability",
+    "prompt": {
+      "zh": "一家在台灣有 80 家門市的烘焙連鎖品牌，過去兩年營收成長 5%，但營業利益卻下滑 30%。執行長想知道問題出在哪裡。",
+      "en": "A Taiwanese bakery chain with 80 stores grew revenue 5% over the past two years, but operating profit fell 30%. The CEO wants to know what is going wrong."
+    },
+    "idealStructure": [
+      "Revenue quality: same-store sales vs new stores; traffic × average ticket; product mix (bread vs cakes vs drinks); channel mix (in-store vs delivery platforms)",
+      "Variable costs: ingredient prices (butter, flour, eggs), waste of unsold same-day products, delivery-platform commissions (25–30%), packaging",
+      "Fixed costs: rent (are new stores in high-rent locations?), labor (minimum-wage increases, overtime), central-kitchen utilization",
+      "Store segmentation: profit by store vintage, location type and size; how many stores are now loss-making?",
+      "External context: convenience stores and supermarkets expanding bakery ranges, changing consumer habits"
+    ],
+    "tailoringTips": [
+      "Quantify first: which cost lines grew faster than the 5% revenue growth?",
+      "Bakery-specific margin killers are spoilage of same-day products and delivery-platform commissions; ask for both early",
+      "Split new stores from same-store performance; expansion can hide a declining core",
+      "Check whether the profit fall is a margin-rate problem or an absolute-cost problem"
+    ],
+    "commonMisses": [
+      "Not separating new-store dilution from same-store decline",
+      "Ignoring the channel shift to delivery platforms and its commission",
+      "Listing generic cost categories without asking which grew fastest",
+      "Forgetting waste and markdowns, which do not show up as 'costs' in some reports"
+    ]
+  },
+  {
+    "id": "fw-market-entry-bubble-tea-us",
+    "caseType": "market_entry",
+    "prompt": {
+      "zh": "一家台灣手搖飲品牌在台灣有 300 家加盟店，正在考慮進軍美國市場。他們該進入嗎？如果要，怎麼進？",
+      "en": "A Taiwanese bubble-tea brand with 300 franchised stores in Taiwan is considering entering the United States. Should it, and if so, how?"
+    },
+    "idealStructure": [
+      "Market attractiveness: size and growth of bubble tea in target US metros; customer segments (Asian-American communities, Gen Z, students); profitability of existing players",
+      "Competition: Taiwanese and Chinese chains already present, local independents, coffee chains adding boba; basis of competition (brand, product, price, convenience)",
+      "Ability to win: brand awareness, product differentiation, supply chain for tapioca and tea, operating playbook, franchise-management capability",
+      "Entry mode and economics: company-owned vs master franchise vs JV; store unit economics at US rents and wages; payback period; city sequencing",
+      "Risks: labor costs, food-safety regulation, import logistics, brand dilution, execution bandwidth"
+    ],
+    "tailoringTips": [
+      "US labor is several times Taiwan's; build store-level P&L early because it decides the entry mode",
+      "Choose launch cities by density of target customers, not national market size",
+      "Test whether the brand's Taiwan success factors (speed, price, customization) transfer"
+    ],
+    "commonMisses": [
+      "Assuming a Taiwanese brand has a natural advantage when the US already has many boba chains",
+      "No break-even or payback analysis",
+      "Ignoring master-franchise options that reduce capital needs",
+      "Treating 'the US' as one market"
+    ]
+  },
+  {
+    "id": "fw-mna-precision-optics",
+    "caseType": "mna",
+    "prompt": {
+      "zh": "一家台灣半導體設備零組件廠，正在考慮以 3 億歐元收購一家德國精密光學公司。他們應該收購嗎？",
+      "en": "A Taiwanese maker of semiconductor-equipment components is considering acquiring a German precision-optics company for €300M. Should it go ahead?"
+    },
+    "idealStructure": [
+      "Strategic rationale: what does the client gain (technology, customers, European footprint)? Build vs buy vs partner",
+      "Target standalone: market growth, competitive position, margins, customer concentration, technology lead and IP",
+      "Synergies: revenue (cross-selling to the client's customers), cost (procurement, manufacturing footprint), timing and cost to achieve",
+      "Valuation and price: standalone value + realistic synergies vs €300M; multiples vs comparable deals; financing; return vs cost of capital; walk-away price",
+      "Risks and integration: culture, key-engineer retention, FDI screening and export controls, customer reactions"
+    ],
+    "tailoringTips": [
+      "Semiconductor deals face FDI screening and export-control reviews; raise approval risk explicitly",
+      "Customer concentration (one or two equipment OEMs) can make or break the target",
+      "Engineering talent is the asset; retention plans belong in the structure"
+    ],
+    "commonMisses": [
+      "Counting synergies without the cost and time to achieve them",
+      "No walk-away price",
+      "Ignoring regulatory and geopolitical approvals",
+      "Not asking why the seller is selling"
+    ]
+  },
+  {
+    "id": "fw-pricing-premium-ebike",
+    "caseType": "pricing",
+    "prompt": {
+      "zh": "一家台灣自行車品牌即將在歐洲推出新款高階電動自行車，該怎麼定價？",
+      "en": "A Taiwanese bicycle brand is about to launch a new premium e-bike in Europe. How should it price it?"
+    },
+    "idealStructure": [
+      "Customer value: value vs alternatives (car, public transport, other e-bikes); willingness to pay by segment (commuters, leisure riders, families with cargo needs)",
+      "Competitor pricing: price–feature map of premium brands; where the new model should sit",
+      "Cost floor: unit cost, dealer margin (often 30–40%), warranty and service, target margin",
+      "Pricing strategy: skimming vs penetration; good-better-best tiers and options; financing and leasing programs",
+      "Channel and implementation: dealers vs direct online; price consistency across countries; launch test"
+    ],
+    "tailoringTips": [
+      "Work back from retail price to the brand's net price after dealer margin and VAT",
+      "Company bike-leasing schemes in some European countries lower effective price sensitivity",
+      "Anchor on value-based pricing, with cost as a floor rather than the method"
+    ],
+    "commonMisses": [
+      "Cost-plus pricing only",
+      "Forgetting channel margins and VAT in the price waterfall",
+      "One price instead of a tiered line-up",
+      "Ignoring cross-country price arbitrage within Europe"
+    ]
+  },
+  {
+    "id": "fw-growth-telecom-operator",
+    "caseType": "growth",
+    "prompt": {
+      "zh": "一家台灣電信業者營收已經三年持平，CEO 希望未來五年每年成長 5%。你會怎麼幫他找成長來源？",
+      "en": "A Taiwanese telecom operator's revenue has been flat for three years. The CEO wants 5% annual growth for the next five years. Where should growth come from?"
+    },
+    "idealStructure": [
+      "Size the gap: 5% a year compounding ≈ 28% more revenue in year 5; how much must each lever deliver?",
+      "Core mobile: subscribers × ARPU; 5G upgrades, family bundles, churn reduction, pricing",
+      "Adjacent consumer: home broadband and fixed-mobile convergence, content and streaming bundles, devices",
+      "Enterprise: cloud, IoT, cybersecurity, private 5G, data centers",
+      "New businesses and mode: payments, digital services; build vs partner vs acquire; capability and regulatory fit"
+    ],
+    "tailoringTips": [
+      "A saturated mobile market means growth comes mostly from ARPU and B2B, not new subscribers",
+      "Prioritize levers by size vs the gap, margin and time to impact",
+      "Mention regulatory constraints and spectrum or capex needs"
+    ],
+    "commonMisses": [
+      "Listing ideas without sizing them against the 5% target",
+      "Ignoring churn and retention as a growth lever",
+      "Not distinguishing organic from inorganic growth",
+      "Forgetting the margin profile of each growth source"
+    ]
+  },
+  {
+    "id": "fw-new-product-cvs-healthy-meals",
+    "caseType": "new_product",
+    "prompt": {
+      "zh": "一家便利商店連鎖考慮推出自有品牌的新鮮沙拉與健康餐盒系列，應該推嗎？",
+      "en": "A convenience-store chain is considering launching a private-label line of fresh salads and healthy meal boxes. Should it?"
+    },
+    "idealStructure": [
+      "Customer need and demand: target segments (office workers, fitness-minded, older shoppers), purchase occasions, willingness to pay, trend strength",
+      "Competition: salad chains, supermarkets, rival convenience-store private labels; how to differentiate",
+      "Economics: price, unit cost, spoilage (1–2 day shelf life), shelf-space opportunity cost, cannibalization of existing meals",
+      "Operations and capabilities: central kitchen, cold chain, delivery frequency, food safety",
+      "Go-to-market and test: pilot stores, success metrics, rollout plan"
+    ],
+    "tailoringTips": [
+      "Fresh food lives or dies on waste rates; ask for spoilage assumptions early",
+      "Cannibalization of existing bento and sandwich sales determines true incremental profit",
+      "Propose a pilot with clear kill criteria"
+    ],
+    "commonMisses": [
+      "Ignoring waste and shelf life",
+      "Ignoring cannibalization",
+      "No pilot or success metrics",
+      "Not considering shelf space as a scarce resource"
+    ]
+  },
+  {
+    "id": "fw-cost-reduction-airline",
+    "caseType": "cost_reduction",
+    "prompt": {
+      "zh": "一家台灣航空公司面對低成本航空的競爭，必須在兩年內降低 10% 的成本。你會從哪裡著手？",
+      "en": "A Taiwanese airline must cut its costs by 10% within two years to compete with low-cost carriers. Where would you look?"
+    },
+    "idealStructure": [
+      "Cost baseline: cost per available seat-kilometre (CASK) by category: fuel, labor, aircraft ownership, maintenance, airport and navigation fees, distribution, overhead",
+      "Benchmarking: compare CASK category by category with peers and low-cost carriers to locate the gaps",
+      "Levers by category: fleet renewal and simplification, fuel efficiency, crew productivity and scheduling, maintenance contracts, direct distribution vs agency fees, procurement, overhead",
+      "Network: unprofitable routes and frequencies (watch revenue loss and network feed)",
+      "Prioritize and implement: impact vs ease, one-off vs structural; unions, safety and customer experience"
+    ],
+    "tailoringTips": [
+      "Use CASK so costs are comparable across airlines of different sizes",
+      "Separate controllable from uncontrollable costs (fuel price, airport fees)",
+      "Flag safety and service levels as non-negotiable guardrails"
+    ],
+    "commonMisses": [
+      "Cutting customer-facing or safety-related costs indiscriminately",
+      "No benchmarking to show where the gap is",
+      "Ignoring the revenue impact of cutting routes",
+      "Forgetting labor relations in implementation"
+    ]
+  },
+  {
+    "id": "fw-operations-otd-factory",
+    "caseType": "operations",
+    "prompt": {
+      "zh": "一家電子代工廠在台灣的工廠，準時交貨率只有 78%，遠低於客戶要求的 95%。你會怎麼診斷問題？",
+      "en": "An electronics contract manufacturer's Taiwan factory delivers only 78% of orders on time, against a customer target of 95%. How would you diagnose the problem?"
+    },
+    "idealStructure": [
+      "Define and localize: which products, customers, lines and order types miss; trend over time; how late",
+      "Demand side: forecast accuracy, order changes, rush orders, lead times promised by sales",
+      "Materials: component availability, supplier on-time delivery, inventory and safety-stock policy",
+      "Production: capacity vs load, bottleneck station, OEE (availability, performance, yield), changeovers, scheduling rules",
+      "Planning and logistics: S&OP process, MRP parameters, shipping and customs"
+    ],
+    "tailoringTips": [
+      "Find the bottleneck before proposing capacity investment",
+      "Check whether sales promises lead times the plant cannot meet",
+      "Segment late orders by root cause to size each driver"
+    ],
+    "commonMisses": [
+      "Jumping straight to 'add capacity' or 'add a shift'",
+      "Ignoring the demand side (order changes, unrealistic promises)",
+      "Not quantifying which root cause explains most late orders",
+      "Treating all products as one flow"
+    ]
+  },
+  {
+    "id": "fw-competitive-response-ecommerce",
+    "caseType": "competitive_response",
+    "prompt": {
+      "zh": "一家台灣領先的電商平台，面對一個價格便宜 30% 的跨境低價平台進入台灣市場。應該如何回應？",
+      "en": "A leading Taiwanese e-commerce platform faces a cross-border discount platform entering Taiwan with prices about 30% lower. How should it respond?"
+    },
+    "idealStructure": [
+      "Understand the entrant: business model, cost structure, whether prices are subsidized, which categories and customer segments overlap",
+      "Assess the threat: GMV at risk by category and segment; early evidence of share loss; which customers actually switch",
+      "Client advantages: delivery speed, easy returns, authenticity and safety, local sellers, payment and loyalty ecosystem",
+      "Response options: selective price matching, differentiation (speed, trust, service), a value tier or new format, working with regulators on product safety and customs; cost vs share protected for each",
+      "Choose, sequence and monitor: leading indicators and triggers for escalation"
+    ],
+    "tailoringTips": [
+      "Segment customers: price-driven shoppers in low-value categories vs those valuing speed and trust",
+      "Ask whether the entrant's prices are sustainable before matching them",
+      "A full price war is rarely the right first move for the incumbent"
+    ],
+    "commonMisses": [
+      "Reflexive across-the-board price matching",
+      "Not segmenting which categories and customers are at risk",
+      "Overlooking regulatory and compliance angles",
+      "No monitoring plan"
+    ]
+  },
+  {
+    "id": "fw-private-equity-dental-chain",
+    "caseType": "private_equity",
+    "prompt": {
+      "zh": "一家私募基金正在考慮收購台灣一家擁有 40 間診所的牙醫連鎖。這筆投資值得做嗎？",
+      "en": "A private equity fund is considering buying a chain of 40 dental clinics in Taiwan. Should it invest?"
+    },
+    "idealStructure": [
+      "Market: growth of dental services (ageing, implants, aligners, cosmetic), NHI vs self-pay mix, fragmentation and consolidation potential",
+      "Target: clinic-level economics, dentist productivity and retention, self-pay share, historical growth, management team",
+      "Value-creation plan: new clinics, bolt-on acquisitions, procurement savings, self-pay mix, shared services and digital marketing",
+      "Valuation and returns: entry multiple, leverage, exit multiple and exit routes, IRR / MOIC vs fund target",
+      "Risks: dentist dependency, regulatory structure for medical institutions, reputation and quality"
+    ],
+    "tailoringTips": [
+      "Dentists are the key asset; retention and incentive structure drive value",
+      "Separate NHI revenue (price-regulated) from self-pay revenue (growth and margin)",
+      "Check the legal structure for owning or managing clinics in Taiwan"
+    ],
+    "commonMisses": [
+      "No exit thinking",
+      "Ignoring dentist retention and key-person risk",
+      "Treating all revenue as equal quality",
+      "Value creation that is just 'grow faster' without levers"
+    ]
+  },
+  {
+    "id": "fw-public-sector-transit-ridership",
+    "caseType": "public_sector",
+    "prompt": {
+      "zh": "某市政府希望在五年內讓大眾運輸運量提升 20%。你會怎麼處理？",
+      "en": "A city government wants to raise public-transport ridership by 20% within five years. How would you approach this?"
+    },
+    "idealStructure": [
+      "Objective and baseline: ridership by mode (metro, bus, bike-share), mode share vs scooters and cars, which trips and which residents",
+      "Demand drivers: door-to-door travel time, reliability, coverage and first/last mile, fares and passes, comfort and safety",
+      "Supply levers: bus-network redesign, frequency, bus lanes, feeder services, bike-share integration, park-and-ride",
+      "Policy levers: unlimited monthly passes, parking pricing, scooter and car restrictions, transit-oriented land use",
+      "Feasibility: budget, operator capacity, political and public acceptance; pilots and measurement"
+    ],
+    "tailoringTips": [
+      "In Taiwanese cities, scooters are the main competitor for short trips; address door-to-door time",
+      "Quantify the gap by segment and trip type rather than in aggregate",
+      "Consider equity (elderly, low income) as well as efficiency"
+    ],
+    "commonMisses": [
+      "Only supply-side ideas (more buses) with no demand or policy levers",
+      "Ignoring scooter competition",
+      "No budget or funding view",
+      "No metrics or pilots"
+    ]
+  },
+  {
+    "id": "fw-metrics-root-cause-banking-app-dau",
+    "caseType": "metrics_root_cause",
+    "prompt": {
+      "zh": "一家台灣銀行的手機 App 上個月日活躍用戶（DAU）下滑了 12%。請找出原因。",
+      "en": "Daily active users of a Taiwanese bank's mobile app fell 12% last month. Find out why."
+    },
+    "idealStructure": [
+      "Validate: metric definition or tracking change, data pipeline issues, seasonality (e.g. Lunar New Year), comparison with the same period last year",
+      "Decompose: DAU = new + returning users; by platform (iOS / Android), app version, age cohort, region, entry point (push notification, direct open)",
+      "Funnel: app open → login success → core action (balance check, transfer, payment)",
+      "Internal causes: release with a login bug, forced update, new authentication step, push-notification changes, moved features",
+      "External causes: OS update, competitor or digital-bank launch, partner outage, holidays; then size impact and fix / test"
+    ],
+    "tailoringTips": [
+      "Check tracking and definition changes before anything else",
+      "Platform and app-version splits often reveal release-related bugs immediately",
+      "Tie DAU to the business outcome (transactions, revenue) to size the problem"
+    ],
+    "commonMisses": [
+      "Skipping data validation",
+      "Not splitting by platform and version",
+      "Listing causes without a decomposition to test them",
+      "Confusing correlation with causation"
+    ]
+  },
+  {
+    "id": "fw-market-sizing-electric-scooters",
+    "caseType": "market_sizing",
+    "prompt": {
+      "zh": "請估算台灣每年賣出多少台電動機車。",
+      "en": "Estimate how many electric scooters are sold in Taiwan each year."
+    },
+    "idealStructure": [
+      "Define: new electric scooters (battery-swap and plug-in) sold in Taiwan per year, units",
+      "Top-down: total new scooter sales (≈ 800k a year) × electric share",
+      "Bottom-up cross-check: active scooters (≈ 11M) ÷ replacement cycle (≈ 12–14 years) × electric share of purchases",
+      "Segment: commuters vs delivery riders vs students; urban vs rural; replacement vs first purchase",
+      "Sanity check: compare with brand volumes, subsidy data or dealer counts"
+    ],
+    "tailoringTips": [
+      "Keep stock (scooters on the road) and flow (sales per year) clearly separate",
+      "Delivery riders have very different usage and economics; treat them as a segment",
+      "Triangulate two methods and explain the gap"
+    ],
+    "commonMisses": [
+      "Mixing up stock and annual sales",
+      "Ignoring delivery and fleet buyers",
+      "No triangulation or sanity check",
+      "False precision without a range"
+    ]
+  },
+  {
+    "id": "fw-digital-transformation-retail-bank",
+    "caseType": "digital_transformation",
+    "prompt": {
+      "zh": "一家傳統台灣銀行看到客戶逐漸流向純網銀，想推動零售銀行的數位轉型。應該從哪裡開始？",
+      "en": "A traditional Taiwanese bank sees customers drifting to digital-only banks and wants to digitize its retail business. Where should it start?"
+    },
+    "idealStructure": [
+      "Customer journeys: which journeys (account opening, loans, payments, wealth) matter most and where digital banks win",
+      "Capability gaps: core systems, data, app experience, digital onboarding (eKYC), talent and ways of working",
+      "Prioritization: value (revenue at risk, cost to serve) vs feasibility; quick wins vs foundations",
+      "Operating model: cross-functional agile teams, role of branches (advisory hubs), fintech partnerships",
+      "Roadmap and KPIs: digital adoption, NPS, cost-to-income ratio, time to market; change management"
+    ],
+    "tailoringTips": [
+      "Start from customer journeys, not technology",
+      "Decide the future role of branches and staff explicitly",
+      "Define KPIs so progress can be tracked quarter by quarter"
+    ],
+    "commonMisses": [
+      "Technology-first plans with no customer lens",
+      "Ignoring the branch network and staff impact",
+      "No prioritization or KPIs",
+      "Underestimating legacy core-system constraints"
+    ]
+  },
+  {
+    "id": "fw-sustainability-petrochemical",
+    "caseType": "sustainability",
+    "prompt": {
+      "zh": "一家台灣石化公司必須在 2030 年前將範疇一與範疇二排放減少 30%，同時面對碳費上路，還要維持獲利。應該怎麼規劃？",
+      "en": "A Taiwanese petrochemical company must cut its Scope 1 and 2 emissions by 30% by 2030 while staying profitable, with Taiwan's carbon fee now in force. How should it plan?"
+    },
+    "idealStructure": [
+      "Baseline: emissions by site, process and energy source; exposure to Taiwan's carbon fee and to export carbon border adjustments (e.g. EU CBAM)",
+      "Abatement levers: energy efficiency, fuel switching (coal to gas), renewable power purchase agreements, electrification, process changes, carbon capture; marginal abatement cost curve (NT$ per tonne)",
+      "Economics: capex, opex savings, avoided carbon fees, price premium for low-carbon products",
+      "Portfolio strategy: reposition or exit the most carbon-intensive products; low-carbon product lines",
+      "Roadmap and risks: renewable-power availability in Taiwan, technology readiness, financing, customer requirements"
+    ],
+    "tailoringTips": [
+      "Use an abatement cost curve to sequence levers from cheapest to most expensive per tonne",
+      "Customers' supply-chain decarbonization targets can turn compliance into a commercial advantage",
+      "Taiwan's limited renewable supply makes PPA sourcing a strategic constraint"
+    ],
+    "commonMisses": [
+      "Treating it purely as compliance cost with no commercial upside",
+      "No cost-per-tonne comparison across levers",
+      "Ignoring export carbon-border exposure",
+      "Unrealistic reliance on immature technologies before 2030"
+    ]
+  }
+]

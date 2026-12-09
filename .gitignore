@@ -1,0 +1,31 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+
+# ── Secrets: never commit ───────────────────────────────────
+# Your Claude API key lives in .env (the settings page writes it there).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Personal data created while you use the app ─────────────
+# Interview transcripts, your answers, evaluations, your name and drill scores.
+data/sessions/
+data/generated/
+data/settings.json
+data/drill-log.jsonl
+
+# ── Local tooling and private notes ─────────────────────────
+.claude/
+PROJECT_LOG.md
+.caseroom-install.json
+
+# ── OS / editor / logs ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*

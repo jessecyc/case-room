@@ -1,0 +1,476 @@
+{
+  "id": "beverage-sustainable-packaging",
+  "version": 1,
+  "title": {
+    "zh": "飲料公司的永續包材策略：rPET、輕量化、鋁罐還是循環瓶？",
+    "en": "Beverage Company: Choosing a Sustainable Packaging Strategy"
+  },
+  "summary": {
+    "zh": "一家台灣大型飲料公司面臨 2028 年再生 PET 含量新法規與通路客戶的減碳要求，必須在 rPET、瓶身輕量化、鋁罐和循環再利用之間選出包材策略。",
+    "en": "A large Taiwanese beverage company faces a 2028 recycled-content rule and a major retailer's carbon target, and must choose between rPET, lighter bottles, aluminum cans and refill/reuse."
+  },
+  "industry": "Consumer Goods / Beverages",
+  "caseType": "sustainability",
+  "formats": [
+    "group",
+    "candidate_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "firmFit": [
+    "deloitte",
+    "pwc",
+    "kpmg",
+    "ey",
+    "accenture",
+    "bcg"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Lotus Bay Beverages, is one of Taiwan's largest drink makers, selling about 500 million units a year of bottled tea, water, juice and soft drinks, mostly in single-use PET bottles. Two pressures are coming. A new regulation requires at least 50% recycled PET, or rPET, in beverage bottles from 2028. And its largest customer, a national convenience-store chain, wants suppliers to cut packaging carbon per unit by 25% by 2030. Management is debating rPET, lighter bottles, aluminum cans and refill or reuse systems. Which packaging strategy should Lotus Bay adopt?",
+  "promptZh": "我們的客戶 Lotus Bay Beverages（蓮灣飲料）是台灣最大的飲料商之一，每年賣出約 5 億瓶（罐）茶飲、礦泉水、果汁和汽水，大部分是一次性 PET 寶特瓶。接下來有兩股壓力：第一，新法規要求 2028 年起飲料瓶至少要含 50% 的再生 PET（rPET）；第二，最大的通路客戶——一家全國連鎖便利商店——要求供應商在 2030 年前把每單位包材的碳排放降低 25%。管理層正在討論 rPET、瓶身輕量化、改用鋁罐，以及循環再利用（refill/reuse）等選項。Lotus Bay 應該採取什麼樣的包材策略？",
+  "objective": "Choose a PET packaging strategy that complies with the 2028 50% rPET rule and meets the retailer's −25% carbon-per-unit target by 2030, at roughly flat unit cost and within NT$500M of capex.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metric",
+      "answer": "Comply with the 2028 rPET rule, which is non-negotiable, and hit −25% packaging CO2e per unit by 2030 for the retailer, at minimum added cost. The CFO wants packaging cost per unit to stay roughly flat."
+    },
+    {
+      "topic": "Portfolio",
+      "answer": "500M units a year: 400M PET bottles (mostly 500–600 ml tea and water; ~20% of PET volume is carbonated), 50M aluminum cans, 40M cartons and 10M returnable glass bottles for restaurants (Exhibit 1). Focus on the PET portfolio."
+    },
+    {
+      "topic": "Regulation (case assumption)",
+      "answer": "From 1 January 2028, PET beverage bottles sold in Taiwan must contain at least 50% food-grade recycled PET, averaged across a company's portfolio. Non-compliance means fines and probable delisting by major retailers."
+    },
+    {
+      "topic": "Retailer requirement",
+      "answer": "The convenience-store chain, 35% of Lotus Bay's sales, wants packaging CO2e per unit 25% below 2025 levels by 2030, with annual reporting from 2027."
+    },
+    {
+      "topic": "rPET supply",
+      "answer": "Food-grade rPET is produced by a handful of licensed recyclers, and demand is rising across Asia as more countries set recycled-content rules (prices in Exhibit 3). Lotus Bay has a supply contract with one recycler (volume details: see facts)."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "Board decision this quarter. Lightweight bottles and rPET line changes take about 12 months; a new canning line or refill system about 24 months."
+    },
+    {
+      "topic": "Competitors",
+      "answer": "One competitor has launched canned water and tea marketed as 'infinitely recyclable'. Another sells one premium SKU in a 100% rPET bottle."
+    },
+    {
+      "topic": "Budget",
+      "answer": "Up to NT$500M of capex is available for the packaging transition over three years."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Today's bottle",
+      "detail": "The standard 500 ml PET bottle weighs 20 g and costs NT$2.00 to package: resin NT$1.00, plus preform conversion, cap and label NT$1.00."
+    },
+    {
+      "topic": "Resin prices (2026)",
+      "detail": "Virgin PET NT$50/kg; food-grade rPET NT$75/kg (Exhibit 3)."
+    },
+    {
+      "topic": "Carbon factors",
+      "detail": "Virgin PET ~3 kg CO2e per kg; rPET ~1 kg CO2e per kg. Cap, label, conversion and transport add about 40 g CO2e per bottle. Today's bottle: 20 g × 3 + 40 = 100 g CO2e."
+    },
+    {
+      "topic": "Contracted rPET supply",
+      "detail": "Lotus Bay's recycler can supply at most 3,500 tonnes of food-grade rPET a year from 2028. No more volume is available in Taiwan before 2030 except imports at a much higher price."
+    },
+    {
+      "topic": "Lightweighting",
+      "detail": "R&D has validated a 16 g bottle for still tea and water (80% of PET volume). Carbonated drinks need a thicker wall, so 18 g is the lightest feasible. Lightweighting needs new preform molds and blow-molder upgrades: NT$200M, about 12 months."
+    },
+    {
+      "topic": "Aluminum cans",
+      "detail": "Moving 100M units from PET to cans would need a new canning line (NT$500M, 24 months). Cans cost NT$3.00 per 500 ml-equivalent and emit about 120 g CO2e at 50% recycled aluminum."
+    },
+    {
+      "topic": "Refill / returnable glass",
+      "detail": "Returnable glass or refill for restaurants and office delivery: NT$300M capex for a washing line and crates; NT$2.50 and about 60 g CO2e per trip at ~20 trips per bottle. Realistic ceiling about 10% of volume."
+    },
+    {
+      "topic": "Consumer research",
+      "detail": "In blind handling tests, 70% of consumers could not tell a 16 g bottle from a 20 g bottle. 15% say they would pay NT$3 more for a '100% recycled bottle' SKU. An office refill pilot in 7 offices reached only 20% usage."
+    },
+    {
+      "topic": "PET spend",
+      "detail": "400M PET bottles × NT$2.00 = NT$800M of PET packaging spend in 2026."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Bucket 1 – Hard constraints: does each option comply with the 50% rPET rule, and is it feasible in time (lead time vs. January 2028) and with available rPET supply?",
+      "Bucket 2 – Targets: carbon per unit vs. the −25% retailer target.",
+      "Bucket 3 – Economics: packaging cost per unit and annual cost impact, capex and payback, sensitivity to rPET prices.",
+      "Bucket 4 – Market and execution: consumer acceptance, channel fit (retail vs. on-premise), competitor positioning, supplier risk, phasing."
+    ],
+    "keyHypotheses": [
+      "rPET supply, not cost, may be the binding constraint.",
+      "Using less plastic (lightweighting) can offset the rPET premium and reduce the rPET tonnage needed.",
+      "Cans and refill sound sustainable but may not win on carbon per unit, cost or reach for a mainly retail portfolio."
+    ],
+    "redFlags": [
+      "Picking the option that 'sounds greenest' without checking carbon and cost per unit",
+      "Ignoring rPET availability",
+      "Ignoring lead times vs. the 2028 deadline",
+      "A generic 'pros and cons' list without numbers"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this decision?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Set decision criteria: compliance (≥50% rPET), feasibility (rPET supply, lead time vs. 2028), carbon per unit vs. the −25% target, cost per unit, annual cost and capex, and market fit (consumer acceptance, channels, competitors). Screen each option on the hard constraints first, then compare the survivors on cost and carbon, then phase the plan.",
+      "calculation": null,
+      "insight": "Separate hard constraints (regulation, supply, deadline) from optimization criteria (cost, carbon, brand) so the group doesn't debate options that can't work.",
+      "goodAnswerSignals": [
+        "Separates must-haves from nice-to-haves",
+        "Asks about rPET supply or lead times early",
+        "Proposes a simple scoring or screening approach"
+      ],
+      "followUps": [
+        "Which criterion would you check first, and why?",
+        "Who inside Lotus Bay would you need to involve?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here are the options management shortlisted for the PET portfolio. What stands out?",
+      "exhibitId": "ex2",
+      "dataToGive": null,
+      "expectedAnswer": "Option A (50% rPET in today's bottle) complies but costs +NT$0.25 per unit (+NT$100M a year) and cuts carbon only 20%, missing the −25% target. Option B (50% rPET, 16 g bottle) complies, is cost-neutral at NT$2.00 and cuts carbon 28%. Option C (100% rPET, 16 g) cuts 44% but costs +NT$0.20 (+NT$80M a year). Option D (cans) costs 50% more and emits 20% more carbon than today's bottle. Option E (refill) is low-carbon per trip but limited to ~10% of volume, with high capex. Cans, the most talked-about option, are worse than every rPET option on both cost and carbon.",
+      "calculation": "Carbon vs. 100 g today: A 80 (−20%), B 72 (−28%), C 56 (−44%), D 120 (+20%), E 60 (−40%, limited channels). Annual cost vs. today on 400M bottles: A +0.25 × 400M = +NT$100M; B 0; C +0.20 × 400M = +NT$80M; D for 100M units: +1.00 × 100M = +NT$100M plus NT$500M capex.",
+      "insight": "The real contest is among the rPET options. Lightweighting turns a +NT$100M compliance cost into zero.",
+      "goodAnswerSignals": [
+        "Converts unit numbers into annual impact",
+        "Compares each option with the −25% target",
+        "Challenges the cans option with data"
+      ],
+      "followUps": [
+        "Why is the lightweight bottle cost-neutral even with expensive rPET? (16 g × NT$62.5/kg = NT$1.00 of resin, the same as 20 g of virgin PET.)",
+        "Why do cans emit more carbon per unit here?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Lotus Bay's recycler can supply at most 3,500 tonnes of food-grade rPET a year from 2028. Which options are actually feasible?",
+      "exhibitId": null,
+      "dataToGive": "Contracted rPET supply: at most 3,500 tonnes a year from 2028; no extra domestic volume before 2030. (In the group format, only Mei holds this number; she shares it when invited.)",
+      "expectedAnswer": "With today's 20 g bottle, the 50% rule needs 4,000 t of rPET, 500 t more than available, so option A is infeasible. The 16 g bottle at 50% needs 3,200 t, which fits with ~9% headroom. 100% rPET needs 6,400 t, which is far out of reach. Lightweighting is what makes compliance possible.",
+      "calculation": "rPET needed = bottles × weight × rPET share. A: 400M × 20 g × 50% = 4,000 t > 3,500 t (infeasible). B: 400M × 16 g × 50% = 3,200 t ≤ 3,500 t (feasible, 300 t headroom). C: 400M × 16 g × 100% = 6,400 t (infeasible). With carbonated drinks at 18 g: (320M × 16 g + 80M × 18 g) × 50% = 3,280 t (still feasible).",
+      "insight": "Lightweighting isn't just a cost lever; it is the only way to comply with the available rPET supply. Today's bottle cannot comply.",
+      "goodAnswerSignals": [
+        "Converts bottles × grams into tonnes correctly",
+        "Concludes that option A is infeasible despite being 'the simple option'",
+        "Notices the thin headroom and flags supply risk"
+      ],
+      "followUps": [
+        "What if the recycler delivers only 3,000 t?",
+        "How would you secure more rPET for the future?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Is the NT$200M lightweighting investment worth it, and how exposed is each option to rPET prices?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked: assume rPET could rise to NT$85/kg by 2028 if regional demand keeps growing; virgin PET stays at NT$50/kg.",
+      "expectedAnswer": "Compared with option A (if it were feasible), option B saves NT$0.25 per bottle = NT$100M a year, so the NT$200M pays back in about 2 years. Option B is also much less exposed to rPET inflation. At NT$85/kg, option A's cost rises to NT$2.35 (+NT$140M a year) while B rises only to NT$2.08 (+NT$32M a year), because B uses 20% less resin.",
+      "calculation": "Payback: NT$200M ÷ NT$100M per year = 2 years. At rPET NT$85/kg, the 50/50 blend costs (50 + 85) ÷ 2 = NT$67.5/kg. A: 20 g × 67.5 = NT$1.35 resin → NT$2.35/unit → +0.35 × 400M = +NT$140M/year. B: 16 g × 67.5 = NT$1.08 → NT$2.08/unit → +0.08 × 400M = +NT$32M/year.",
+      "insight": "The lighter bottle pays back in about two years and acts as a hedge against rising rPET prices, which have already gone from a 9% to a 50% premium over virgin PET since 2022.",
+      "goodAnswerSignals": [
+        "Computes payback correctly",
+        "Reads the rPET price trend from the exhibit and tests a sensitivity",
+        "Explains why lighter bottles reduce exposure"
+      ],
+      "followUps": [
+        "R&D says carbonated drinks (20% of PET volume) can only go to 18 g. Does the answer change? (Cost +NT$0.125 × 80M = +NT$10M a year; carbon 76 g for those bottles, portfolio ≈ −27%; rPET 3,280 t. Still works.)",
+        "Should Lotus Bay lock in a fixed rPET price now?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "Beyond the core bottle switch, what else could Lotus Bay do to reduce supply risk and go further on sustainability?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Supply: a long-term rPET offtake with a price index, a second recycler, co-investing in a bottle-to-bottle recycling line, a take-back program with the convenience-store chain, supporting a deposit-return scheme. Product: a premium 100% rPET SKU (15% would pay +NT$3), label-less bottles, lighter caps, clear PET only (no colored bottles or PVC sleeves) to improve recyclability, larger formats. Channel: an on-premise refill or returnable pilot for restaurants and offices, scaled only if usage improves. Reporting: a carbon-accounting system ready for the retailer in 2027, on-pack communication.",
+      "calculation": null,
+      "insight": "The core strategy is lightweight + 50% rPET; secure supply and create a premium niche around it rather than betting the portfolio on new formats.",
+      "goodAnswerSignals": [
+        "Includes supply-security ideas, not just product ideas",
+        "Gives refill a scoped role (pilot, on-premise)",
+        "Links ideas back to the regulation and retailer target"
+      ],
+      "followUps": [
+        "Which idea would you pitch to the convenience-store chain?",
+        "How would you design the refill pilot so it actually gets used?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The sales director insists cans are what young consumers want and the competitor is winning with them. Should Lotus Bay move into cans?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Not as the compliance or carbon strategy. Moving 100M units would cost +NT$100M a year plus NT$500M of capex, add carbon (+20% per unit) and take 24 months, which misses the 2028 deadline and uses the whole capex budget. 'Infinitely recyclable' marketing doesn't survive the retailer's carbon reporting, so there is a greenwashing risk. A targeted can SKU for a premium or youth segment could be tested later through a co-packer if the margins support it, using the existing 50M can volume as a base.",
+      "calculation": "100M units × (3.00 − 2.00) = +NT$100M a year; capex NT$500M = the entire 3-year budget; carbon 120 g vs. 72 g for option B.",
+      "insight": "Separate the marketing question (do young consumers like cans?) from the sustainability question (do cans cut carbon and meet the rule?).",
+      "goodAnswerSignals": [
+        "Uses numbers rather than opinion to push back",
+        "Leaves room for a scoped marketing test",
+        "Raises the greenwashing risk"
+      ],
+      "followUps": [
+        "How would you say this to the sales director without losing him?",
+        "What evidence would change your mind about cans?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "Please present your recommendation to the CEO.",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: make the 16 g lightweight bottle with 50% rPET the core PET strategy from 2028. It is the only option that complies within available rPET supply (3,200 t vs. 3,500 t), cuts carbon ~28% and keeps unit cost flat for NT$200M of capex. Add a premium 100% rPET SKU and an on-premise refill pilot; don't move into cans. Risks: thin supply headroom, a tight 12-month timeline, rPET prices. Next steps: approve capex, lock in supply, prepare carbon reporting.",
+      "calculation": null,
+      "insight": "Lead with the supply constraint; it is the fact that makes the decision.",
+      "goodAnswerSignals": [
+        "Answer-first, with the supply and carbon numbers",
+        "Addresses both the regulation and the retailer target",
+        "Phasing and risks included"
+      ],
+      "followUps": [
+        "What would you do if the lightweight program slips by 6 months?",
+        "What does the board need to approve today?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Lotus Bay unit sales by packaging format, 2026",
+      "kind": "pie",
+      "unit": "million units",
+      "categories": [
+        "PET bottles",
+        "Aluminum cans",
+        "Beverage cartons",
+        "Returnable glass (on-premise)"
+      ],
+      "series": [
+        {
+          "name": "Units sold",
+          "values": [
+            400,
+            50,
+            40,
+            10
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Lotus Bay sales data",
+      "note": "Total 500 million units."
+    },
+    {
+      "id": "ex2",
+      "title": "PET portfolio packaging options: cost, carbon and investment per 500 ml unit",
+      "kind": "table",
+      "unit": "NT$ and g CO2e per unit; NT$ M capex",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Option",
+          "Bottle weight (g)",
+          "Recycled content",
+          "Packaging cost per unit (NT$)",
+          "CO2e per unit (g)",
+          "One-off capex (NT$ M)",
+          "Lead time"
+        ],
+        "rows": [
+          [
+            "Today: virgin PET bottle",
+            "20",
+            "0%",
+            "2.00",
+            "100",
+            "–",
+            "–"
+          ],
+          [
+            "A. 50% rPET, current bottle",
+            "20",
+            "50%",
+            "2.25",
+            "80",
+            "0",
+            "6 months"
+          ],
+          [
+            "B. 50% rPET, lightweight bottle",
+            "16",
+            "50%",
+            "2.00",
+            "72",
+            "200",
+            "12 months"
+          ],
+          [
+            "C. 100% rPET, lightweight bottle",
+            "16",
+            "100%",
+            "2.20",
+            "56",
+            "200",
+            "12 months"
+          ],
+          [
+            "D. Aluminum can (50% recycled aluminum)",
+            "n/a",
+            "50%",
+            "3.00",
+            "120",
+            "500 per 100M units",
+            "24 months"
+          ],
+          [
+            "E. Returnable glass / refill (on-premise and office only)",
+            "n/a",
+            "Reused ~20 times",
+            "2.50 per trip",
+            "60 per trip",
+            "300",
+            "24 months"
+          ]
+        ]
+      },
+      "source": "Lotus Bay R&D and procurement; supplier quotes; lifecycle assessment by external consultant",
+      "note": "Cost includes resin, conversion, cap and label (plus washing and reverse logistics for E). CO2e covers materials, conversion and outbound transport."
+    },
+    {
+      "id": "ex3",
+      "title": "PET resin prices in Taiwan, 2022–2026",
+      "kind": "line",
+      "unit": "NT$ per kg",
+      "categories": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "series": [
+        {
+          "name": "Virgin PET",
+          "values": [
+            55,
+            52,
+            50,
+            48,
+            50
+          ]
+        },
+        {
+          "name": "Food-grade rPET",
+          "values": [
+            60,
+            65,
+            70,
+            72,
+            75
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Industry price reporting; Lotus Bay procurement",
+      "note": "Annual average contract prices."
+    }
+  ],
+  "recommendation": {
+    "answer": "Make a 16 g lightweight bottle with 50% rPET (option B) the core PET strategy from 2028, complemented by a premium 100% rPET SKU and a small on-premise refill pilot, rather than switching to cans. It is the only option that complies within the available rPET supply, cuts packaging carbon by ~28% and keeps unit cost flat.",
+    "reasons": [
+      "Feasibility: with today's 20 g bottle the 50% rule needs 4,000 t of rPET vs. 3,500 t of secured supply; the 16 g bottle needs only 3,200 t.",
+      "Economics: lightweighting offsets the rPET premium, so unit cost stays at NT$2.00 vs. NT$2.25 for option A. That saves NT$100M a year, pays back the NT$200M capex in ~2 years and limits exposure to further rPET price rises.",
+      "Carbon: −28% per unit (≈ −27% including heavier carbonated bottles) meets the retailer's −25% target, while cans would raise carbon by 20% and cost 50% more."
+    ],
+    "risks": [
+      "rPET supply headroom is thin (~9%; ~7% including carbonated bottles), and rPET prices are up 25% since 2022.",
+      "The 12-month lightweight conversion leaves little buffer before the January 2028 deadline.",
+      "Consumer perception of thinner bottles; carbonated SKUs can only reach 18 g.",
+      "Competitors' 'infinitely recyclable' can marketing; future rules may tighten (e.g., higher rPET shares)."
+    ],
+    "nextSteps": [
+      "Approve the NT$200M lightweight program now, starting with the highest-volume tea and water SKUs.",
+      "Lock in a long-term, index-linked rPET offtake, qualify a second recycler and explore bottle-to-bottle collection with the convenience-store chain.",
+      "Launch a premium 100% rPET SKU and a 6-month on-premise refill pilot.",
+      "Build carbon reporting for the retailer before 2027."
+    ]
+  },
+  "commonMistakes": [
+    "Jumping to cans because they 'feel' sustainable, without checking cost and carbon per unit.",
+    "Choosing option A (simplest compliance) without checking rPET supply.",
+    "Choosing 100% rPET without checking supply (6,400 t needed).",
+    "Treating lightweighting only as a cost lever and missing its role in making compliance feasible.",
+    "Ignoring lead times: 24-month projects miss the 2028 deadline.",
+    "In the group discussion: not inviting quieter teammates, so the supply constraint never surfaces."
+  ],
+  "interviewerNotes": [
+    "Group format: the assessor plays all three teammates. Jason opens strongly for cans within the first two minutes; Mei stays silent unless invited or asked about supply; Leo drifts to refill stations and Gen-Z campaigns.",
+    "Mei reveals the 3,500 t supply cap only if someone asks her directly, asks about rPET supply, or invites her view. If no one has by minute 15, she may say quietly 'I had a question about supply…'; note whether the candidate picks it up.",
+    "Candidate-led format: give the supply cap only when the candidate asks about rPET availability. Curveball: 'R&D says carbonated drinks can only go to 18 g.' Strong candidates recompute: rPET 3,280 t (still feasible), carbon ≈ −27%, +NT$10M a year.",
+    "Great vs. good: great candidates turn the supply number into the decisive argument, test Jason's cans idea with data rather than opinion, give Leo's ideas a scoped place (premium SKU or pilot), and keep the group on time."
+  ],
+  "writtenCase": null,
+  "groupCase": {
+    "readMinutes": 10,
+    "discussionMinutes": 25,
+    "brief": "Lotus Bay Beverages: packaging strategy 2028–2030 (discussion brief)\n\nLotus Bay is one of Taiwan's largest beverage companies, selling about 500 million units a year of ready-to-drink tea, bottled water, juice and carbonated soft drinks. As Exhibit 1 shows, 80% of units are sold in single-use PET bottles; aluminum cans, cartons and returnable glass for restaurants make up the rest. The standard 500 ml PET bottle weighs 20 g and costs NT$2.00 to package (resin NT$1.00; preform conversion, cap and label NT$1.00).\n\nTwo external pressures are converging. First, a new regulation will require every PET beverage bottle sold in Taiwan to contain at least 50% food-grade recycled PET (rPET) from 1 January 2028; non-compliant products face fines and probable delisting. Second, Lotus Bay's largest customer, a national convenience-store chain that accounts for 35% of sales, has told suppliers to cut packaging carbon per unit by 25% versus 2025 by 2030, with annual reporting from 2027.\n\nManagement has shortlisted five options for the PET portfolio (Exhibit 2): (A) 50% rPET in today's bottle; (B) 50% rPET in a new 16 g lightweight bottle; (C) 100% rPET in the lightweight bottle; (D) moving part of the portfolio to aluminum cans; and (E) returnable glass or refill systems for restaurants and offices. R&D has validated the 16 g bottle for still tea and water. Lightweighting needs new preform molds and blow-molder upgrades costing about NT$200M and takes roughly 12 months.\n\nFood-grade rPET is getting more expensive as more countries in the region introduce recycled-content rules (Exhibit 3): its premium over virgin resin grew from under 10% in 2022 to 50% in 2026. The CFO wants packaging cost per unit to stay roughly flat and has capped transition capex at NT$500M over three years.\n\nOpinions inside the company differ. The sales director believes cans are the future because a competitor's canned tea is popular with younger consumers. The sustainability manager wants to go 'all in' on 100% rPET. Operations warns that any line change must be finished by the end of 2027.\n\nKey data\n- PET volume: 400M bottles a year; 2026 PET packaging spend NT$800M\n- Virgin PET NT$50/kg; food-grade rPET NT$75/kg (2026)\n- Carbon factors: virgin PET ~3 kg CO2e/kg; rPET ~1 kg CO2e/kg; cap, label, conversion and transport ~40 g CO2e per bottle\n\nYour task as a team (25 minutes): agree on a recommended packaging strategy for the PET portfolio for 2028–2030, covering which option or combination, the rough annual cost impact, how it meets both the regulation and the retailer target, phasing, and key risks. One person will present the group's recommendation to the CEO in 3 minutes at the end.",
+    "exhibitIds": [
+      "ex1",
+      "ex2",
+      "ex3"
+    ],
+    "task": "As a group, agree within 25 minutes on a recommended PET packaging strategy for 2028–2030: the option or combination, its annual cost impact, how it meets the 50% rPET rule and the −25% carbon target, the phasing and the key risks. Then one member presents it to the CEO in 3 minutes.",
+    "teammates": [
+      {
+        "name": "Jason",
+        "style": "Dominant and confident former FMCG sales manager. Talks fast, opens the discussion by pushing hard for aluminum cans ('the competitor's canned tea is winning with Gen Z, and cans are infinitely recyclable'), interrupts others and brushes aside numbers he hasn't worked out himself. Will come round if shown clear data respectfully.",
+        "privateInfo": null
+      },
+      {
+        "name": "Mei",
+        "style": "Quiet, analytical and precise. Has worked through the numbers carefully but speaks only when someone invites her in or asks a direct question; gives short, factual answers and doesn't fight for airtime.",
+        "privateInfo": "She read the appendix of the supplier contract: Lotus Bay's recycler can supply at most 3,500 tonnes of food-grade rPET a year from 2028, and no more domestic volume is available before 2030 except expensive imports. She has worked out that today's 20 g bottle needs 400M × 20 g × 50% = 4,000 t to comply, but the 16 g bottle needs only 3,200 t, and 100% rPET would need 6,400 t."
+      },
+      {
+        "name": "Leo",
+        "style": "Creative and enthusiastic but tangential. Jumps to refill stations in convenience stores, deposit-return apps and Gen-Z social-media campaigns; loses track of the task and the clock unless someone links his ideas back to the decision.",
+        "privateInfo": "From a recent marketing study: in blind handling tests 70% of consumers couldn't tell a 16 g bottle from a 20 g bottle; 15% of consumers would pay NT$3 more for a '100% recycled bottle' SKU; an office refill pilot in 7 offices reached only 20% usage."
+      }
+    ],
+    "assessorFocus": [
+      "Draws out Mei's rPET supply number by inviting her in, and uses it to change the group's direction",
+      "Handles Jason's dominance respectfully: acknowledges the cans idea, tests it with data (cost +50%, carbon +20%, 24-month lead time) and moves the group on",
+      "Channels Leo's creativity into concrete, scoped ideas (premium 100% rPET SKU, on-premise refill pilot) without derailing the discussion",
+      "Quantitative grounding: rPET tonnage, cost per unit, annual cost impact, carbon reduction vs. the −25% target",
+      "Structure and time management: proposes an agenda, checks the time, drives the group to a decision",
+      "Synthesis: a clear, answer-first group recommendation with phasing and risks that credits teammates' contributions"
+    ]
+  }
+}

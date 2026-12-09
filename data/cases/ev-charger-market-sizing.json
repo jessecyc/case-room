@@ -1,0 +1,446 @@
+{
+  "id": "ev-charger-market-sizing",
+  "version": 1,
+  "title": {
+    "zh": "天力電機：2030 年台灣電動車充電樁市場規模",
+    "en": "Tienli Electric: Sizing Taiwan's 2030 EV Charger Market"
+  },
+  "summary": {
+    "zh": "一家台灣建築用配電設備製造商考慮進入電動車充電樁市場，需要估算 2030 年台灣家用與公共充電樁的年度市場規模（台數與金額），並判斷應鎖定哪個區隔。",
+    "en": "A Taiwanese maker of building electrical equipment is considering entering the EV charger business and needs the 2030 annual market for home and public chargers in Taiwan, in units and NT$, plus a view on which segment to target."
+  },
+  "industry": "Energy / Electrical Equipment",
+  "caseType": "market_sizing",
+  "formats": [
+    "interviewer_led",
+    "candidate_led"
+  ],
+  "difficulty": 1,
+  "estimatedMinutes": 20,
+  "firmFit": [
+    "mckinsey",
+    "bcg",
+    "bain",
+    "accenture",
+    "kearney",
+    "lek"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Tienli Electric, is a Taiwanese company that makes switchgear, distribution panels and smart meters for residential buildings. With electric-vehicle sales growing quickly, the CEO is considering entering the EV charger business. Before going any further, she wants to understand how big the opportunity is. How large do you think the annual market for EV chargers in Taiwan will be in 2030, both in number of units and in New Taiwan dollars, covering home chargers and public chargers? How would you go about estimating it?",
+  "promptZh": "我們的客戶天力電機（Tienli Electric）是一家台灣公司，生產住宅大樓用的配電盤、開關設備和智慧電表。隨著電動車銷量快速成長，CEO 正在考慮進入電動車充電樁（EV charger）市場。在進一步評估之前，她想先知道這個機會有多大。你覺得 2030 年台灣 EV charger 的年度市場規模會有多大？請用台數和新台幣金額來估，範圍包含家用充電樁和公共充電樁。你會怎麼估？",
+  "objective": "Estimate Taiwan's 2030 annual market for home and public EV chargers in units and NT$, then recommend which segment Tienli should target as a new entrant.",
+  "clarifications": [
+    {
+      "topic": "Scope",
+      "answer": "Passenger cars only, both battery-electric and plug-in hybrid. Exclude electric scooters, buses and trucks. Taiwan only."
+    },
+    {
+      "topic": "Definition of market",
+      "answer": "Chargers newly installed during calendar year 2030. Value = what buyers pay for hardware plus installation. Exclude electricity sales, charging fees and software subscriptions."
+    },
+    {
+      "topic": "Segments",
+      "answer": "Home = chargers at a private residence (detached houses or apartment-building parking). Public = chargers open to the public (car parks, malls, highway service areas, roadside). Workplace and fleet depots are out of scope."
+    },
+    {
+      "topic": "Unit definition",
+      "answer": "One unit = one charging point (one car can charge at a time)."
+    },
+    {
+      "topic": "Client background",
+      "answer": "Tienli has revenue of about NT$6B, sells to about 300 property developers and property-management companies, and has a network of about 400 certified electricians. It has no power-electronics capability for DC fast chargers today."
+    },
+    {
+      "topic": "Purpose",
+      "answer": "The CEO wants a quick view of size to decide whether the market is worth entering, and where to start."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "New car sales",
+      "detail": "Taiwan passenger-car sales are about 450k a year and are expected to stay roughly flat to 2030."
+    },
+    {
+      "topic": "EV share forecast",
+      "detail": "Plug-in EV share of new car sales is forecast to rise from 8% in 2025 to 30% in 2030, in line with the government target (see Exhibit 1). EVs on the road at end-2024: about 90k."
+    },
+    {
+      "topic": "Home parking of new EV buyers",
+      "detail": "Survey of prospective EV buyers: 35% live in detached or terraced houses with their own parking, 35% in apartment buildings with an assigned parking space, 30% have no dedicated parking (Exhibit 3)."
+    },
+    {
+      "topic": "Home installation rates",
+      "detail": "Of new EV buyers with their own parking, about 90% in detached houses install a home charger. In apartment buildings only about 60% do, because installation needs the management committee's approval and the building's electrical capacity is shared. Buyers without dedicated parking rely on public charging."
+    },
+    {
+      "topic": "Home charger prices",
+      "detail": "A 7 kW AC wallbox costs about NT$25k. Installation costs about NT$15k in a detached house and about NT$35k in an apartment building (long cable runs, a separate meter or load management)."
+    },
+    {
+      "topic": "Public charging today",
+      "detail": "About 12.6k public charging points for about 126k plug-in EVs at end-2025, i.e. about 10 EVs per public charging point. Assume the ratio stays about the same to 2030."
+    },
+    {
+      "topic": "Public charger mix and prices",
+      "detail": "New public installations are about 80% AC (7–22 kW) and 20% DC fast chargers (60 kW and above) by units. Installed cost: about NT$80k for an AC point and about NT$1.5M for a DC fast charger including grid connection. DC hardware prices are falling about 8% a year."
+    },
+    {
+      "topic": "Competition",
+      "detail": "Automakers bundle a home charger with about half of new EV sales through their dealers. Public DC purchases are concentrated: the top four charging-point operators make about 70% of purchases, mostly from large global DC hardware makers."
+    },
+    {
+      "topic": "Apartment-building pain points",
+      "detail": "A typical apartment building's electrical capacity supports only 10–20% of parking spaces charging at the same time without load management. Management committees worry about safety, fair cost-sharing and billing each resident for electricity."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Split by segment: home (detached houses vs apartment buildings) and public (AC vs DC fast), because drivers and prices differ.",
+      "Home units = new EVs sold in 2030 × share with dedicated parking (by housing type) × installation rate; value = units × (hardware + installation price by housing type).",
+      "Public units = new public points needed in 2030 = change in EV stock (≈ new EVs sold) ÷ EVs per public point; value = units × mix (AC vs DC) × installed price.",
+      "Sanity checks: value per EV sold, comparison with benchmarks, and the swing factors (EV adoption, EVs-per-charger ratio, replacement demand)."
+    ],
+    "keyHypotheses": [
+      "Home chargers dominate units, public DC chargers dominate value.",
+      "The annual market is a flow driven by new EV sales, not by the EV stock."
+    ],
+    "redFlags": [
+      "Sizing the stock of chargers instead of the annual market",
+      "One blended number with no home vs public or AC vs DC split",
+      "Ignoring that many Taiwanese live in apartment buildings without easy charger installation",
+      "Precise-looking numbers without stating assumptions or a sanity check"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you structure your estimate?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Market = annual new installations in 2030, split into home and public. Home: new EVs sold in 2030 × share with dedicated parking, split by detached house vs apartment building × installation rate × (hardware + installation price). Public: new public points needed = increase in EV stock ÷ EVs per public point, split AC vs DC × installed price. Optional: replacement of ageing chargers and used-EV buyers. Finish with a sanity check.",
+      "calculation": null,
+      "insight": "Recognizing the market is a flow tied to new EV sales, and that housing type drives home installation in Taiwan.",
+      "goodAnswerSignals": [
+        "Segments home vs public, and AC vs DC",
+        "Uses new EV sales (flow) for home and EV stock growth for public",
+        "Brings in Taiwan-specific housing (apartment buildings)",
+        "Mentions a sanity check up front"
+      ],
+      "followUps": [
+        "Why not just take the number of EVs on the road?",
+        "Would you include plug-in hybrids?",
+        "What is the single most important assumption?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is a forecast for car sales. How many plug-in EVs will be sold in 2030, and roughly how many will be on the road by the end of 2030?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: about 90k plug-in EVs on the road at end-2024; ignore scrappage.",
+      "expectedAnswer": "About 135k new plug-in EVs in 2030 (30% of 450k). Stock: 90k + (36 + 50 + 68 + 86 + 108 + 135)k = 90k + 483k ≈ 573k at end-2030, up from about 438k at end-2029. The 2030 market is driven by the 135k flow.",
+      "calculation": "2030 EV sales = 450k × 30% = 135k. Cumulative 2025–2030 sales = 36 + 50 + 68 + 86 + 108 + 135 = 483k. Stock end-2030 = 90k + 483k = 573k; end-2029 = 573k − 135k = 438k.",
+      "insight": "EV sales roughly quadruple from 2025 to 2030, so the 2030 charger market is driven by a large annual inflow of new EVs.",
+      "goodAnswerSignals": [
+        "Reads 30% × 450k quickly",
+        "Distinguishes flow (sales) from stock",
+        "Notes the forecast depends on the government target being met"
+      ],
+      "followUps": [
+        "How confident are you in the 30% figure?",
+        "Would scrappage of old EVs matter by 2030?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Let's start with home chargers. How many units and how much value in 2030?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked: installation rates 90% for detached houses and 60% for apartment buildings with an assigned space. Wallbox NT$25k; installation NT$15k (detached) or NT$35k (apartment building).",
+      "expectedAnswer": "Detached: 135k × 35% × 90% ≈ 42.5k units at NT$40k ≈ NT$1.7B. Apartment buildings: 135k × 35% × 60% ≈ 28.4k units at NT$60k ≈ NT$1.7B. Total home ≈ 71k units and ≈ NT$3.4B. No dedicated parking (30%) → no home charger.",
+      "calculation": "Detached: 135k × 0.35 = 47.25k × 0.9 = 42.5k units × (25k + 15k) = NT$1.70B. Apartment: 135k × 0.35 = 47.25k × 0.6 = 28.35k units × (25k + 35k) = NT$1.70B. Total: 42.5k + 28.35k ≈ 70.9k units; NT$3.4B.",
+      "insight": "Apartment buildings deliver fewer units but the same value as detached houses, because installation is harder and more expensive, and the low 60% installation rate shows unmet demand.",
+      "goodAnswerSignals": [
+        "Segments by housing type and applies different installation rates and prices",
+        "Keeps the math clean and rounds sensibly",
+        "Notices that apartment-building value equals detached value despite fewer units"
+      ],
+      "followUps": [
+        "What would happen to this number if apartment installation rates rose to 80%?",
+        "Should we add people who buy a second-hand EV, or who replace an old charger?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Now public chargers. How many will be installed in 2030, and what is that worth?",
+      "exhibitId": "ex2",
+      "dataToGive": "If asked: Taiwan has about 10 EVs per public charging point today; assume it stays there. New public installations are 80% AC and 20% DC by units. Installed cost NT$80k per AC point, NT$1.5M per DC fast charger.",
+      "expectedAnswer": "At 10 EVs per public point, the 135k increase in EV stock needs about 13.5k new public points in 2030 (stock 438k → 573k means 43.8k → 57.3k points). AC: 10.8k × NT$80k ≈ NT$0.86B. DC: 2.7k × NT$1.5M ≈ NT$4.05B. Public total ≈ 13.5k units and ≈ NT$4.9B. Total market ≈ 84k units and ≈ NT$8.3B, with home 41% of value and public DC alone about half.",
+      "calculation": "New points = 135k ÷ 10 = 13.5k (check: 573k / 10 − 438k / 10 = 57.3k − 43.8k = 13.5k). AC = 13.5k × 80% = 10.8k × NT$80k = NT$0.864B. DC = 13.5k × 20% = 2.7k × NT$1.5M = NT$4.05B. Public = NT$4.9B. Total = 70.9k + 13.5k ≈ 84k units; NT$3.4B + NT$4.9B ≈ NT$8.3B. DC share of value ≈ 4.05 / 8.3 ≈ 49%.",
+      "insight": "Public chargers are only about 16% of units but about 60% of value; DC fast chargers alone are about half of the NT$ market.",
+      "goodAnswerSignals": [
+        "Uses the change in stock, not the total stock",
+        "Explains why Taiwan's ratio might differ from the US or Korea in Exhibit 2",
+        "Splits AC vs DC and notices the value concentration in DC",
+        "Adds home and public into a clear total"
+      ],
+      "followUps": [
+        "Taiwan has many drivers without home parking. Should the ratio move toward Korea's or the US's?",
+        "What if the ratio fell to 7 EVs per point?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "How would you sanity-check this, and what are the biggest factors that could make your 2030 number wrong?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Sanity check: NT$8.3B ÷ 135k EVs ≈ NT$62k of charging hardware and installation per EV sold, roughly 5% of a typical EV price; and about 0.6 chargers per new EV. Swing factors: EV adoption (if the share reaches 20% instead of 30%, the market is about NT$5.5B); the EVs-per-public-point ratio (at 7 instead of 10, public rises to about NT$7.0B and the total to about NT$10.4B); apartment installation rates (regulation, load-management technology); DC price deflation (about 8% a year); plug-in hybrid share (PHEV owners install fewer chargers); replacement demand for early chargers; automaker bundling; battery-swapping or workplace charging substituting for home or public chargers.",
+      "calculation": "Value per EV: 8.3B ÷ 135k ≈ NT$62k. Low-adoption case: 20% / 30% = 2/3 → 8.3 × 2/3 ≈ NT$5.5B. Ratio 7: public 4.9 × 10/7 ≈ NT$7.0B; total ≈ 3.4 + 7.0 = NT$10.4B.",
+      "insight": "The estimate is most sensitive to EV adoption and the public charging ratio; a range of roughly NT$5–10B is honest.",
+      "goodAnswerSignals": [
+        "Uses a top-down or per-EV check, not just restating assumptions",
+        "Quantifies at least one sensitivity",
+        "Names Taiwan-specific factors (apartment buildings, government target)"
+      ],
+      "followUps": [
+        "Which single assumption would you research first?",
+        "Would you present a point estimate or a range to the CEO?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "Here is a snapshot of each segment. Given Tienli's capabilities, which segment should it target first?",
+      "exhibitId": "ex4",
+      "dataToGive": "If asked about the client: Tienli sells switchgear, distribution panels and smart meters to about 300 developers and property-management companies, has about 400 certified electricians, and has no DC power-electronics capability.",
+      "expectedAnswer": "Target home charging in apartment buildings. It is about 28k units and NT$1.7B in 2030 (a fifth of the market), with the highest margins (30–35%), fragmented competition and recurring load-management and billing revenue. Its pain points are exactly Tienli's strengths: building electrical capacity, metering, management committees and developers. Public DC is the biggest pool (about NT$4B) but needs power electronics Tienli lacks, has concentrated buyers and falling prices. Detached-house home charging is crowded and half of it is bundled by automakers. Public AC is small (about NT$0.9B) and tender-driven, but a reasonable second step via property-management and car-park customers.",
+      "calculation": "Apartment segment: 28.35k units, NT$1.70B ≈ 20% of NT$8.3B. Public DC: NT$4.05B (49%) but no capability fit. Detached: NT$1.70B, about half bundled by automakers → about NT$0.85B contestable for independents.",
+      "insight": "The most attractive segment for a new entrant is not the largest one; it is the one where the client's existing customers and skills solve the buyers' hardest problem.",
+      "goodAnswerSignals": [
+        "Uses explicit criteria: size, growth, margin, competition, capability fit, right to win",
+        "Rejects the largest segment with reasons",
+        "Links the recommendation to Tienli's specific assets",
+        "Suggests a sequencing (apartment buildings first, public AC next)"
+      ],
+      "followUps": [
+        "The CEO says: 'DC is half the market, why leave it to others?' What do you say?",
+        "How would Tienli win the first 50 apartment buildings?",
+        "Should Tienli make the wallbox itself or partner with a hardware maker?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "Summarize your answer for the CEO in 30 seconds.",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Taiwan's EV charger market should be about NT$8B a year by 2030 (range NT$5–10B): about 71k home chargers worth NT$3.4B and about 13.5k public chargers worth NT$4.9B, mostly in DC fast charging. Tienli should enter through home charging in apartment buildings, about 28k units and NT$1.7B, with the best margins and the best fit with its developer relationships, metering and electrician network, and leave DC fast charging to specialists. Next steps: validate apartment installation rates and pricing with 10–15 management committees and developers, and pilot a whole-building charging package.",
+      "calculation": null,
+      "insight": "Answer first: size with a range, then the targeted segment and why.",
+      "goodAnswerSignals": [
+        "Gives total plus split in under 30 seconds",
+        "States a range, not false precision",
+        "Clear segment recommendation with a reason and next step"
+      ],
+      "followUps": [
+        "What would make you change your recommendation?",
+        "What's the first thing you'd do on Monday?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Taiwan new passenger-car sales and plug-in EV sales, 2025–2030F",
+      "kind": "line",
+      "unit": "Thousand vehicles",
+      "categories": [
+        "2025",
+        "2026F",
+        "2027F",
+        "2028F",
+        "2029F",
+        "2030F"
+      ],
+      "series": [
+        {
+          "name": "All new passenger cars",
+          "values": [
+            450,
+            450,
+            450,
+            450,
+            450,
+            450
+          ]
+        },
+        {
+          "name": "Plug-in EVs (BEV + PHEV)",
+          "values": [
+            36,
+            50,
+            68,
+            86,
+            108,
+            135
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Industry association forecast (illustrative)",
+      "note": "Plug-in EV share: 8% (2025), 11%, 15%, 19%, 24%, 30% (2030F)."
+    },
+    {
+      "id": "ex2",
+      "title": "Plug-in EVs per public charging point, selected markets, 2025",
+      "kind": "bar",
+      "unit": "EVs per public charging point",
+      "categories": [
+        "South Korea",
+        "Netherlands",
+        "China",
+        "Taiwan",
+        "EU average",
+        "United States",
+        "Norway"
+      ],
+      "series": [
+        {
+          "name": "EVs per public charging point",
+          "values": [
+            2,
+            5,
+            8,
+            10,
+            13,
+            25,
+            30
+          ]
+        }
+      ],
+      "horizontal": true,
+      "table": null,
+      "source": "Industry sources, rounded (illustrative)",
+      "note": "Lower = more public charging points per EV."
+    },
+    {
+      "id": "ex3",
+      "title": "Prospective EV buyers in Taiwan by home parking situation",
+      "kind": "pie",
+      "unit": "% of respondents",
+      "categories": [
+        "Detached / terraced house with own parking",
+        "Apartment building with assigned parking space",
+        "No dedicated parking"
+      ],
+      "series": [
+        {
+          "name": "Share",
+          "values": [
+            35,
+            35,
+            30
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Consumer survey of prospective EV buyers (n = 1,500)",
+      "note": null
+    },
+    {
+      "id": "ex4",
+      "title": "EV charger segments in Taiwan: buyers, margins and competition",
+      "kind": "table",
+      "unit": "Qualitative",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Segment",
+          "Main buyer",
+          "Typical gross margin",
+          "Competitive landscape",
+          "What buyers struggle with"
+        ],
+        "rows": [
+          [
+            "Home – detached houses",
+            "EV owner, often via car dealer",
+            "20–25%",
+            "Automakers bundle chargers with ~50% of EV sales; many imported brands",
+            "Little; simple installation"
+          ],
+          [
+            "Home – apartment buildings",
+            "Management committee and residents; developers for new builds",
+            "30–35% plus recurring load-management and billing fees",
+            "Fragmented small electricians; no clear leader",
+            "Shared electrical capacity, safety approval, billing each resident"
+          ],
+          [
+            "Public – AC",
+            "Car-park operators, malls, local governments",
+            "15–20%",
+            "Price-driven public tenders; many suppliers",
+            "Low utilization, price"
+          ],
+          [
+            "Public – DC fast",
+            "Charging-point operators, automakers",
+            "15–20%, prices falling ~8% a year",
+            "Top 4 operators make ~70% of purchases; global hardware makers dominate",
+            "Grid connection, uptime, power electronics"
+          ]
+        ]
+      },
+      "source": "Expert interviews; company websites",
+      "note": null
+    }
+  ],
+  "recommendation": {
+    "answer": "Taiwan's EV charger market should be about NT$8B a year by 2030 (range roughly NT$5–10B): about 71k home chargers worth NT$3.4B and about 13.5k public chargers worth NT$4.9B, half of the total in DC fast chargers. Tienli should enter through home charging in apartment buildings, about 28k units and NT$1.7B in 2030, rather than chase the larger public DC segment.",
+    "reasons": [
+      "Home: 135k new EVs × 35% detached × 90% ≈ 42.5k units at NT$40k (NT$1.7B), plus 135k × 35% apartment × 60% ≈ 28.4k units at NT$60k (NT$1.7B).",
+      "Public: 135k new EVs ÷ 10 EVs per point ≈ 13.5k points; 10.8k AC × NT$80k ≈ NT$0.9B and 2.7k DC × NT$1.5M ≈ NT$4.05B.",
+      "The apartment-building segment has the highest margins (30–35%), recurring load-management and billing revenue, fragmented competition and low current installation rates (60%), i.e. unmet demand.",
+      "Its pain points (shared electrical capacity, metering, management-committee approval) match Tienli's switchgear and smart-meter products, developer relationships and electrician network.",
+      "Public DC is the largest pool but requires power electronics Tienli lacks, has concentrated buyers and falling prices; detached homes are half bundled by automakers."
+    ],
+    "risks": [
+      "EV adoption may fall short of the 30% target (at 20% the market is about NT$5.5B).",
+      "Apartment installation rates depend on regulation and management committees; slow approvals limit growth.",
+      "Automakers or large electrical brands could launch whole-building solutions.",
+      "Tienli must source or develop a competitive wallbox and load-management software."
+    ],
+    "nextSteps": [
+      "Interview 10–15 management committees and developers to validate installation rates, willingness to pay and decision process.",
+      "Decide make vs partner for wallbox hardware and load-management software.",
+      "Pilot a 'whole-building EV-ready' package with two developers on new projects and two existing buildings.",
+      "Revisit public AC as a second step through existing car-park and property-management customers."
+    ]
+  },
+  "commonMistakes": [
+    "Sizing the installed base (all chargers on the road) instead of 2030 annual installations",
+    "Using total EV stock rather than the 2030 increase for public chargers",
+    "Treating all homes the same and ignoring apartment buildings, which dominate Taiwan housing",
+    "Giving one blended price for public chargers and missing that DC is about half the value",
+    "Recommending the largest segment (public DC) without considering capability fit and competition",
+    "No sanity check or range on a highly uncertain forecast"
+  ],
+  "interviewerNotes": [
+    "Short case: keep the pace brisk. Give the data in q3 and q4 only when the candidate states what they need; if they get stuck, offer the assumptions.",
+    "No calculator: accept rounding such as 135k × 35% ≈ 47k and totals of 70–72k home units and NT$8–8.5B overall.",
+    "In q4, if the candidate uses the total EV stock (573k ÷ 10 = 57k), ask: 'Is that how many will be installed in 2030?'",
+    "In q6, push back as the CEO: 'DC is half the market, why leave it to others?' Strong candidates hold the line with capability fit, buyer concentration and price deflation, and propose a sequence rather than a flat no.",
+    "Great vs good: great candidates segment home charging by housing type without being prompted and connect the sizing to the segment choice; good candidates size correctly but pick a segment on size alone."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "interview-flow",
+    "title": "一場面試的完整流程",
+    "summary": "45 分鐘首輪的逐分鐘時間表、interviewer-led 與 candidate-led 的差異、首輪與終輪，以及每個階段面試官在看什麼。",
+    "group": "基礎"
+  },
+  {
+    "slug": "scoring-and-mistakes",
+    "title": "評分方式與常見錯誤",
+    "summary": "各公司的評分面向、1／3／5 錨點表、pass 決策規則、自動紅旗、提示階梯，以及如何讀懂 Case Room 的報告。",
+    "group": "基礎"
+  },
+  {
+    "slug": "book-methods",
+    "title": "經典書籍與系統的方法論精華",
+    "summary": "Case in Point、Victor Cheng、Crack the Case、Hacking the Case Interview、issue tree 與金字塔原理的重點，整合成一套解題流程。",
+    "group": "方法論"
+  },
+  {
+    "slug": "core-skills",
+    "title": "核心技能逐項攻略",
+    "summary": "釐清、架構、假設驅動、市場估算、心算、讀圖、腦力激盪、總結與被挑戰時的回應，每項附好壞說法對照。",
+    "group": "方法論"
+  },
+  {
+    "slug": "frameworks",
+    "title": "各案型架構模板",
+    "summary": "14 種案型的關鍵問題、bucket、常見 aha、客製化方法與範例開場，從獲利、M&A 到指標根因。",
+    "group": "方法論"
+  },
+  {
+    "slug": "fit-and-pei",
+    "title": "Fit 與 PEI 行為面試攻略",
+    "summary": "McKinsey PEI 四面向與深挖追問、BCG／Bain 差異、STAR／CAR／Amazon LP、動機題、故事庫模板與台灣常見題。",
+    "group": "方法論"
+  },
+  {
+    "slug": "firms-overview",
+    "title": "各公司面試方式總覽",
+    "summary": "MBB、一線策略顧問、四大與 Accenture、Mastercard、外商策略職的流程、案子形式、fit 與評分重點比較。",
+    "group": "各公司"
+  },
+  {
+    "slug": "taiwan-guide",
+    "title": "台灣求職在地情報",
+    "summary": "哪些公司在台北有辦公室、中英混用的面試語言模式、四大與外商在台灣的實際流程心得與準備建議。",
+    "group": "各公司"
+  },
+  {
+    "slug": "special-formats",
+    "title": "特殊形式攻略",
+    "summary": "書面案與簡報、團體案、非同步錄影面試、指標根因與帶回家作業，以及 partner 終輪的矛盾數據。",
+    "group": "特殊形式"
+  },
+  {
+    "slug": "practice-plan",
+    "title": "用 Case Room 練習的建議計畫",
+    "summary": "4 週與 8 週課表、每日例行訓練、如何用報告找弱點、何時換成實戰模式，以及如何搭配真人 case partner。",
+    "group": "練習"
+  }
+]

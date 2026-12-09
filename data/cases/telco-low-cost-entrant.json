@@ -1,0 +1,433 @@
+{
+  "id": "telco-low-cost-entrant",
+  "version": 1,
+  "title": {
+    "zh": "電信業者如何回應低價數位品牌的攻擊",
+    "en": "Mobile Operator vs. a Digital Low-Cost Entrant"
+  },
+  "summary": {
+    "zh": "台灣第二大電信業者面對一個主打 599 元 5G 吃到飽的純數位新品牌，攜碼轉出持續增加，CEO 必須決定要降價、推出自有低價品牌，還是按兵不動。",
+    "en": "Taiwan's number-two mobile operator faces a digital-only brand selling NT$599 unlimited 5G; port-outs are rising and the CEO must choose between matching price, launching a low-cost brand of its own, or holding firm."
+  },
+  "industry": "Telecommunications",
+  "caseType": "competitive_response",
+  "formats": [
+    "candidate_led",
+    "interviewer_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": [
+    "bcg",
+    "bain",
+    "oliver_wyman",
+    "mckinsey",
+    "strategyand",
+    "pwc"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Harbor Telecom, is Taiwan's number-two mobile operator, with 8 million subscribers. Three months ago Neon, a digital-only brand backed by a large e-commerce group, launched an unlimited 5G data plan at NT$599 a month. That is half the price of Harbor's NT$1,199 unlimited plan, with no contract, five-minute eSIM sign-up and app-only customer service. Port-outs to Neon are rising every week, and the board is nervous. The CEO is weighing three moves: match the price, launch Harbor's own low-cost brand, or do nothing. How should Harbor respond?",
+  "promptZh": "我們的客戶 Harbor Telecom（海港電信）是台灣第二大的行動電信業者，有 800 萬用戶。三個月前，一家大型電商集團旗下的純數位品牌 Neon 推出月租 599 元的 5G 吃到飽方案——價格只有 Harbor 1,199 元吃到飽的一半——不綁約、eSIM 五分鐘開通、客服全部在 app 上處理。攜碼轉出到 Neon 的用戶每週都在增加，董事會很緊張。CEO 正在考慮三條路：跟進降價、推出 Harbor 自己的低價品牌（fighter brand），或者按兵不動。Harbor 應該怎麼回應？",
+  "objective": "Minimize the revenue and profit damage from Neon's entry over the next 2–3 years by defending the at-risk customers without giving away price on the rest of the base.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metric",
+      "answer": "Protect mobile service revenue and EBITDA over the next 2–3 years. The board cares about revenue and profit, not subscriber count for its own sake."
+    },
+    {
+      "topic": "The entrant",
+      "answer": "Neon is an MVNO running on a competitor's network: no stores, no handset subsidies, no family bundles. Its parent e-commerce group has 10M members and cross-sells Neon in its shopping app. The unlimited plan is throttled under fair use above 100 GB; Neon also sells a NT$199 light plan."
+    },
+    {
+      "topic": "Harbor's customer base",
+      "answer": "8.0M subscribers in five segments (Exhibit 1). Average revenue per user is NT$650 a month, so monthly mobile service revenue is about NT$5.2B."
+    },
+    {
+      "topic": "Cost structure",
+      "answer": "Network costs are mostly fixed, so for this discussion treat revenue changes as contribution changes. The exception is the running cost of any new brand."
+    },
+    {
+      "topic": "Competitors",
+      "answer": "The number-one and number-three operators haven't responded yet and are watching Harbor (list prices in Exhibit 3). Analysts expect them to follow within weeks if Harbor cuts its main-brand price."
+    },
+    {
+      "topic": "Regulation",
+      "answer": "Number portability takes one day. Sub-brands are allowed. Plan prices must be published, but individual retention offers to customers who want to leave are allowed."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "The CEO wants a decision within 6 weeks. A digital sub-brand could launch in about 4 months, reusing the IT stack of Harbor's prepaid brand."
+    },
+    {
+      "topic": "Contracts",
+      "answer": "Handset customers are on 24–30-month contracts; about 40% of them come off contract each year."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Port-out trend",
+      "detail": "About 25,000 port-outs a month to Neon and rising; about 80% come from young SIM-only customers (Segment A)."
+    },
+    {
+      "topic": "Unlimited-plan base",
+      "detail": "3.0M Harbor subscribers are on unlimited plans, at an average realized price of NT$1,000 a month after discounts (list NT$1,199)."
+    },
+    {
+      "topic": "Proposed digital brand",
+      "detail": "NT$599 (use NT$600 for the math). SIM-only, eSIM, app-only service; no handset, no family or broadband bundle, no stores."
+    },
+    {
+      "topic": "Digital brand running cost",
+      "detail": "Platform, digital marketing and customer service: NT$30M a month."
+    },
+    {
+      "topic": "Digital brand acquisition",
+      "detail": "Expected to win about 50,000 subscribers from other operators in the first year."
+    },
+    {
+      "topic": "Segment A survey",
+      "detail": "Survey of 2,000 Segment A customers (Exhibit 2): with no response, 30% would switch to Neon. If Harbor launches a NT$599 digital brand, 10% would still switch to Neon, 40% would move to Harbor's digital brand and 50% would stay on their current plan. Treat stated intentions as actual behaviour for this analysis."
+    },
+    {
+      "topic": "Retention ('save desk')",
+      "detail": "Harbor's save desk can make targeted offers to customers who request a port-out code; historically it keeps about 1 in 5 of them."
+    },
+    {
+      "topic": "'More-for-more' option",
+      "detail": "Adding a streaming/gaming bundle to Segment A plans would cost ~NT$50 per subscriber per month and is expected to cut A's switching intent from 30% to about 20%."
+    },
+    {
+      "topic": "Brand perception",
+      "detail": "Harbor's NPS is +15 overall but −5 among under-30s, who rate its app and plan flexibility poorly."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Bucket 1 – Understand the threat: what Neon offers and to whom; which Harbor segments are at risk (switching propensity × ARPU), how fast, and what drives switching (price, data, contract freedom, digital experience).",
+      "Bucket 2 – Response options: do nothing; price match on the main brand; fighter brand; targeted retention or 'more-for-more' bundles; non-price moves (network quality, app, loyalty).",
+      "Bucket 3 – Economics of each option: revenue saved vs. revenue given away (repricing, cannibalization), new customers won, running costs, breakeven.",
+      "Bucket 4 – Strategic risks: competitor reaction and price war, brand dilution, contract roll-offs, execution speed."
+    ],
+    "keyHypotheses": [
+      "The threat is concentrated in a narrow, price-sensitive, out-of-contract segment rather than spread across the base.",
+      "A base-wide price match would cost far more than the revenue at risk.",
+      "A fighter brand only pays off if cannibalization of loyal customers is limited by strong fences."
+    ],
+    "redFlags": [
+      "Treating the 8M base as homogeneous",
+      "Recommending a price cut without sizing the repricing cost",
+      "Counting everyone who joins the fighter brand as 'saved'",
+      "Ignoring competitor reactions"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this?",
+      "exhibitId": null,
+      "dataToGive": "If asked about competitor pricing, show Exhibit 3.",
+      "expectedAnswer": "Segment the base to find who is at risk and how much revenue is at stake; lay out response options (do nothing, price match, fighter brand, targeted retention or more-for-more, non-price moves); evaluate each on revenue saved vs. revenue given away, cost, breakeven and competitor reaction; then consider brand, contract roll-offs and implementation.",
+      "calculation": null,
+      "insight": "A competitive response starts with 'who exactly is at risk', because a response targeted at the wrong scope can cost more than the threat.",
+      "goodAnswerSignals": [
+        "Starts from customer segments rather than from options",
+        "Includes cannibalization and competitor reaction in the evaluation",
+        "Considers non-price responses"
+      ],
+      "followUps": [
+        "What would you want to know about Neon itself?",
+        "Which segment do you expect to be most at risk, and why?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is Harbor's subscriber base by segment. Who is at risk, and how much monthly revenue is at stake?",
+      "exhibitId": "ex1",
+      "dataToGive": null,
+      "expectedAnswer": "Revenue at risk is about NT$360M a month (~NT$4.3B a year, ~7% of revenue). Segment A (young SIM-only heavy data users) accounts for NT$270M, or 75% of the risk, while making up only 12.5% of subscribers and ~17% of revenue. The other segments are protected by bundles, handset contracts or low data needs.",
+      "calculation": "Revenue at risk = subscribers × switch % × ARPU. A: 1.0M × 30% × 900 = NT$270M. B: 2.5M × 2% × 600 = NT$30M. C: 2.0M × 2% × 1,000 = NT$40M. D: 1.5M × 5% × 200 = NT$15M. E: 1.0M × 1% × 500 = NT$5M. Total = NT$360M/month (× 12 ≈ NT$4.3B/year) = 360 ÷ 5,200 ≈ 7% of revenue. Segment A = 270 ÷ 360 = 75%. Subscribers at risk: 475,000 (~6%).",
+      "insight": "The threat is narrow and deep: one segment drives three-quarters of the risk. Any response should be aimed at Segment A, not at the whole base.",
+      "goodAnswerSignals": [
+        "Calculates revenue at risk by segment, not just subscriber counts",
+        "Highlights the 75% concentration in Segment A",
+        "Explains why other segments are sticky (bundles, contracts)"
+      ],
+      "followUps": [
+        "Why are Segment C customers so loyal today, and will that last?",
+        "What makes Segment A strategically important beyond today's revenue?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "The CEO's first instinct is to cut Harbor's unlimited price to NT$600 to match Neon. What would that cost compared with doing nothing?",
+      "exhibitId": null,
+      "dataToGive": "3.0M subscribers are on unlimited plans at an average realized price of NT$1,000 a month. Assume a price match would stop all churn to Neon.",
+      "expectedAnswer": "Repricing the unlimited base costs NT$1.2B a month, 3.3× the total revenue at risk. Even if it stopped every port-out (saving NT$360M), Harbor would be NT$840M a month (~NT$10B a year) worse off than doing nothing, and competitors would likely follow, starting a price war.",
+      "calculation": "3.0M × (1,000 − 600) = NT$1.2B/month given away. Best case saves NT$360M → net −NT$840M/month vs. doing nothing (≈ −NT$10B/year). 1,200 ÷ 360 ≈ 3.3×.",
+      "insight": "A base-wide price match is the worst option: Harbor would pay NT$1.2B a month to protect NT$0.36B.",
+      "goodAnswerSignals": [
+        "Sizes the repricing cost on the whole unlimited base",
+        "Compares it with the revenue at risk, not with zero",
+        "Mentions the risk of competitor retaliation"
+      ],
+      "followUps": [
+        "What if Harbor only cut the price for new customers?",
+        "Would a smaller cut, say to NT$899, work?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Now let's look at the fighter-brand option. Using this survey of Segment A, what is the net monthly impact of launching a NT$599 digital brand compared with doing nothing?",
+      "exhibitId": "ex2",
+      "dataToGive": "Use NT$600 for the brand's price. Running cost NT$30M a month. Expected to win 50,000 subscribers from other operators. Segment A has 1.0M subscribers at ARPU NT$900. Ignore effects on other segments for now; the brand is fenced (no handsets, no bundles).",
+      "expectedAnswer": "The 40% of Segment A moving to the digital brand is two different groups: 20% who would otherwise have left for Neon (saved) and 20% who would have stayed (cannibalized). Saved: +NT$120M. Cannibalization: −NT$60M. New customers: +NT$30M. Running cost: −NT$30M. Net +NT$60M a month (~NT$720M a year) vs. doing nothing. It stays positive as long as fewer than 400,000 loyal Segment A customers trade down (57% of the 700,000 who would stay).",
+      "calculation": "Switch to Neon falls 30% → 10%: 20% × 1.0M = 200,000 saved × NT$600 = +NT$120M. 'Stay' falls 70% → 50%: 200,000 trade down × (900 − 600) = −NT$60M. New: 50,000 × 600 = +NT$30M. Running cost −NT$30M. Net = 120 − 60 + 30 − 30 = +NT$60M/month ≈ NT$720M/year. Breakeven downtraders = (120 + 30 − 30) ÷ 300 = 400,000 (= 400 ÷ 700 ≈ 57% of loyal A customers).",
+      "insight": "Half of the customers moving to the new brand would have stayed anyway, so cannibalization halves the gross benefit. The fighter brand pays off only if it is fenced well enough to stop loyal customers trading down en masse.",
+      "goodAnswerSignals": [
+        "Splits the 40% into saved vs. cannibalized customers",
+        "Includes new customers won and running costs",
+        "Computes breakeven cannibalization"
+      ],
+      "followUps": [
+        "What if 100,000 handset-contract customers (ARPU NT$1,000) move to the digital brand when their contracts end? (−100,000 × 400 = −NT$40M/month, wiping out two-thirds of the gain.)",
+        "How much would you trust stated survey intentions?",
+        "Would you price the brand at NT$599 or at NT$699?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "How would you design the fighter brand to keep cannibalization low, and what else could Harbor do to keep Segment A loyal?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Fences: a separate brand name and identity; SIM-only/eSIM; no handset financing; no family or broadband bundles; app-only service with no store support; fewer perks (roaming, priority network access); fair-use throttling; credit-card payment only; no automatic in-place migration for main-brand customers (they port like any switcher). Loyalty and retention for A: targeted save-desk offers; 'more-for-more' bundles (streaming, gaming, 5G priority) on the main brand; a better app and more flexible plans (data top-ups, pause months); family or friends plans to lock in social groups; partnerships with platforms young users love; network-quality messaging (Neon runs on someone else's network); contract-renewal offers ahead of roll-offs.",
+      "calculation": null,
+      "insight": "The fighter brand's value lives in its fences. The main brand should move toward 'more for more' rather than 'same for less'.",
+      "goodAnswerSignals": [
+        "Lists concrete fences tied to what loyal customers value",
+        "Includes non-price retention levers for Segment A",
+        "Thinks about contract roll-offs proactively"
+      ],
+      "followUps": [
+        "Which fence would you test first?",
+        "The 'more-for-more' bundle costs NT$50 per subscriber and cuts A's churn intent to 20%. Is it worth it? (Saves 100,000 × 900 = NT$90M vs. 1.0M × 50 = NT$50M cost → +NT$40M/month, less than the fighter brand's +NT$60M but complementary.)"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The CMO objects: 'A cheap sub-brand will cheapen Harbor and teach customers our product is only worth NT$600. Let's do nothing and compete on network quality.' How do you respond?",
+      "exhibitId": null,
+      "dataToGive": "If asked: about 40% of handset-contract customers come off contract each year; NPS among under-30s is −5.",
+      "expectedAnswer": "The brand risk is real, but doing nothing isn't free: it loses ~NT$270M a month in Segment A alone, and today's 25-year-olds are tomorrow's family and handset customers. Network quality doesn't address price-sensitive heavy users, and Harbor's NPS among under-30s is already negative. Mitigate the brand risk with a separate identity, no Harbor-branded price communication and strict fences. Set guardrails: track internal migration against the 400,000 breakeven, with kill or adjust criteria. The real question is whether Harbor or Neon captures the price-sensitive segment.",
+      "calculation": null,
+      "insight": "Doing nothing has a price; the decision is about who captures the price-sensitive segment, not whether it exists.",
+      "goodAnswerSignals": [
+        "Acknowledges the brand risk and offers concrete mitigations",
+        "Quantifies the cost of doing nothing",
+        "Raises contract roll-offs and the long-term value of young customers"
+      ],
+      "followUps": [
+        "What would make you pull the plug on the fighter brand?",
+        "How would you expect the number-one operator to react?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The CEO needs a recommendation for the board. What do you tell her?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: don't match Neon's price on the main brand; launch a tightly fenced NT$599 digital brand aimed at young SIM-only users, plus targeted retention on the main brand. The fighter brand is worth ~+NT$60M a month vs. doing nothing, while a price match would cost ~NT$840M a month. Then the reasons, the risks (cannibalization above 400,000, contract roll-offs, competitor moves) and the next steps.",
+      "calculation": null,
+      "insight": "Lead with the contrast between the two options (+NT$60M vs. −NT$840M a month) and the concentration of the threat.",
+      "goodAnswerSignals": [
+        "Answer-first with both key numbers",
+        "Explains why the response is targeted",
+        "Concrete next steps and KPIs"
+      ],
+      "followUps": [
+        "What do you do in the four months before the new brand launches?",
+        "Which KPI would you report to the board every month?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Harbor Telecom subscriber base by segment, 2026",
+      "kind": "table",
+      "unit": "M subscribers; NT$ per month; %",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Segment",
+          "Subscribers (M)",
+          "ARPU (NT$/month)",
+          "On unlimited plans",
+          "Out of contract",
+          "Stated likelihood to switch to Neon within 12 months"
+        ],
+        "rows": [
+          [
+            "A. Young SIM-only heavy data users (18–30)",
+            1,
+            900,
+            "80%",
+            "90%",
+            "30%"
+          ],
+          [
+            "B. Families with mobile + broadband bundles",
+            2.5,
+            600,
+            "20%",
+            "50%",
+            "2%"
+          ],
+          [
+            "C. Handset contract customers",
+            2,
+            1000,
+            "75%",
+            "10%",
+            "2%"
+          ],
+          [
+            "D. Value and light users (low-tier, prepaid)",
+            1.5,
+            200,
+            "0%",
+            "100%",
+            "5%"
+          ],
+          [
+            "E. Business and SME lines",
+            1,
+            500,
+            "20%",
+            "30%",
+            "1%"
+          ],
+          [
+            "Total",
+            8,
+            650,
+            "38%",
+            "52%",
+            "~6%"
+          ]
+        ]
+      },
+      "source": "Harbor customer data; customer survey, September 2026",
+      "note": "Switching likelihood assumes no response from Harbor."
+    },
+    {
+      "id": "ex2",
+      "title": "Segment A: stated 12-month behaviour under two Harbor scenarios",
+      "kind": "stackedBar",
+      "unit": "% of Segment A subscribers",
+      "categories": [
+        "Harbor does not respond",
+        "Harbor launches a NT$599 digital brand"
+      ],
+      "series": [
+        {
+          "name": "Stay on current Harbor plan",
+          "values": [
+            70,
+            50
+          ]
+        },
+        {
+          "name": "Move to Harbor's NT$599 digital brand",
+          "values": [
+            0,
+            40
+          ]
+        },
+        {
+          "name": "Switch to Neon",
+          "values": [
+            30,
+            10
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Harbor customer survey, n = 2,000 Segment A customers, September 2026",
+      "note": "Treat stated intentions as actual behaviour for this analysis."
+    },
+    {
+      "id": "ex3",
+      "title": "Unlimited 5G data plan list prices in Taiwan, October 2026",
+      "kind": "bar",
+      "unit": "NT$ per month",
+      "categories": [
+        "Operator 1 (incumbent)",
+        "Harbor Telecom",
+        "Operator 3 (incumbent)",
+        "Neon (digital-only MVNO)"
+      ],
+      "series": [
+        {
+          "name": "Monthly list price",
+          "values": [
+            1399,
+            1199,
+            1199,
+            599
+          ]
+        }
+      ],
+      "horizontal": true,
+      "table": null,
+      "source": "Operator websites",
+      "note": "Incumbent plans include store service and handset-financing options; Neon is SIM-only."
+    }
+  ],
+  "recommendation": {
+    "answer": "Don't match Neon's price on the main brand. Launch a tightly fenced NT$599 digital-only Harbor brand aimed at young SIM-only users, alongside targeted retention on the main brand. The new brand is worth about +NT$60M a month vs. doing nothing, while a price match would cost about NT$840M a month.",
+    "reasons": [
+      "The threat is concentrated: Segment A is 12.5% of subscribers but 75% of the NT$360M of monthly revenue at risk.",
+      "A base-wide price match gives away NT$1.2B a month on 3.0M unlimited subscribers to protect NT$360M, and would likely trigger a price war with the other incumbents.",
+      "The fighter brand keeps 200,000 would-be churners (+NT$120M) and wins 50,000 new customers (+NT$30M), net of NT$60M of cannibalization and NT$30M of running costs, for +NT$60M a month. It stays positive as long as fewer than 400,000 loyal Segment A customers trade down."
+    ],
+    "risks": [
+      "Cannibalization above the 400,000 breakeven, especially as handset-contract customers come off contract.",
+      "Brand dilution if the new brand is visibly 'Harbor-lite'.",
+      "The other incumbents launching their own fighter brands, or Neon cutting its price further.",
+      "Stated survey intentions may overstate or understate real behaviour."
+    ],
+    "nextSteps": [
+      "Design the fences (SIM-only, no handset, no bundles, app-only service, separate brand) and launch in ~4 months, online only.",
+      "In the meantime, use targeted save-desk offers and test a 'more-for-more' bundle for Segment A to slow port-outs.",
+      "Track weekly: port-outs by segment, internal migration (cannibalization) vs. the 400,000 breakeven, and gross adds from competitors.",
+      "Prepare renewal offers for handset customers ahead of the 2027–28 contract roll-off wave."
+    ]
+  },
+  "commonMistakes": [
+    "Averaging the threat across the base instead of segmenting, and missing that 75% of the risk sits in one segment.",
+    "Recommending a price match without computing its cost on the existing base.",
+    "Counting everyone who moves to the fighter brand as 'saved', ignoring customers who would have stayed.",
+    "Forgetting running costs and new-customer wins in the fighter-brand math.",
+    "Ignoring competitor reactions and contract roll-offs.",
+    "Recommending 'do nothing, compete on quality' without quantifying the loss."
+  ],
+  "interviewerNotes": [
+    "Run it BCG/Bain style: candidate-led, but expect quick segmentation. Show Exhibit 3 (prices) if they ask about competitors and Exhibit 1 when they ask who is leaving.",
+    "The key test is the stacked bar. Weak candidates say 'the fighter brand keeps 40% of Segment A'; strong ones split the 40% into 20% saved and 20% cannibalized.",
+    "Push back with the CMO's brand argument, then the contract roll-off curveball: 100,000 handset customers moving to the fighter brand = −NT$40M a month.",
+    "Great vs. good: great candidates quantify breakeven cannibalization (400,000), design concrete fences, and frame the decision as 'who captures the price-sensitive segment' rather than 'cheap vs. premium'."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

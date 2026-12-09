@@ -1,0 +1,360 @@
+{
+  "id": "bubble-tea-pe-diligence",
+  "version": 1,
+  "title": {
+    "zh": "燈葉茶飲：私募基金收購盡職調查",
+    "en": "Lantern Leaf Tea: Private Equity Due Diligence on a Bubble-Tea Chain"
+  },
+  "summary": {
+    "zh": "一家私募基金正在評估收購台灣手搖飲連鎖品牌「燈葉茶飲」，賣方開價 12 倍 EBITDA，經營團隊計畫靠海外直營店讓 EBITDA 五年翻倍，基金需要判斷該不該買、以什麼價格買。",
+    "en": "A private equity fund is evaluating the acquisition of a Taiwanese bubble-tea franchise chain priced at 12x EBITDA, whose management plans to double EBITDA in five years through company-owned overseas stores, and must decide whether to buy and at what price."
+  },
+  "industry": "Private Equity / Retail F&B",
+  "caseType": "private_equity",
+  "formats": ["candidate_led", "interviewer_led"],
+  "difficulty": 3,
+  "estimatedMinutes": 35,
+  "firmFit": ["bain", "lek", "ey_parthenon", "oliver_wyman", "mckinsey"],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Harborview Capital, is a private equity fund considering the acquisition of Lantern Leaf Tea, a Taiwanese bubble-tea chain with about 600 franchised stores across Taiwan. Lantern Leaf generated NT$500 million of EBITDA last year, and the founders are asking for 12 times EBITDA, or NT$6 billion. Management's plan is to double EBITDA within five years, mainly by opening 200 company-owned stores in Japan and the United States. Harborview targets 2.5 times its money over a five-year hold. Should Harborview buy Lantern Leaf, and at what price?",
+  "promptZh": "我們的客戶「港景資本」（Harborview Capital）是一家私募基金，正在評估收購台灣手搖飲連鎖品牌「燈葉茶飲」。燈葉在全台約有 600 家加盟店，去年 EBITDA 是新台幣 5 億元，創辦人開價 12 倍 EBITDA，也就是 60 億元。經營團隊的計畫是在五年內讓 EBITDA 翻倍，主要靠在日本和美國開 200 家直營店。港景資本的目標是五年持有期內達到 2.5 倍的投資報酬（MOIC）。請問：港景資本應該收購燈葉茶飲嗎？如果要買，合理的價格是多少？",
+  "objective": "Decide whether Harborview should acquire Lantern Leaf and at what maximum price, such that the investment returns at least 2.5x MOIC over a five-year hold under a realistic (diligence) case.",
+  "clarifications": [
+    {
+      "topic": "Return target",
+      "answer": "Harborview needs at least 2.5x MOIC on equity over a five-year hold, which is roughly a 20% IRR. The investment committee meets in six weeks."
+    },
+    {
+      "topic": "Deal structure",
+      "answer": "Banks will lend NT$2.0B (4x FY2025 EBITDA) of acquisition debt; the rest of the price is equity. For simplicity, assume net debt stays at NT$2.0B through the hold, because Taiwan cash flow will be reinvested in overseas store openings. Harborview would buy 100%; the CEO has agreed to stay for at least three years."
+    },
+    {
+      "topic": "Business model",
+      "answer": "In Taiwan, all stores are franchised. Lantern Leaf earns a 5% royalty on franchisee sales plus a margin on the tea leaves, tapioca, syrups and cups franchisees must buy from it. Franchisees fund their own stores. Overseas, Lantern Leaf runs 10 company-owned pilot stores (5 in Tokyo, 5 in Los Angeles) opened in 2024."
+    },
+    {
+      "topic": "Management plan",
+      "answer": "Management projects FY2030 EBITDA of NT$1.0B: modest Taiwan growth plus 200 company-owned stores in Japan and the US (about 100 each), each earning about NT$2.5M of store EBITDA at maturity."
+    },
+    {
+      "topic": "Geography",
+      "answer": "Taiwan is the core. Management's overseas plan covers only Japan and the US. Lantern Leaf has received unsolicited interest from master-franchise partners in Malaysia, Thailand and Vietnam, but management has not pursued it."
+    },
+    {
+      "topic": "Competition",
+      "answer": "Taiwan has roughly 23,000 tea-drink shops (about 100 per 100,000 people); the top five chains hold about 35% of the market. Lantern Leaf is a mid-priced brand ranked around fourth. Overseas, it competes with other Taiwanese brands and, in Southeast Asia, with fast-expanding low-price Chinese chains."
+    },
+    {
+      "topic": "Exit options",
+      "answer": "Likely exit routes are a sale to a strategic buyer (e.g., a regional F&B group) or another fund, or an IPO in Taiwan or Hong Kong. Comparable listed beverage-chain multiples have fallen from about 15x EBITDA in 2021 to about 10x today."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Taiwan store count",
+      "detail": "500 / 540 / 570 / 590 / 600 franchised stores in FY2021–FY2025. Closures rose from 5 in FY2021 to 25 in FY2025."
+    },
+    {
+      "topic": "Lantern Leaf FY2025 P&L",
+      "detail": "System (franchisee) sales NT$4.8B (600 stores × NT$8.0M). Royalties 5% = NT$240M. Supply-chain sales NT$1.44B (30% of system sales) at a 25% gross margin = NT$360M. Gross profit NT$600M; HQ costs NT$100M; EBITDA NT$500M."
+    },
+    {
+      "topic": "Profit mix",
+      "detail": "Supply-chain margin is 60% of Lantern Leaf's gross profit and royalties 40% — both depend directly on franchisee sales volume."
+    },
+    {
+      "topic": "Average Taiwan franchisee store",
+      "detail": "Sales NT$8.0M a year, store EBITDA NT$1.2M (15%), capex NT$3.0M funded by the franchisee. Franchisees typically open a new store only if payback is 3 years or less. In FY2021, store payback was about 1.8 years."
+    },
+    {
+      "topic": "Overseas capex",
+      "detail": "Company-owned stores cost about NT$12M each in Japan and NT$15M in the US. Management's 200-store plan needs about NT$2.7B of capex over five years."
+    },
+    {
+      "topic": "Diligence (DD) case",
+      "detail": "Harborview's commercial due diligence case for FY2030 EBITDA: Taiwan declines by NT$50M (franchisee economics), overseas reaches 140 stores (not 200) at NT$2.5M each = NT$350M, overseas overhead NT$100M → 500 − 50 + 350 − 100 = NT$700M. Exit multiple 10x."
+    },
+    {
+      "topic": "Southeast Asia master franchise",
+      "detail": "Partners fund and run the stores. Lantern Leaf earns about 10% of store sales (3% royalty plus supply margin) ≈ NT$0.6M per store a year, plus an upfront fee of about NT$30M per country. The three interested partners target about 200 stores by FY2030."
+    },
+    {
+      "topic": "Exchange rate",
+      "detail": "US$1 ≈ NT$32. Taiwan's tea-drink market of about US$3.0B is roughly NT$96B."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Market attractiveness: size and growth of bubble tea in Taiwan vs Japan, the US and Southeast Asia; saturation; fad risk",
+      "Target's position and core health: Taiwan franchise system (same-store sales, franchisee profitability and payback, openings vs closures), profit mix (royalty vs supply margin)",
+      "Growth plan and unit economics: overseas store payback by market, capex needs, realism of the 200-store ramp, asset-light alternatives",
+      "Valuation and returns: entry price and leverage, management vs diligence case EBITDA, exit multiple, MOIC/IRR, maximum price; key risks and deal protections"
+    ],
+    "keyHypotheses": [
+      "The Taiwan core is ex-growth and its franchisee economics are deteriorating, which threatens both royalties and supply margin",
+      "Company-owned overseas stores are capital-heavy and some markets (Japan) carry fad risk",
+      "At 12x, the price only works if management's plan and today's multiples both hold",
+      "Asset-light master franchising in Southeast Asia could be a better growth engine"
+    ],
+    "redFlags": [
+      "Jumping to the LBO math without testing the management plan",
+      "Treating the Taiwan business as a stable cash cow without checking franchisee health",
+      "Assuming the exit multiple equals the entry multiple",
+      "Generic 'market, competition, company, financials' checklist with no PE returns logic"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you structure your due diligence to answer Harborview's question?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "A PE-specific structure: (1) market — bubble-tea size, growth and saturation by geography, fad risk; (2) target's competitive position and core health — Taiwan franchise system, franchisee economics, profit mix; (3) growth plan — overseas store unit economics and payback, capex, realism of 200 stores, alternatives; (4) valuation and returns — entry at 12x with NT$2.0B debt, management vs diligence case, exit multiple, MOIC vs 2.5x, maximum price; plus key risks and deal protections. States an initial hypothesis, e.g. 'the price assumes the overseas plan works and multiples hold.'",
+      "calculation": "Entry: 12 × NT$500M = NT$6.0B EV; debt NT$2.0B (4x EBITDA); equity NT$4.0B.",
+      "insight": "In PE, the question is not just 'is this a good company?' but 'does it return 2.5x at this price under realistic assumptions?'",
+      "goodAnswerSignals": [
+        "Includes a returns/valuation bucket with entry, exit and leverage",
+        "Puts franchisee economics at the center of the Taiwan analysis",
+        "Plans to stress-test the management case rather than accept it",
+        "Mentions exit multiple risk"
+      ],
+      "followUps": [
+        "What would you check first in a six-week diligence?",
+        "Why do franchisee economics matter to a franchisor that doesn't own the stores?",
+        "What drives the returns in a deal like this?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Let's start with the market. What do you take away from this exhibit?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: Taiwan has about 100 tea-drink shops per 100,000 people versus about 3 in Japan and the US; Japan has gone through several bubble-tea boom-and-bust cycles.",
+      "expectedAnswer": "Taiwan is the largest market for Lantern Leaf but essentially flat (~1% a year, US$3.0B → 3.2B) and saturated at ~100 shops per 100,000 people — growth must come from abroad. Southeast Asia is the largest and fastest-growing pool (~12% a year, US$3.5B → 6.2B) but is not in management's plan. The US grows ~8% a year (US$2.5B → 3.7B). Japan, one of management's two target markets, is the smallest (US$1.0B → 1.2B), slow-growing, and has a history of boom-bust fads.",
+      "calculation": "Growth 2025–2030F: Taiwan 3.2 / 3.0 ≈ +7% (≈1% a year); Southeast Asia 6.2 / 3.5 ≈ +77% (≈12% a year); US 3.7 / 2.5 ≈ +48% (≈8% a year); Japan 1.2 / 1.0 = +20% (≈4% a year). Incremental pool: SEA +2.7B, US +1.2B, Japan +0.2B, Taiwan +0.2B (US$).",
+      "insight": "Management is targeting one attractive market (US) and one weak one (Japan) while ignoring the biggest growth pool (Southeast Asia).",
+      "goodAnswerSignals": [
+        "Ranks markets by size and growth, not just one dimension",
+        "Notices Japan is the weakest market in the plan",
+        "Points out that Southeast Asia is missing from the plan",
+        "Connects Taiwan's flat growth to the need to check the core business"
+      ],
+      "followUps": [
+        "Why might management have picked Japan anyway?",
+        "Southeast Asia is growing fastest. What makes it hard to win there?",
+        "If Taiwan is flat, is Lantern Leaf's Taiwan EBITDA safe?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "exhibit",
+      "ask": "Here is how Lantern Leaf's Taiwan franchise system has performed. What does it tell you about the core business?",
+      "exhibitId": "ex2",
+      "dataToGive": "Store count: 500 / 540 / 570 / 590 / 600 in FY2021–FY2025; closures rose from 5 to 25 a year. Average franchisee store: sales NT$8.0M, capex NT$3.0M. Supply-chain margin is 60% of Lantern Leaf's gross profit.",
+      "expectedAnswer": "Same-store sales went from +5% to −3%, and the average franchisee's store EBITDA margin fell from 20% to 15%. Store payback for a franchisee lengthened from about 1.8 years to 2.5 years — close to the 3-year threshold at which franchisees stop opening stores. Net openings have slowed from 40 to 10 a year and closures are rising. Since all of Lantern Leaf's profit (royalties plus supply margin) scales with franchisee sales, the Taiwan core is not a safe cash cow: if margins fall to ~12%, payback goes above 3 years, openings stop and closures accelerate. Management's +NT$100M Taiwan growth looks optimistic; a decline is more realistic.",
+      "calculation": "FY2025 store EBITDA: 15% × 8.0 = NT$1.2M → payback 3.0 / 1.2 = 2.5 years (vs ~1.8 years in FY2021). Stress: sales 7.5M × 12% = NT$0.9M → 3.0 / 0.9 ≈ 3.3 years, above the 3-year threshold. Net openings: +40 (FY2022), +30, +20, +10 (FY2025).",
+      "insight": "The franchisor looks healthy, but its franchisees are getting squeezed — and the franchisor's profit depends entirely on their volume and willingness to open stores.",
+      "goodAnswerSignals": [
+        "Translates margin decline into franchisee payback",
+        "Links franchisee economics to the franchisor's royalty and supply margin",
+        "Uses the slowing net openings and rising closures as evidence",
+        "Challenges management's Taiwan growth assumption"
+      ],
+      "followUps": [
+        "What could Lantern Leaf do to improve franchisee economics?",
+        "Is a 60% supply-chain share of profit good or bad for the franchisor?",
+        "What would you ask franchisees in diligence interviews?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Now the growth plan. Using this exhibit, what is the payback of a store in each model, and what do you conclude?",
+      "exhibitId": "ex3",
+      "dataToGive": "Management assumes NT$2.5M of store EBITDA for each overseas company-owned store at maturity.",
+      "expectedAnswer": "Taiwan franchise store: 2.5 years (franchisee money). Japan company-owned: 4 years on Year-1 numbers, but 8 years on the Year-2 run-rate, because sales fell 20% after the opening buzz and EBITDA halved — a fad signal. US company-owned: 4 years on Year-2 numbers, holding up. Southeast Asia master franchise: no capex for Lantern Leaf at all, with NT$0.6M of income per store. Conclusion: the plan's Japan half is the weak link; the US is viable; Southeast Asia master franchising is the most capital-efficient growth.",
+      "calculation": "Taiwan franchise: 3.0 / 1.2 = 2.5 years. Japan Year 1: 12 / 3.0 = 4 years; Japan Year 2: 12 / 1.5 = 8 years (sales 25 → 20, −20%; EBITDA 3.0 → 1.5, −50%). US Year 2: 15 / 3.75 = 4 years. SEA master franchise: Lantern Leaf capex 0; income 10% × 6.0 = NT$0.6M per store per year → 200 stores = NT$120M a year. Management's 200 stores: 100 × 12 + 100 × 15 = NT$2.7B capex.",
+      "insight": "Management's NT$2.5M per store blends a healthy US model with a Japan model that is fading after year one; the asset-light SEA route is ignored.",
+      "goodAnswerSignals": [
+        "Calculates payback for every row, including Year 1 vs Year 2 for Japan",
+        "Spots the honeymoon effect and operating leverage in Japan",
+        "Recognizes the capital intensity of the plan (NT$2.7B)",
+        "Proposes reallocating growth toward the US and SEA master franchise"
+      ],
+      "followUps": [
+        "Why did Japan's EBITDA halve when sales fell only 20%?",
+        "A store that earns NT$2.5M and costs NT$13.5M looks cheap at a 10x exit multiple. Does payback even matter for a PE fund?",
+        "What are the risks of master franchising?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "math",
+      "ask": "Here is management's EBITDA bridge. Let's look at returns: what MOIC does Harborview earn at the asking price under management's plan and under our diligence case — and what is the most Harborview should pay?",
+      "exhibitId": "ex4",
+      "dataToGive": "Entry at 12x FY2025 EBITDA of NT$500M, funded with NT$2.0B debt; assume debt stays at NT$2.0B. Management case: FY2030 EBITDA NT$1.0B, exit at 12x. Diligence case: Taiwan −NT$50M, overseas 140 stores × NT$2.5M = +NT$350M, overseas overhead −NT$100M → FY2030 EBITDA NT$700M, exit at 10x (sector multiples have fallen from ~15x to ~10x).",
+      "expectedAnswer": "Entry EV NT$6.0B; equity NT$4.0B. Management case: exit EV NT$12.0B, equity NT$10.0B → 2.5x, just meeting the hurdle — the seller has priced in the whole plan. Diligence case: exit EV NT$7.0B, equity NT$5.0B → 1.25x (~4–5% IRR), far below the hurdle. To earn 2.5x in the diligence case, entry equity can be at most NT$2.0B, so maximum EV is NT$4.0B = 8x EBITDA, versus the 12x ask. Sensitivities: diligence EBITDA at a 12x exit gives 1.6x; management EBITDA at a 10x exit gives 2.0x — both fail, so the price needs both the plan and the multiple to hold.",
+      "calculation": "Entry: 12 × 500 = NT$6.0B EV − 2.0 debt = NT$4.0B equity. Management: 1,000 × 12 = 12.0B − 2.0 = 10.0B → 10.0 / 4.0 = 2.5x (2.5^(1/5) ≈ 1.20 → ~20% IRR). DD: 700 × 10 = 7.0B − 2.0 = 5.0B → 5.0 / 4.0 = 1.25x. Max price for 2.5x on DD case: entry equity = 5.0 / 2.5 = 2.0B → EV = 2.0 + 2.0 = NT$4.0B = 4.0 / 0.5 = 8x. Sensitivities: DD EBITDA at 12x: 8.4 − 2.0 = 6.4 / 4.0 = 1.6x; management EBITDA at 10x: 10.0 − 2.0 = 8.0 / 4.0 = 2.0x. Bridge check: 500 + 50 + 50 + 500 − 100 = 1,000.",
+      "insight": "At 12x, the seller is asking Harborview to pay upfront for a plan that has to work perfectly and for multiples that have already fallen; the realistic value is about 8x.",
+      "goodAnswerSignals": [
+        "Sets up entry equity correctly (EV minus debt)",
+        "Computes both cases and the maximum entry price by working backwards",
+        "Separates operating risk (EBITDA) from multiple risk",
+        "Notices that the management case only just hits 2.5x"
+      ],
+      "followUps": [
+        "If we add 200 Southeast Asia master-franchise stores (+NT$120M EBITDA, no capex) to the DD case, what is the maximum price?",
+        "Could more leverage fix the returns? What's the risk?",
+        "How would you bridge the gap between 8x and the seller's 12x?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "brainstorm",
+      "ask": "What are the key risks in this deal, and what could Harborview do — in the deal terms and post-acquisition — to protect and create value?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Risks: Taiwan franchisee economics and closures (royalty and supply margin at risk); fad and execution risk overseas (Japan honeymoon effect, US rollout pace, management bandwidth); food-safety incident that hits the brand; supply-chain input costs (tea, sugar, tapioca); exit multiple compression; key-person risk with the founders; franchisee relations (supply margin seen as a tax). Deal protections: lower headline price (~8x) or an earn-out tied to overseas EBITDA; vendor loan or founder rollover so founders share the risk; MAC and food-safety warranties; management incentive plan tied to the DD case. Value creation: fix franchisee economics (menu simplification, delivery terms, procurement passing savings through), refocus overseas on the US, replace Japan company-owned stores with a master franchise, launch Southeast Asia master franchising (asset-light, +NT$120M EBITDA), professionalize supply chain.",
+      "calculation": "SEA upside check: DD EBITDA 700 + 120 = 820 × 10 = 8.2B − 2.0 = 6.2B equity → 6.2 / 4.0 = 1.55x at the asking price; maximum price for 2.5x = 6.2 / 2.5 ≈ 2.5B equity + 2.0B debt ≈ NT$4.5B ≈ 9x.",
+      "insight": "Even with the best value-creation ideas, the deal only works below ~9x; the earn-out lets the founders keep upside if their plan really works.",
+      "goodAnswerSignals": [
+        "Separates deal-structuring protections from operational value creation",
+        "Ties risks back to the diligence findings (franchisees, Japan, multiples)",
+        "Suggests an earn-out or founder rollover to bridge the valuation gap",
+        "Includes asset-light SEA expansion as a value lever"
+      ],
+      "followUps": [
+        "Which single risk would you put first in the investment committee memo?",
+        "How would you structure the earn-out?",
+        "What would you do in the first 100 days after closing?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The investment committee meets tomorrow. What is your recommendation?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: do not pay NT$6.0B (12x). Bid up to about NT$4.0B (8x), or bridge toward the seller's price only through an earn-out tied to overseas EBITDA. Reasons: (1) the Taiwan core is ex-growth and franchisee payback has stretched from 1.8 to 2.5 years, so its profit is at risk, not growing; (2) the overseas plan is capital-heavy and half of it (Japan) shows a fading honeymoon — 8-year payback on Year-2 numbers; (3) in the diligence case (NT$700M EBITDA, 10x exit) the asking price returns 1.25x vs the 2.5x hurdle; 8x is the maximum. Value-creation plan: fix franchisee economics, focus company-owned stores on the US, go asset-light in Southeast Asia. Risks: losing the deal to a higher bidder, multiple compression, food safety. Next steps: franchisee survey, Japan store cohort data, US site pipeline, SEA partner term sheets.",
+      "calculation": null,
+      "insight": "Good business, wrong price: buy only at a valuation that works on the diligence case, and redirect growth to capital-light routes.",
+      "goodAnswerSignals": [
+        "Gives a clear price recommendation, not just yes/no",
+        "Backs it with 2–3 numbers (1.25x vs 2.5x; 8x maximum; Japan 8-year payback)",
+        "Outlines the value-creation plan and key risks",
+        "Suggests how to bridge the gap with the seller"
+      ],
+      "followUps": [
+        "What if another fund bids 11x?",
+        "What would make you walk away entirely?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Bubble-tea / tea-drink market size by geography, 2025 and 2030F",
+      "kind": "groupedBar",
+      "unit": "US$ B",
+      "categories": ["Taiwan", "Southeast Asia", "United States", "Japan"],
+      "series": [
+        { "name": "2025", "values": [3.0, 3.5, 2.5, 1.0] },
+        { "name": "2030F", "values": [3.2, 6.2, 3.7, 1.2] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Industry reports; Harborview commercial due diligence (illustrative)",
+      "note": "Southeast Asia = Malaysia, Thailand, Vietnam, Indonesia, Philippines, Singapore. US$1 ≈ NT$32."
+    },
+    {
+      "id": "ex2",
+      "title": "Lantern Leaf Taiwan franchise system: same-store sales growth and average franchisee store EBITDA margin, FY2021–FY2025",
+      "kind": "line",
+      "unit": "%",
+      "categories": ["FY2021", "FY2022", "FY2023", "FY2024", "FY2025"],
+      "series": [
+        { "name": "Same-store sales growth", "values": [5, 3, 0, -2, -3] },
+        { "name": "Franchisee store EBITDA margin", "values": [20, 19, 18, 16, 15] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Lantern Leaf franchise data room; sample of 120 franchisee P&Ls",
+      "note": "Store EBITDA is after rent, labor, royalty and product costs, before the franchisee's own salary."
+    },
+    {
+      "id": "ex3",
+      "title": "Store-level economics by model and market (mature or latest run-rate)",
+      "kind": "table",
+      "unit": "NT$ M per store per year",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["Store model", "Who funds capex", "Capex (NT$ M)", "Annual sales (NT$ M)", "Store EBITDA (NT$ M)", "Store EBITDA margin"],
+        "rows": [
+          ["Taiwan franchised store", "Franchisee", 3.0, 8.0, 1.2, "15%"],
+          ["Japan company-owned pilot, Year 1", "Lantern Leaf", 12.0, 25.0, 3.0, "12%"],
+          ["Japan company-owned pilot, Year 2 run-rate", "Lantern Leaf", 12.0, 20.0, 1.5, "7.5%"],
+          ["US company-owned pilot, Year 2 run-rate", "Lantern Leaf", 15.0, 25.0, 3.75, "15%"],
+          ["Southeast Asia master-franchise store", "Local partner", 0, 6.0, "0.6 to Lantern Leaf", "10% of sales to Lantern Leaf"]
+        ]
+      },
+      "source": "Pilot store P&Ls (5 stores each in Tokyo and Los Angeles); master-franchise term sheets",
+      "note": "Southeast Asia row shows Lantern Leaf's income (royalty plus supply margin), not the partner's store EBITDA."
+    },
+    {
+      "id": "ex4",
+      "title": "Management plan: EBITDA bridge FY2025 to FY2030",
+      "kind": "waterfall",
+      "unit": "NT$ M",
+      "categories": ["FY2025 EBITDA", "Taiwan like-for-like", "Taiwan net new stores", "Overseas company-owned stores (200)", "Overseas overhead", "FY2030 EBITDA (plan)"],
+      "series": [
+        { "name": "EBITDA", "values": [500, 50, 50, 500, -100, 1000] }
+      ],
+      "totals": [0, 5],
+      "horizontal": false,
+      "table": null,
+      "source": "Lantern Leaf management business plan",
+      "note": "Overseas stores assumed at NT$2.5M store EBITDA each at maturity."
+    }
+  ],
+  "recommendation": {
+    "answer": "Harborview should not pay the NT$6.0B (12x) asking price. It should bid up to about NT$4.0B (8x FY2025 EBITDA) — or bridge toward the seller's number only through an earn-out tied to overseas EBITDA — and underwrite a different plan: restore franchisee economics in Taiwan, focus company-owned expansion on the US, and grow asset-light through master franchising in Southeast Asia.",
+    "reasons": [
+      "The Taiwan core is ex-growth and under pressure: same-store sales are −3%, franchisee margins fell from 20% to 15%, and payback stretched from ~1.8 to 2.5 years, close to the 3-year threshold — and all of Lantern Leaf's profit scales with franchisee volume.",
+      "The overseas plan is capital-heavy (NT$2.7B) and half of it is weak: Japan sales fell 20% in Year 2 and EBITDA halved, giving an 8-year payback, while the fastest-growing market (Southeast Asia) could be entered with no capex.",
+      "The price only works if everything goes right: at 12x, the management case returns exactly 2.5x but the diligence case (NT$700M EBITDA, 10x exit) returns 1.25x; working backwards, 8x is the maximum price for 2.5x (about 9x including Southeast Asia upside)."
+    ],
+    "risks": [
+      "Losing the asset to a bidder willing to pay a higher multiple",
+      "Further exit multiple compression in the beverage-chain sector",
+      "Accelerating franchisee closures, or franchisee pushback on the supply margin",
+      "A food-safety incident damaging the brand in Taiwan and abroad"
+    ],
+    "nextSteps": [
+      "Survey and interview franchisees on profitability, intent to open or close stores, and views on the supply margin",
+      "Obtain monthly cohort data for the Japan and US pilot stores to confirm the Year-2 trend",
+      "Get indicative term sheets from the Southeast Asia master-franchise partners",
+      "Structure the bid: ~8x headline, earn-out on overseas EBITDA, founder rollover, food-safety warranties"
+    ]
+  },
+  "commonMistakes": [
+    "Accepting management's NT$1.0B FY2030 EBITDA without stress-testing it",
+    "Assuming the exit multiple will equal the 12x entry multiple",
+    "Calculating MOIC on enterprise value instead of equity (forgetting the NT$2.0B debt)",
+    "Treating the franchised Taiwan business as risk-free because the franchisor does not own the stores",
+    "Using Year-1 pilot results for Japan instead of the Year-2 run-rate",
+    "Answering 'yes/no' without a price or a way to bridge the valuation gap"
+  ],
+  "interviewerNotes": [
+    "In candidate-led mode, do not volunteer the diligence-case EBITDA; let the candidate argue for haircuts from Exhibits 2 and 3 first, then give the DD case numbers when they ask for a downside case.",
+    "Push back after q4: 'A store that costs NT$13.5M and earns NT$2.5M is worth NT$25M at a 10x exit — isn't building stores free value?' Great candidates answer that it only holds if the EBITDA is sustainable (Japan isn't) and stores are mature by exit.",
+    "Make sure the candidate subtracts debt to get equity; many compute MOIC on enterprise value (12.0 / 6.0 = 2.0x) by mistake.",
+    "Curveball: 'The founders say another fund will pay 11x.' Look for discipline: walk away or use an earn-out, rather than stretching to match.",
+    "What separates great from good: linking franchisee payback to the franchisor's earnings, spotting the Japan honeymoon effect, and working backwards to a maximum price instead of just saying 'too expensive'."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

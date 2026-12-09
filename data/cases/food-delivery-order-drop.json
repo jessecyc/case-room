@@ -1,0 +1,592 @@
+{
+  "id": "food-delivery-order-drop",
+  "version": 1,
+  "title": {
+    "zh": "Spoonrun 外送平台：台中訂單四週下滑 8%",
+    "en": "Spoonrun: Taichung Weekly Orders Down 8%"
+  },
+  "summary": {
+    "zh": "一家台灣外送平台在台中的每週完成訂單四週內下滑 8%，其他城市持平，COO 要求找出根本原因、估算影響並提出修正與實驗方案。",
+    "en": "A Taiwanese food-delivery app has seen weekly completed orders in Taichung fall 8% in four weeks while other cities are stable; the COO wants the root cause, the size of the impact and a fix with an experiment."
+  },
+  "industry": "Consumer Internet / Food Delivery",
+  "caseType": "metrics_root_cause",
+  "formats": [
+    "candidate_led",
+    "interviewer_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": [
+    "inhouse_tech",
+    "bcg",
+    "bain"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": true,
+  "prompt": "Our client is Spoonrun, one of Taiwan's leading food-delivery apps, and you've just joined their Strategy & Operations team. This morning the COO pulled you aside: weekly completed orders in Taichung have fallen 8% over the last four weeks, from about 412,000 to 379,000, while the rest of the country looks stable. Taichung is the company's third-largest city, so the drop is already showing up in the national numbers. The COO wants to understand what is driving the decline, how big the problem really is, and what the team should do about it. How would you approach this?",
+  "promptZh": "我們的客戶 Spoonrun 是台灣主要的外送 app 之一，你剛加入他們的 Strategy & Operations 團隊。今天早上 COO 把你叫過去：台中的每週完成訂單在過去四週掉了 8%，從大約 41.2 萬筆降到 37.9 萬筆，但其他城市看起來都很穩定。台中是公司第三大的城市，這個下滑已經開始反映在全國的數字上。COO 想知道是什麼造成這次下滑、問題到底有多大，以及團隊接下來該怎麼做。你會怎麼切入這個問題？",
+  "objective": "Find the root cause of the 8% drop in Taichung weekly orders, quantify its financial impact, and recommend fixes plus an experiment to validate them before any wider rollout.",
+  "clarifications": [
+    {
+      "topic": "Metric definition",
+      "answer": "Completed orders = orders delivered to the customer, counted Monday to Sunday. Week 4 is the last 'normal' week; weeks 5 to 8 are the last four weeks."
+    },
+    {
+      "topic": "Is the data real?",
+      "answer": "Yes. The data team has checked: no logging or tracking change, and finance's settlement data shows the same drop."
+    },
+    {
+      "topic": "Seasonality",
+      "answer": "No public holidays in the period. The same weeks last year were flat in Taichung, and other cities are flat this year."
+    },
+    {
+      "topic": "Business model",
+      "answer": "Spoonrun earns a commission of about 25% from restaurants plus customer fees (delivery fee and a small-order fee). Riders are independent contractors paid per order by Spoonrun. Average basket in Taichung is about NT$420."
+    },
+    {
+      "topic": "Competition",
+      "answer": "Two main competitors operate in Taichung. One of them ran a nationwide 'free delivery weekend' promotion in weeks 6 and 7."
+    },
+    {
+      "topic": "Restaurant supply",
+      "answer": "The number of restaurants signed up in Taichung is stable; no major chain left the platform."
+    },
+    {
+      "topic": "Goal and urgency",
+      "answer": "The COO wants a diagnosis and a plan this week. Orders are still falling, and the national leadership team is considering rolling out some of the recent Taichung changes to other cities next quarter."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Users × frequency",
+      "detail": "Ordering customers (at least one completed order in the week): 300k in week 4, 281k in week 8 (−6.3%). Orders per ordering customer: 1.37 → 1.35 (−1.8%). Weekly active users who opened the app barely moved (1,180k → 1,171k)."
+    },
+    {
+      "topic": "Unit economics per order (before week 5)",
+      "detail": "Net revenue NT$150 (commission + customer fees), rider cost NT$65, other variable costs (payments, customer service, promotions) NT$30, so contribution about NT$55 per order."
+    },
+    {
+      "topic": "Recent changes (give when the candidate asks what changed)",
+      "detail": "(1) Small-order fee raised from NT$15 to NT$25 on baskets under NT$150, launched Monday of week 5 in Taichung AND Kaohsiung. (2) Rider pay pilot, Taichung only, launched Monday of week 5. (3) New home-page layout in the app, released in all cities in week 6."
+    },
+    {
+      "topic": "Rider pay pilot details",
+      "detail": "Old scheme: NT$35 per order + NT$8 per km. New scheme: flat NT$58 per order + NT$10 peak-hour bonus (about 40% of orders are at peak), i.e. about NT$62 on average. Designed to cut average rider cost per order from NT$65 to NT$62 (planned saving about NT$64M a year in Taichung) and simplify payouts."
+    },
+    {
+      "topic": "Trip distance and rider earnings",
+      "detail": "Average trip is 2.4 km in the core urban districts and about 5.5 km in outer districts. Riders complete about 2.8 trips per hour in the core and 2.0 in outer districts. Under the old scheme an outer trip paid about NT$79 and a core trip about NT$54."
+    },
+    {
+      "topic": "Rider supply",
+      "detail": "Rider online hours in Taichung are down 7% overall: up 6% in the core, down 8% to 33% in the suburban and outer clusters. Rider forums say outer trips are 'no longer worth it'. A competitor increased rider-recruitment ads in Taichung in weeks 5–6."
+    },
+    {
+      "topic": "Restaurant availability",
+      "detail": "The app automatically shrinks each restaurant's delivery radius when rider supply is short. Restaurants available to an average outer-cluster user fell from about 210 in week 4 to about 140 in week 8; in the core it is unchanged at about 380."
+    },
+    {
+      "topic": "Cancellations",
+      "detail": "Cancellations rose from 3.6% to 4.6% of placed orders. 'No rider found / too late' cancellations went from 0.9% to 1.9%, almost all in outer clusters."
+    },
+    {
+      "topic": "Checkout abandonment survey",
+      "detail": "In outer clusters, 'delivery time too long' became the number-one reason for abandoning checkout (it was number three in week 4). In the core, 'fees too high' is number one, as before."
+    },
+    {
+      "topic": "Kaohsiung (same fee change, no rider pilot)",
+      "detail": "Over the same four weeks in Kaohsiung: orders with baskets under NT$150 −5.5%, orders of NT$150 and above +0.2%, total −0.4%."
+    },
+    {
+      "topic": "Small-basket orders",
+      "detail": "Orders under NT$150 are about 11% of Taichung orders (45.8k in week 4, 40.3k in week 8). Contribution on a small order was about NT$10 including the old NT$15 fee."
+    },
+    {
+      "topic": "Retention signal",
+      "detail": "Outer-cluster users who were quoted an ETA above 45 minutes in weeks 5–6 ordered 25% less in the following two weeks than similar users who were not."
+    },
+    {
+      "topic": "Weather",
+      "detail": "Two rainy days in week 7. Rain normally lifts orders by about 5% on those days."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Validate the problem: is the drop real (tracking, definition), is it seasonal, and is it Taichung-only (compare other cities and last year)?",
+      "Decompose the metric: orders = active users × conversion × frequency; funnel app opens → restaurant menu views → checkout → order placed → completed. Find which step broke.",
+      "Localize the drop: by district, time of day, user cohort (new vs existing), basket size, restaurant type, platform (iOS / Android).",
+      "Identify the cause, split into internal (fees and pricing, rider pay and supply, app releases, promotions, restaurant terms) vs external (competitor actions, weather, seasonality, restaurant churn, macro).",
+      "Size the impact (orders, contribution, user retention) and propose fixes plus an experiment to confirm the cause before rolling anything out."
+    ],
+    "keyHypotheses": [
+      "A Taichung-specific internal change in week 5 (pricing or rider pay) is driving the drop, since other cities are flat.",
+      "Demand intent is intact (app opens flat) and the loss is in conversion, pointing to a supply or price issue rather than lost customers.",
+      "Rider supply has fallen in parts of the city, raising ETAs and reducing restaurant selection, which hurts conversion and completion."
+    ],
+    "redFlags": [
+      "Jumping to 'the competitor's promotion' without checking that other cities are flat",
+      "Listing a generic set of internal/external causes with no metric decomposition",
+      "Blaming the small-order fee because it is the most visible change, without testing it against the data",
+      "Recommending a user-level A/B test for a rider-pay change (riders and users share one marketplace, so the groups contaminate each other)",
+      "Never quantifying the financial impact or the trade-off between cost savings and lost orders"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "First confirm the problem is real and specific (tracking, seasonality, other cities, last year). Then decompose orders: users × frequency, and the funnel app opens → menu views → checkout → placed → completed, to find where the leak is. Localize by district, time of day, user cohort, basket size, restaurant type and platform. Generate causes split into internal (fees, rider pay and supply, app releases, promotions) and external (competitors, weather, seasonality, restaurant churn). Finally size the impact and propose fixes with an experiment.",
+      "calculation": null,
+      "insight": "Good metric root-cause work goes 'is it real → where in the funnel → where in the city/segment → why → how big → fix and test', instead of brainstorming causes first.",
+      "goodAnswerSignals": [
+        "Starts with validation and comparison with other cities",
+        "Uses a funnel and users × frequency decomposition",
+        "Separates internal from external causes",
+        "Mentions both demand side (users) and supply side (restaurants, riders) of the marketplace",
+        "Ends with sizing and an experiment"
+      ],
+      "followUps": [
+        "What would you look at in the first hour?",
+        "If you could only see one chart, which would you ask for?",
+        "How is a two-sided marketplace different from a normal e-commerce funnel here?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is the weekly order trend for Taichung, Kaohsiung and the rest of the country. What does it tell you?",
+      "exhibitId": "ex1",
+      "dataToGive": null,
+      "expectedAnswer": "The drop is Taichung-only and starts in week 5; Kaohsiung and the other cities are flat. That rules out nationwide causes: seasonality, macro, the competitor's nationwide promotion and the week-6 app release. The decline is gradual and still continuing (−1.5, −2.6, −2.2, −1.7 index points per week) rather than a one-off step, which suggests a self-reinforcing dynamic (e.g. supply leaving, then customers ordering less) rather than a single price shock. Next question: what changed in Taichung around week 5?",
+      "calculation": "Index W8 = 379 / 412 = 92.0 (−8.0%). Weekly steps: W5 98.5 (−1.5), W6 95.9 (−2.6), W7 93.7 (−2.2), W8 92.0 (−1.7). Kaohsiung W8 = 99.6 (−0.4%).",
+      "insight": "Using other cities as a control narrows the search to Taichung-specific changes that started in week 5, and the shape of the curve hints at a dynamic supply problem.",
+      "goodAnswerSignals": [
+        "Uses other cities as a control to rule out nationwide causes explicitly",
+        "Pins the start to week 5",
+        "Notices the decline has not stabilized",
+        "Reads the shape (gradual vs step) for clues"
+      ],
+      "followUps": [
+        "What would a one-time price increase usually look like on this chart?",
+        "Which hypotheses can you now cross off?",
+        "What do you want to ask the business next?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Here is the Taichung funnel for week 4 versus week 8. Which steps explain the drop, and how many of the lost orders come from each?",
+      "exhibitId": "ex2",
+      "dataToGive": null,
+      "expectedAnswer": "Top of funnel is flat (active users and sessions −0.8%), so people still want to order. The loss is in conversion: the checkout-to-placed rate fell 3 points (71% → 68%), the biggest driver at about 17k orders (about half the drop); the menu-view rate fell 1.2 points (about 8k orders, fewer restaurants or less appealing choices); completion fell 1 point (about 4k orders, more cancellations); sessions about 3k and checkout-start rate about 1.5k. Something visible at checkout (price/fees or delivery time) and in fulfillment is hurting conversion; the funnel alone cannot tell fees from ETA.",
+      "calculation": "Completed = sessions × menu-view rate × checkout rate × placement rate × completion rate. W4: 3,540k × 63.0% × 27.0% × 71.0% × 96.4% = 412.1k. W8: 3,512k × 61.8% × 26.9% × 68.0% × 95.4% = 378.7k. Sequential replacement (lost orders, k): sessions 3,540 → 3,512: −3.3; menu-view 63.0% → 61.8%: −7.8; checkout 27.0% → 26.9%: −1.5; placement 71.0% → 68.0%: −16.9; completion 96.4% → 95.4%: −4.0. Total −33.5k ≈ −33k. Shares: placement ~51%, menu view ~23%, completion ~12%, sessions ~9%, checkout start ~4%.",
+      "insight": "Demand is intact; the platform is failing to convert intent into delivered orders, mostly at the moment the customer sees the final price and delivery time, and in fulfilment.",
+      "goodAnswerSignals": [
+        "Notices that the top of the funnel is flat before calculating",
+        "Converts rate changes into lost orders, not just percentage points",
+        "Recognizes that fees and ETA both show up at checkout, so another cut is needed",
+        "Links lower completion to cancellations / fulfilment"
+      ],
+      "followUps": [
+        "Both a fee increase and longer delivery times would hurt checkout conversion. How would you tell them apart?",
+        "Why might the menu-view rate fall if nothing changed in the app's design?",
+        "What does a 1-point fall in completion rate mean operationally?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "exhibit",
+      "ask": "The team cut the numbers by district cluster. What do you see, and what do you think is going on?",
+      "exhibitId": "ex3",
+      "dataToGive": "When the candidate asks what changed internally around week 5, share the three changes: small-order fee NT$15 → NT$25 on baskets under NT$150 (Taichung and Kaohsiung, week 5); rider pay pilot replacing NT$35 + NT$8/km with a flat NT$58 + NT$10 peak bonus (Taichung only, week 5); new home-page layout (all cities, week 6). Give trip-distance and rider-earnings facts if asked.",
+      "expectedAnswer": "The decline is almost entirely outside the core: the core lost 2k orders (−0.9%) while the four other clusters lost 31k (94% of the drop) from 45% of baseline orders, and the further out, the worse (−6% to −36%). Quoted ETAs rose 5 to 22 minutes outside the core and rider online hours fell 8% to 33%, while core rider hours rose 6%: riders moved from the outer districts to the core. Of the three changes, the app release is in all cities (ruled out) and the fee change is also in flat Kaohsiung (minor at most). The rider pay pilot is Taichung-only, started in week 5 and hits exactly the long trips: a flat fee cut outer-trip pay from about NT$79 to about NT$62, so outer hourly earnings fell about 22% (NT$158 → NT$124) while core earnings rose about 15% (NT$151 → NT$174). Riders repositioned to the core or logged off; ETAs rose; the app shrank delivery radii (fewer restaurants → lower menu-view rate), customers abandoned at checkout, and cancellations rose. Root cause: the rider pay pilot.",
+      "calculation": "Non-core decline: (64 − 60) + (48 − 41) + (44 − 34) + (28 − 18) = 31k of 33k (94%); non-core share of W4 orders = 184 / 412 = 45%. Outer three clusters: 27k of 33k (82%) from 120k / 412k = 29% of orders. Rider earnings per hour: outer old 2.0 × NT$79 = NT$158, new 2.0 × NT$62 = NT$124 (−22%); core old 2.8 × NT$54 ≈ NT$151, new 2.8 × NT$62 ≈ NT$174 (+15%).",
+      "insight": "The pay change made the core more attractive and the outer districts less attractive for riders, so supply migrated: a cost-saving pilot broke the supply side of the marketplace exactly where trips are long.",
+      "goodAnswerSignals": [
+        "Quantifies the concentration of the decline outside the core",
+        "Connects ETA and rider hours to the funnel steps found in q3 (menu views, placement, completion)",
+        "Asks what changed and eliminates changes using the controls (Kaohsiung, other cities)",
+        "Explains the rider incentive mechanism with numbers",
+        "Recognizes supply migration (core rider hours up) rather than just 'fewer riders'"
+      ],
+      "followUps": [
+        "Core rider hours went up. Why is that important for your diagnosis?",
+        "Could the competitor's rider recruitment be the real cause instead?",
+        "What other data would make you fully confident in this root cause?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "math",
+      "ask": "Finance says the rider pilot is saving money and wants to keep it, and someone else blames the fee change. Using this chart and what you know, how many lost orders come from each change, and is the pilot worth it?",
+      "exhibitId": "ex4",
+      "dataToGive": "If asked: Kaohsiung over the same weeks: under NT$150 −5.5%, NT$150+ +0.2%. Small orders = 45.8k of 412k in week 4. Contribution per order NT$55 before the pilot; pilot cuts rider cost by NT$3 per order. Small-order contribution about NT$10 including the old fee.",
+      "expectedAnswer": "Fee effect: in every cluster small baskets fell about 4–6 points more than large ones, and Kaohsiung shows a 5.7-point gap; 45.8k × 5.7% ≈ 2.6k orders a week, about 8% of the drop. The remaining ~30k a week follows the distance/ETA gradient and is attributable to the rider pilot. Pilot P&L: saves NT$3 × 379k ≈ NT$1.14M a week, but loses 30k × NT$55 ≈ NT$1.65M a week of contribution: net −NT$0.51M a week, about −NT$27M a year, versus a planned saving of NT$64M a year, and the loss is still growing and damaging retention (users quoted >45-min ETAs ordered 25% less). The fee change, by contrast, earns about NT$10 × 40.3k ≈ NT$0.40M a week extra against about 2.6k × NT$10 ≈ NT$0.03M of lost contribution: keep it.",
+      "calculation": "Fee effect: excess decline on small baskets ≈ −5.5% − (+0.2%) = −5.7 pts (Kaohsiung); 45.8k × 5.7% = 2.6k orders/week (within-Taichung check: small vs large gap per cluster ≈ 2.4k). Rider/ETA effect ≈ 33k − 2.6k ≈ 30k orders/week. Pilot saving: 379k × NT$3 = NT$1.137M/week. Lost contribution: 30k × NT$55 = NT$1.65M/week. Net: 1.137 − 1.65 = −NT$0.51M/week × 52 ≈ −NT$26.7M/year. Cross-check: no-pilot world 409k × NT$55 = NT$22.50M vs pilot world 379k × NT$58 = NT$21.98M → −NT$0.51M/week. Fee change: +NT$10 × 40.3k = +NT$0.40M/week vs 2.6k × NT$10 = NT$0.03M lost.",
+      "insight": "The pilot is value-destroying: a NT$3 saving per order is wiped out by losing about 7% of orders at NT$55 contribution each; the break-even volume loss is only about 5%. The fee change is a red herring and is profitable.",
+      "goodAnswerSignals": [
+        "Uses the Kaohsiung control and within-cluster comparison to isolate the fee effect",
+        "Compares saving vs lost contribution on a like-for-like weekly basis",
+        "Computes break-even volume loss (NT$3 / NT$58 ≈ 5%)",
+        "Mentions retention and still-falling trend as additional downside",
+        "Does not throw out the fee change just because it coincided"
+      ],
+      "followUps": [
+        "What is the maximum volume loss the pilot could tolerate and still break even?",
+        "Finance argues the lost orders will come back as riders adjust. What would you say?",
+        "Is the true loss bigger or smaller than your estimate, and why?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "brainstorm",
+      "ask": "What would you do about it, both this week and longer term, and how would you test your fix before rolling anything out to other cities?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Immediate: add a distance top-up for long trips or a zone bonus in the outer clusters (restoring outer hourly earnings to about NT$150+), communicate quickly with riders, temporarily boost outer-district incentives at peak, show accurate ETAs and target win-back vouchers at outer-cluster users who experienced long ETAs. Medium term: redesign pay as a hybrid (flat base + distance component above ~3 km, dynamic zone bonuses driven by supply/demand), keep the small-order fee, build a rider-supply early-warning dashboard by zone (online hours, ETA, radius shrink). Experiment: because riders move between districts and users share the same rider pool, a user-level A/B test is contaminated; use a geo or switchback design (randomize district clusters or time blocks) or synthetic control using other cities. Primary metric: completed orders in outer clusters; secondary: rider online hours, quoted ETA, placement and cancellation rates; guardrails: rider cost per order, core ETA, rider earnings per hour. Run 2–3 weeks; success = recover most of the ~30k orders at a rider cost per order meaningfully below the old NT$65. Do not roll the flat-pay pilot to other cities until then.",
+      "calculation": null,
+      "insight": "The fix is not a full rollback but a pay design that keeps most of the savings in the dense core while paying for distance where trips are long, validated with a marketplace-appropriate experiment.",
+      "goodAnswerSignals": [
+        "Separates immediate stop-the-bleeding actions from structural fixes",
+        "Proposes a hybrid pay design rather than only reverting",
+        "Explains why a user-level A/B test fails in a two-sided marketplace and proposes geo/switchback",
+        "Defines primary metric, guardrails and success criteria",
+        "Addresses users already hurt (win-back) and the national rollout decision"
+      ],
+      "followUps": [
+        "Why not just roll the pilot back completely tomorrow?",
+        "How long would you run the test, and what could bias the result?",
+        "How would you monitor for this kind of problem in the future?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The COO has a leadership meeting in five minutes. What's your recommendation?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: the 8% drop is self-inflicted by the Taichung rider pay pilot, and we should fix the pay for long trips now and stop the planned rollout. Evidence: the drop is Taichung-only and started with the pilot in week 5; app opens are flat but conversion fell; 94% of lost orders are outside the core, where rider hours fell up to 33%, ETAs rose up to 22 minutes and outer-trip pay fell about 20%. Impact: the pilot saves about NT$1.1M a week but loses about NT$1.65M of contribution, net −NT$0.5M a week (about −NT$27M a year), and it is still worsening. The small-order fee explains only about 2.6k orders and is profitable, so keep it. Actions: distance top-up / zone bonus in outer clusters this week, win-back offers for affected users, then a hybrid pay design tested with a geo-switchback experiment before any national rollout.",
+      "calculation": null,
+      "insight": "The synthesis should lead with the root cause and the decision (fix and pause rollout), backed by the localization evidence and the net financial impact.",
+      "goodAnswerSignals": [
+        "Answer in the first sentence",
+        "Three pieces of evidence, each with a number",
+        "Quantified net impact",
+        "Clear decision on the national rollout",
+        "Risks and next steps"
+      ],
+      "followUps": [
+        "The CFO says: 'So the pilot failed; let's go back to the old scheme everywhere.' Do you agree?",
+        "What would make you change your recommendation?",
+        "What will you report to the COO one week from now?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Weekly completed orders, index (week 4 = 100), weeks 1–8",
+      "kind": "line",
+      "unit": "Index, week 4 = 100",
+      "categories": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8"
+      ],
+      "series": [
+        {
+          "name": "Taichung",
+          "values": [
+            99.5,
+            100.6,
+            99.8,
+            100,
+            98.5,
+            95.9,
+            93.7,
+            92
+          ]
+        },
+        {
+          "name": "Kaohsiung",
+          "values": [
+            100.1,
+            99.8,
+            100.2,
+            100,
+            99.7,
+            99.5,
+            99.8,
+            99.6
+          ]
+        },
+        {
+          "name": "All other cities",
+          "values": [
+            100.3,
+            99.6,
+            100.4,
+            100,
+            100.6,
+            101.1,
+            100.4,
+            100.7
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Spoonrun order data",
+      "note": "Taichung week 4 = 412k completed orders; week 8 = 379k."
+    },
+    {
+      "id": "ex2",
+      "title": "Taichung order funnel, week 4 vs week 8",
+      "kind": "table",
+      "unit": "Thousands / %",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Funnel step",
+          "Week 4",
+          "Week 8",
+          "Change"
+        ],
+        "rows": [
+          [
+            "Weekly active users (k)",
+            1180,
+            1171,
+            "-0.8%"
+          ],
+          [
+            "App sessions (k)",
+            3540,
+            3512,
+            "-0.8%"
+          ],
+          [
+            "Sessions with a restaurant menu view (k)",
+            2230,
+            2170,
+            "-2.7%"
+          ],
+          [
+            "   as % of sessions",
+            "63.0%",
+            "61.8%",
+            "-1.2 pts"
+          ],
+          [
+            "Checkouts started (k)",
+            602,
+            584,
+            "-3.0%"
+          ],
+          [
+            "   as % of menu-view sessions",
+            "27.0%",
+            "26.9%",
+            "-0.1 pts"
+          ],
+          [
+            "Orders placed (k)",
+            428,
+            397,
+            "-7.2%"
+          ],
+          [
+            "   as % of checkouts started",
+            "71.0%",
+            "68.0%",
+            "-3.0 pts"
+          ],
+          [
+            "Orders completed (k)",
+            412,
+            379,
+            "-8.0%"
+          ],
+          [
+            "   as % of orders placed",
+            "96.4%",
+            "95.4%",
+            "-1.0 pts"
+          ]
+        ]
+      },
+      "source": "Spoonrun product analytics",
+      "note": "Weekly totals, Monday to Sunday."
+    },
+    {
+      "id": "ex3",
+      "title": "Completed orders, quoted delivery time and rider supply by district cluster, Taichung, week 4 vs week 8",
+      "kind": "table",
+      "unit": "Orders in thousands; ETA in minutes",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "District cluster",
+          "Orders W4 (k)",
+          "Orders W8 (k)",
+          "Change",
+          "Avg quoted ETA W4 (min)",
+          "Avg quoted ETA W8 (min)",
+          "Rider online hours, W8 vs W4"
+        ],
+        "rows": [
+          [
+            "Core urban (Xitun, Nantun, West, North, Central, East, South)",
+            228,
+            226,
+            "-0.9%",
+            29,
+            28,
+            "+6%"
+          ],
+          [
+            "Beitun & Taiping",
+            64,
+            60,
+            "-6.3%",
+            33,
+            38,
+            "-8%"
+          ],
+          [
+            "Dali & Wuri",
+            48,
+            41,
+            "-14.6%",
+            35,
+            46,
+            "-19%"
+          ],
+          [
+            "Fengyuan, Tanzi & Daya",
+            44,
+            34,
+            "-22.7%",
+            36,
+            51,
+            "-25%"
+          ],
+          [
+            "Coastal (Shalu, Longjing, Wuqi, Qingshui)",
+            28,
+            18,
+            "-35.7%",
+            41,
+            63,
+            "-33%"
+          ],
+          [
+            "Taichung total",
+            412,
+            379,
+            "-8.0%",
+            32,
+            35,
+            "-7%"
+          ]
+        ]
+      },
+      "source": "Spoonrun operations data",
+      "note": "Total ETA is order-weighted."
+    },
+    {
+      "id": "ex4",
+      "title": "Change in completed orders by basket size and district cluster, Taichung, week 8 vs week 4",
+      "kind": "groupedBar",
+      "unit": "% change",
+      "categories": [
+        "Core urban",
+        "Beitun & Taiping",
+        "Dali & Wuri",
+        "Fengyuan, Tanzi & Daya",
+        "Coastal"
+      ],
+      "series": [
+        {
+          "name": "Basket under NT$150",
+          "values": [
+            -6,
+            -10,
+            -18,
+            -27,
+            -40
+          ]
+        },
+        {
+          "name": "Basket NT$150 and above",
+          "values": [
+            -0.2,
+            -5.8,
+            -14.2,
+            -22.3,
+            -35.2
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Spoonrun order data",
+      "note": "Baskets under NT$150 were about 11% of Taichung orders in week 4 (45.8k)."
+    }
+  ],
+  "recommendation": {
+    "answer": "The 8% drop is self-inflicted: the Taichung-only rider pay pilot launched in week 5 cut pay for long trips, riders left the outer districts, ETAs rose and orders there fell 15–36%. Spoonrun should immediately add a distance top-up or zone bonus for outer-district trips, keep the small-order fee, win back affected users, and pause any national rollout until a hybrid pay design is validated with a geo-switchback experiment.",
+    "reasons": [
+      "The drop is Taichung-only and began in week 5, when the pilot started; Kaohsiung (same fee change, no pilot) and other cities are flat, ruling out seasonality, the competitor's nationwide promotion and the app release.",
+      "Demand is intact (sessions −0.8%) but conversion fell: placement −3 pts, menu views −1.2 pts and completion −1 pt explain almost all of the ~33k lost orders.",
+      "94% of lost orders are outside the core, where rider hours fell 8–33% and ETAs rose 5–22 minutes, while core rider hours rose 6%: the flat fee cut outer-trip pay from about NT$79 to about NT$62 and outer hourly earnings by about 22%.",
+      "The pilot saves about NT$1.14M a week but loses about NT$1.65M of contribution: net about −NT$0.5M a week (about −NT$27M a year) against a planned NT$64M saving, and users quoted >45-minute ETAs ordered 25% less afterwards.",
+      "The small-order fee explains only about 2.6k orders a week and adds about NT$0.4M a week of revenue, so it should stay."
+    ],
+    "risks": [
+      "Restoring distance pay gives back part of the planned saving; a hybrid design must be tuned to keep core savings.",
+      "Some riders may have already switched to the competitor and may not return quickly; supply recovery could lag by weeks.",
+      "Attribution relies on controls (Kaohsiung, core districts); other Taichung-specific factors such as competitor rider recruitment could account for part of the drop.",
+      "Experiment results can be biased by rider spillover between test and control zones; geo clusters must be large and well separated."
+    ],
+    "nextSteps": [
+      "This week: launch an outer-cluster distance top-up / zone bonus and tell riders directly; send win-back vouchers to outer-cluster users who saw ETAs above 45 minutes.",
+      "Pause the national rollout of flat rider pay.",
+      "Design a hybrid pay scheme (flat base + per-km above ~3 km + dynamic zone bonus) and test it with a 2–3 week geo-switchback experiment; primary metric outer-cluster completed orders, guardrails rider cost per order, core ETA and rider earnings per hour.",
+      "Build a zone-level supply health dashboard (rider hours, quoted ETA, radius shrink, 'no rider' cancellations) with alerts.",
+      "Re-run the attribution after recovery to confirm the size of the competitor recruitment effect."
+    ]
+  },
+  "commonMistakes": [
+    "Blaming the competitor's promotion without noticing it was nationwide while only Taichung fell",
+    "Blaming the small-order fee because it is visible at checkout, without using the Kaohsiung control or the basket-size cut",
+    "Stopping at 'conversion fell' in the funnel without localizing by district",
+    "Seeing 'fewer riders' but missing that riders moved to the core because the pay change made core trips more lucrative",
+    "Evaluating the pilot on cost per order alone instead of net contribution including lost orders",
+    "Proposing a user-level A/B test for a rider-pay change in a shared marketplace",
+    "Recommending a full rollback without considering a hybrid design that keeps most of the savings"
+  ],
+  "interviewerNotes": [
+    "Do not volunteer the list of recent changes. Give it only when the candidate asks 'what changed internally around week 5?'; strong candidates ask this right after the trend chart.",
+    "If the candidate fixates on the fee change, show Exhibit 4 and, if they ask, the Kaohsiung control; let them discover that the gradient follows distance, not basket size.",
+    "At q5 play the CFO: 'The pilot cuts rider cost by NT$3 an order, that's NT$64M a year. Why would we stop it?' Look for net contribution and break-even volume (≈5%).",
+    "Calculator allowed. Accept small rounding differences in the funnel decomposition (total about 33k), but expect lost orders in thousands, not just percentage points.",
+    "What separates great from good: explaining the two-sided marketplace mechanism (pay → rider location → ETA → radius shrink and conversion → cancellations and retention) and designing a geo/switchback experiment.",
+    "Curveball for strong candidates: 'Riders' hourly earnings in the core went up. Is that a problem too?' (Paying more than needed in the core; a hybrid scheme can rebalance.)"
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

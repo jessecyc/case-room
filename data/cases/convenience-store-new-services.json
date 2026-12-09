@@ -1,0 +1,368 @@
+{
+  "id": "convenience-store-new-services",
+  "version": 1,
+  "title": {
+    "zh": "明途超商：下一個 flagship 新事業該選哪一個？",
+    "en": "Brightway Mart: Choosing the Next Flagship Business"
+  },
+  "summary": {
+    "zh": "台灣一家約 6,000 家門市的便利商店連鎖，展店已近飽和，需要在鮮食、零售媒體、智慧取貨櫃與 fintech 四個新事業中，選出一個優先發展。",
+    "en": "A Taiwanese convenience-store chain with about 6,000 stores and a saturated store network must choose one new flagship business to prioritize among fresh food, retail media, parcel lockers and fintech."
+  },
+  "industry": "Retail / Convenience Stores",
+  "caseType": "growth",
+  "formats": ["candidate_led", "interviewer_led", "written"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": ["bain", "oliver_wyman", "kearney", "roland_berger", "deloitte", "pwc", "kpmg"],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Brightway Mart, is one of Taiwan's two largest convenience-store chains, with about 6,000 stores and NT$150 billion in annual revenue. Taiwan already has one of the highest convenience-store densities in the world, and Brightway's net new store openings have fallen from 200 a year to just 30. The CEO wants to build one new flagship business that adds at least NT$300 million of operating profit a year within three years, using no more than NT$2 billion of capital. The team has shortlisted four options: fresh food, a retail media network, parcel lockers and fintech. Which one should Brightway prioritize?",
+  "promptZh": "我們的客戶「明途超商」（Brightway Mart）是台灣兩大便利商店連鎖之一，全台約有 6,000 家門市，年營收約新台幣 1,500 億元。台灣的便利商店密度已經是全世界最高之一，明途每年的淨展店數也從 200 家一路掉到只剩 30 家。CEO 希望打造一個新的 flagship 事業，在三年內每年至少增加 3 億元的 operating profit（EBIT），而且投入的資本不超過 20 億元。團隊已經篩選出四個選項：鮮食、retail media network（零售媒體）、智慧取貨櫃（parcel locker），以及 fintech。請問：明途應該優先發展哪一個？",
+  "objective": "Choose the one new business that adds at least NT$300M of truly incremental EBIT a year by FY2028 with no more than NT$2.0B of upfront capital, and define what it takes to make it succeed.",
+  "clarifications": [
+    {
+      "topic": "Goal / success metric",
+      "answer": "At least NT$300M of incremental EBIT a year by FY2028 (Year 3), with upfront capital of no more than NT$2.0B. The CEO wants ONE flagship because management bandwidth is limited; the other options can be partnered, piloted or postponed."
+    },
+    {
+      "topic": "Company profile",
+      "answer": "FY2025 revenue NT$150B and EBIT NT$6.0B (4% margin). About 70% of stores are franchised and 30% company-owned. Stores serve about 6 million customer visits a day (~1,000 per store). The loyalty program has 12 million members — about half of Taiwan's population — and 6 million monthly app users."
+    },
+    {
+      "topic": "Option definitions",
+      "answer": "Fresh food: a wider range of ready meals, salads and bakery, with two new central kitchens and cold-chain upgrades. Retail media network (RMN): selling ads to consumer-goods brands on in-store screens, the app and receipts, targeted and measured with loyalty data. Parcel lockers: 3,000 smart lockers at stores for e-commerce pickup and returns. Fintech: a digital wallet with buy-now-pay-later, run with a bank partner."
+    },
+    {
+      "topic": "Franchisees",
+      "answer": "Chain-wide services need franchisee buy-in. In-store screens would be installed by HQ, and franchisees would receive 15% of in-store ad revenue; management's RMN margin already includes this revenue share."
+    },
+    {
+      "topic": "Competition",
+      "answer": "The other major chain is building central kitchens and piloting parcel lockers. No Taiwanese convenience chain runs a full retail media network yet; e-commerce platforms and social media take most digital ad budgets today."
+    },
+    {
+      "topic": "Regulation and data",
+      "answer": "Fintech needs an electronic-payment license (12–18 months) and a bank partner for BNPL. About 90% of loyalty members have consented to marketing use of their data; any RMN must comply with Taiwan's Personal Data Protection Act."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "The board wants a decision this quarter. Year 3 = FY2028. Faster launches are preferred."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Store network",
+      "detail": "Net new stores per year: 200 (2019), 160, 120, 100, 80, 50, 30 (2025) — about 6,000 stores at end-2025. Average revenue per store about NT$25M a year. Same-store sales grow about 1–2% a year."
+    },
+    {
+      "topic": "Existing fresh food",
+      "detail": "Ready meals, rice balls, bento and bakery already generate about NT$24B (16% of revenue). Management expects about 25% of new fresh-food sales to cannibalize these existing products, which earn a similar ~8% EBIT margin."
+    },
+    {
+      "topic": "Supplier income",
+      "detail": "Brightway receives NT$4.5B a year from suppliers: promotion funding NT$2.0B, listing and slotting fees NT$1.5B, in-store display and POP fees NT$1.0B. Display and POP fees are almost pure margin."
+    },
+    {
+      "topic": "Supplier interviews on retail media",
+      "detail": "The top 20 suppliers said about one-third of any spend on a Brightway RMN would be redirected from the in-store display and POP fees they pay today; the rest would come from TV and digital budgets."
+    },
+    {
+      "topic": "Parcel lockers",
+      "detail": "About 20M parcels a year by Year 3 (~18 per locker per day), at about NT$30 per parcel paid by e-commerce platforms. About 25% of customers picking up a parcel buy something; average basket NT$80 at a 30% gross margin. Store counters already handle about 150M e-commerce pickups a year, so some locker volume would just move from the counter."
+    },
+    {
+      "topic": "Fintech",
+      "detail": "Needs an e-payment license (12–18 months) and a bank partner for BNPL. Credit losses are uncertain; management expects breakeven only in Year 4–5."
+    },
+    {
+      "topic": "Retail media sizing inputs",
+      "detail": "About 6M store visits a day (~2.2B a year at 360 trading days). About 3 screen impressions per visit. Taiwan digital out-of-home CPM about NT$150. App and off-site ads expected to add about NT$500M by Year 3."
+    },
+    {
+      "topic": "Global benchmarks",
+      "detail": "Leading retailers' media networks generate revenue of about 1–2% of their retail sales, at EBIT margins of 50–80% once scaled."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Knock-out screens from the board: ≥ NT$300M incremental EBIT a year by Year 3, ≤ NT$2.0B upfront capital",
+      "Financial attractiveness: incremental EBIT after cannibalization and halo effects, return on capital, payback, time to launch",
+      "Strategic fit and right to win: leverage of Brightway's unique assets (6M daily visits, 12M members, supplier relationships, store real estate), market growth, competitor moves",
+      "Feasibility and risk: capabilities to build, franchisee buy-in, regulation and data privacy, supplier reaction, execution complexity"
+    ],
+    "keyHypotheses": [
+      "The highest-revenue option (fresh food) is not the highest-profit or highest-return option",
+      "The retail media network best leverages Brightway's existing traffic and member data at high margins and low capital",
+      "Headline projections overstate incremental profit because of cannibalization (fresh food, retail media) and overlap with counter pickups (lockers)",
+      "Fintech is too slow and too regulated to meet a three-year target"
+    ],
+    "redFlags": [
+      "Ranking options by revenue instead of incremental profit and return on capital",
+      "Ignoring the board's two hard constraints",
+      "Taking management's EBIT projections at face value without adjusting for cannibalization",
+      "Generic Ansoff-matrix answer with no numbers"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you decide which of the four options Brightway should prioritize?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "A decision framework with explicit criteria: (1) knock-out screens from the board — at least NT$300M incremental EBIT by Year 3 and capex of at most NT$2.0B; (2) financial attractiveness — incremental EBIT net of cannibalization and halo, return on capital, payback, time to launch; (3) strategic fit and right to win — use of Brightway's unique assets (traffic, 12M members, supplier relationships, store footprint), market growth, competitor moves; (4) feasibility and risk — capabilities, franchisees, regulation and privacy, supplier reaction. Proposes to score each option and to pressure-test management's numbers.",
+      "calculation": null,
+      "insight": "This is a prioritization problem: the criteria and the honesty of the numbers matter more than the list of options.",
+      "goodAnswerSignals": [
+        "Uses the board's constraints as knock-out screens",
+        "Insists on incremental (not headline) profit",
+        "Names Brightway's specific assets as the source of right to win",
+        "Includes time to impact and execution risk"
+      ],
+      "followUps": [
+        "Which criterion would you weight most heavily, and why?",
+        "What does 'incremental' mean for a business like fresh food?",
+        "Which assets does Brightway have that a newcomer could not copy?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "First, why does the CEO need a new business at all? What does this exhibit tell you?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: average revenue per store is about NT$25M a year; same-store sales grow about 1–2% a year.",
+      "expectedAnswer": "Net new stores fell from 200 to 30 a year (−85%) — the network is saturated. Thirty new stores at ~NT$25M each add only ~NT$750M of revenue, about 0.5% growth, and same-store sales grow only with inflation. Growth must come from monetizing assets Brightway already has — 6M daily visits, 12M members, supplier relationships and store space — rather than from more stores.",
+      "calculation": "Revenue per store: 150B / 6,000 = NT$25M. New-store growth: 30 × 25M = NT$750M = 0.5% of NT$150B. Decline in openings: (200 − 30) / 200 = 85%.",
+      "insight": "The store-opening engine adds less than 1% a year; the next growth engine has to monetize existing traffic and data.",
+      "goodAnswerSignals": [
+        "Quantifies how little growth new stores now add",
+        "Shifts the lens from 'more stores' to 'more value per visit / per member'",
+        "Connects this to which options leverage existing assets"
+      ],
+      "followUps": [
+        "Could Brightway grow by opening stores abroad instead?",
+        "Which of the four options use existing assets most directly?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "exhibit",
+      "ask": "Here are management's Year-3 projections for the four options. How do they compare against the board's criteria?",
+      "exhibitId": "ex2",
+      "dataToGive": null,
+      "expectedAnswer": "Headline Year-3 EBIT: fresh food NT$480M, retail media NT$900M, parcel lockers NT$90M, fintech NT$50M. Fresh food fails the capital screen (NT$3.0B > NT$2.0B). Lockers and fintech fail the NT$300M EBIT screen, and fintech is also the slowest (24 months, license needed). Retail media passes both screens with the highest EBIT, the lowest capex per NT$ of EBIT and the fastest launch (9 months). But these are headline numbers — they need adjusting for cannibalization and halo effects.",
+      "calculation": "Fresh food: 6,000 × 8% = NT$480M on NT$3,000M capex. RMN: 1,500 × 60% = NT$900M on NT$800M. Lockers: 600 × 15% = NT$90M on NT$1,500M. Fintech: 1,000 × 5% = NT$50M on NT$600M.",
+      "insight": "The biggest revenue line (fresh food, NT$6.0B) is not the biggest profit line; retail media earns almost twice as much EBIT on a quarter of the revenue.",
+      "goodAnswerSignals": [
+        "Computes EBIT for all four options quickly",
+        "Applies both board screens explicitly",
+        "Notes capex and time to launch, not just EBIT",
+        "Flags that the numbers are headline, not incremental"
+      ],
+      "followUps": [
+        "Do you trust these projections? Which one would you challenge first?",
+        "Why might a 60% EBIT margin for retail media be realistic — or not?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Let's pressure-test these numbers. Adjust them for cannibalization and halo effects. What is the real incremental EBIT and the return on capital for each option?",
+      "exhibitId": "ex4",
+      "dataToGive": "Fresh food: about 25% of new fresh sales would cannibalize existing ready meals at a similar 8% margin. Retail media: suppliers say about one-third of RMN spend would be redirected from the in-store display and POP fees shown in this exhibit, which are almost pure margin. Parcel lockers: about 20M parcels a year by Year 3; 25% of pickers buy something; average basket NT$80 at a 30% gross margin.",
+      "expectedAnswer": "Fresh food: NT$1.5B of the new sales is cannibalized, losing NT$120M → NT$360M incremental EBIT, 12% return on NT$3.0B, still fails the capital screen. Retail media: NT$500M of the NT$1.5B is redirected display/POP fees — half of today's NT$1.0B display income — so incremental EBIT is NT$900M − 500M = NT$400M, still above NT$300M, with a 50% return and ~2-year payback. Lockers: NT$90M plus a NT$120M basket halo = NT$210M (14% return), still below NT$300M — and overstated, because some volume would just move from counter pickup. Fintech: NT$50M, ~8% return. Retail media remains the winner, but its true value is less than half the headline.",
+      "calculation": "Fresh food: 6,000 × 25% = 1,500 cannibalized × 8% = NT$120M → 480 − 120 = NT$360M; ROI 360 / 3,000 = 12%; payback ≈ 8 years. RMN: 1,500 / 3 = NT$500M redirected from display fees (≈100% margin) → 900 − 500 = NT$400M; ROI 400 / 800 = 50%; payback 800 / 400 = 2 years. Display fees at risk: 500 / 1,000 = 50%. Lockers: halo 20M × 25% × NT$80 × 30% = NT$120M → 90 + 120 = NT$210M; ROI 210 / 1,500 = 14%. Fintech: 50 / 600 ≈ 8%.",
+      "insight": "Cannibalization cuts the retail media headline by more than half, yet it is still the only option that meets both board criteria — and with by far the best return on capital.",
+      "goodAnswerSignals": [
+        "Recognizes that redirected display fees are lost at ~100% margin",
+        "Adjusts all options consistently, including the locker halo",
+        "Re-applies the board screens after adjustment",
+        "Computes return on capital or payback, not just EBIT"
+      ],
+      "followUps": [
+        "What if half, not one-third, of RMN spend came from display fees?",
+        "Is the locker halo really incremental? What about the 150M counter pickups?",
+        "How would you validate the one-third assumption before launch?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "Suppose Brightway goes with retail media. Using this exhibit as context, what would it take to make it succeed, and what could go wrong?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked for a sanity check: about 6M store visits a day, about 3 screen impressions per visit, CPM about NT$150, plus about NT$500M from app and off-site ads.",
+      "expectedAnswer": "Market tailwind: retail media and in-store spend doubled from NT$3B to NT$6B in four years (~19% a year) while TV shrank. What it takes: (1) inventory — screens in 6,000 stores with franchisee revenue share, app, receipts, off-site audiences; (2) data and measurement — closed-loop sales attribution from loyalty data, a clean room, PDPA-compliant consent; (3) commercial — a dedicated sales team, self-serve platform for smaller brands, packages integrated with trade terms; (4) supplier strategy — sell it as measurable, incremental media rather than another fee; (5) organization — separate P&L, ad-tech talent or partner. Risks: more cannibalization of display fees, supplier backlash, privacy incident, ad clutter hurting the store experience, the rival chain launching first, weak measurement credibility. Sanity check of the NT$1.5B: ~2.2B visits × 3 impressions × NT$150 CPM ≈ NT$1.0B in-store + NT$0.5B app/off-site — about 1% of sales, in line with global benchmarks.",
+      "calculation": "Visits: 6M × 360 ≈ 2.16B a year. Impressions: × 3 ≈ 6.5B. In-store revenue: 6.5B × NT$150 / 1,000 ≈ NT$970M ≈ NT$1.0B. Plus NT$0.5B app/off-site ≈ NT$1.5B = 1% of NT$150B sales. Pool check: NT$6B growing ~19% a year → ~NT$10B by 2028 → NT$1.5B ≈ 15% share, similar to Brightway's ~17% share of the pool today via display fees (1.0 / 6.0).",
+      "insight": "Retail media monetizes assets only Brightway has — traffic and member data — but succeeds only if it is sold as measurable, incremental media rather than a repackaged supplier fee.",
+      "goodAnswerSignals": [
+        "Structures enablers into inventory, data, sales, suppliers and organization",
+        "Raises privacy and franchisee issues specific to Taiwan and this model",
+        "Sanity-checks the NT$1.5B revenue bottom-up",
+        "Identifies supplier backlash as a key risk"
+      ],
+      "followUps": [
+        "Who should run this business — the merchandising team or a new unit?",
+        "How would you convince the top 20 suppliers this isn't just another fee?",
+        "Build or partner for the ad-tech platform?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The CEO pushes back: 'Fresh food is our core, and it's by far the biggest revenue opportunity. Why would we prioritize selling ads over selling food?' How do you respond?",
+      "exhibitId": null,
+      "dataToGive": "If asked: the rival chain is building central kitchens.",
+      "expectedAnswer": "Acknowledge that fresh food is strategically important — it drives traffic and differentiation, and the rival is investing. But on the board's own criteria it fails the capital screen (NT$3.0B vs NT$2.0B) and, after cannibalization, earns less (NT$360M vs NT$400M) at a quarter of the return (12% vs 50%), and it takes twice as long to launch. The goal is profit, not revenue. Propose both, sequenced: retail media as the flagship, and use the remaining NT$1.2B of the budget for a phased fresh-food upgrade (start with one kitchen), partly funded later by retail media cash flow. Retail media data can also tell the fresh team which products to launch where.",
+      "calculation": "Remaining capital after RMN: 2.0 − 0.8 = NT$1.2B. Comparison after adjustment: EBIT 400 vs 360; ROI 50% vs 12%; capex 0.8B vs 3.0B; launch 9 vs 18 months.",
+      "insight": "It is not ads versus food: retail media meets the targets now and can fund and inform a phased fresh-food push.",
+      "goodAnswerSignals": [
+        "Respects the CEO's view and acknowledges fresh food's strategic value",
+        "Answers with the board's criteria and the adjusted numbers",
+        "Offers a sequenced 'and' rather than a flat 'no'",
+        "Stays calm and concise under pushback"
+      ],
+      "followUps": [
+        "If the board relaxed the capital limit to NT$3.5B, would you change your answer?",
+        "What would you do with parcel lockers and fintech?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "Please summarize your recommendation for the CEO.",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: prioritize the retail media network. It is the only option that meets both board criteria: about NT$400M of truly incremental EBIT by Year 3 (after one-third of spend shifts from existing display fees) on NT$0.8B of capital — a 50% return, ~2-year payback, launch in 9 months. It monetizes assets only Brightway has (6M daily visits, 12M members) and rides the fastest-growing marketing channel. Fresh food is valuable but fails the capital limit and returns 12%; lockers and fintech fall short of NT$300M. Phase fresh food with the remaining NT$1.2B, run lockers through a partner-funded model, partner in fintech. Risks: supplier backlash and further display-fee cannibalization, privacy, franchisee buy-in. Next steps: supplier pilots with the top 20 brands, screens in 300 stores, measurement and consent framework, build-or-partner decision on ad-tech.",
+      "calculation": null,
+      "insight": "Pick the option that converts existing traffic and data into high-margin profit, and sequence the rest.",
+      "goodAnswerSignals": [
+        "Clear answer first with the key numbers (NT$400M, NT$0.8B, 50%)",
+        "Explains why not the obvious choice (fresh food)",
+        "Covers what to do with the other three options",
+        "Includes risks and concrete next steps"
+      ],
+      "followUps": [
+        "What KPI would you report to the board after six months?",
+        "What would make you stop the retail media network?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Brightway Mart net new stores per year, 2019–2025",
+      "kind": "bar",
+      "unit": "Stores",
+      "categories": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "series": [
+        { "name": "Net new stores", "values": [200, 160, 120, 100, 80, 50, 30] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Brightway Mart annual reports",
+      "note": "Store count at end-2025: about 6,000."
+    },
+    {
+      "id": "ex2",
+      "title": "New business options: management's Year-3 (FY2028) projections",
+      "kind": "table",
+      "unit": "NT$ M unless stated",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["Option", "Year-3 revenue (NT$ M)", "Year-3 EBIT margin", "Upfront capex (NT$ M)", "Time to launch", "Key requirement"],
+        "rows": [
+          ["Fresh food expansion", 6000, "8%", 3000, "18 months", "2 central kitchens, cold chain"],
+          ["Retail media network", 1500, "60%", 800, "9 months", "In-store screens, ad-tech platform, data team"],
+          ["Parcel lockers", 600, "15%", 1500, "12 months", "3,000 lockers, e-commerce platform contracts"],
+          ["Fintech (wallet + BNPL)", 1000, "5%", 600, "24 months", "E-payment license, bank partner"]
+        ]
+      },
+      "source": "Brightway Mart strategy team",
+      "note": "EBIT margins are on each option's own revenue, before cannibalization or halo effects. Retail media margin includes a 15% revenue share to franchisees. Locker revenue = fees from e-commerce platforms (~NT$30 per parcel)."
+    },
+    {
+      "id": "ex3",
+      "title": "Taiwan consumer-goods brand marketing spend by channel, 2021–2025",
+      "kind": "stackedBar",
+      "unit": "NT$ B",
+      "categories": ["2021", "2022", "2023", "2024", "2025"],
+      "series": [
+        { "name": "TV", "values": [10, 9.5, 9, 8.5, 8] },
+        { "name": "Digital (search, social, video)", "values": [12, 13.5, 15, 16.5, 18] },
+        { "name": "Retail media & in-store", "values": [3, 3.5, 4, 5, 6] },
+        { "name": "Out-of-home & other", "values": [3, 3, 3, 3, 3] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Industry ad-spend estimates (illustrative)",
+      "note": "Retail media & in-store includes display and POP fees paid to retailers."
+    },
+    {
+      "id": "ex4",
+      "title": "Brightway Mart income from suppliers by type, FY2025",
+      "kind": "pie",
+      "unit": "NT$ M",
+      "categories": ["Promotion funding", "Listing & slotting fees", "In-store display & POP fees"],
+      "series": [
+        { "name": "FY2025 supplier income", "values": [2000, 1500, 1000] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Brightway Mart finance",
+      "note": "Total NT$4.5B, recorded as a reduction of cost of goods or as other income."
+    }
+  ],
+  "recommendation": {
+    "answer": "Brightway should prioritize the retail media network: it is the only option that meets both board criteria, adding about NT$400M of truly incremental EBIT by Year 3 on NT$0.8B of capital (50% return, ~2-year payback, 9 months to launch). Fresh food should follow as a phased upgrade within the remaining NT$1.2B, lockers should be run through a partner-funded model, and fintech should be partnered rather than built.",
+    "reasons": [
+      "Highest incremental profit within the constraints: after one-third of RMN spend shifts from existing display fees, retail media still adds NT$400M (vs NT$360M for fresh food, which needs NT$3.0B and fails the capital screen; NT$210M for lockers; NT$50M for fintech).",
+      "Best return and speed: 50% return on capital and a ~2-year payback vs 12–14% for fresh food and lockers, with a 9-month launch.",
+      "Unique right to win and a market tailwind: it monetizes 6M daily visits and 12M loyalty members that no rival can copy quickly, in the fastest-growing marketing channel (retail media and in-store spend doubled to NT$6B in four years)."
+    ],
+    "risks": [
+      "Suppliers redirect more than one-third of spend from display fees, or push back on 'another fee'",
+      "Privacy or consent issues under the Personal Data Protection Act damage trust",
+      "Franchisee resistance to screens, or ad clutter hurting the in-store experience",
+      "The rival chain launches a retail media network first and locks in brand budgets"
+    ],
+    "nextSteps": [
+      "Run paid pilots with 5–10 of the top 20 suppliers and measure incremental sales through loyalty data",
+      "Install screens in ~300 stores (company-owned and willing franchisees) to test inventory and CPMs",
+      "Set up the consent, data clean-room and measurement framework with legal",
+      "Decide build vs partner for the ad-tech platform and hire a dedicated retail media leader with a separate P&L"
+    ]
+  },
+  "commonMistakes": [
+    "Choosing fresh food because it has the largest revenue",
+    "Ignoring the NT$2.0B capital limit or the NT$300M EBIT target",
+    "Taking the NT$900M retail media EBIT at face value without netting out redirected display fees",
+    "Counting the full locker halo as incremental despite existing counter pickups",
+    "Recommending fintech for its strategic appeal despite the license timeline and low Year-3 profit",
+    "Giving no view on what to do with the options not chosen"
+  ],
+  "interviewerNotes": [
+    "In candidate-led mode, give Exhibit 4 and the supplier-interview fact only when the candidate asks how much of the retail media revenue is truly new; many will not ask — note it as a gap.",
+    "Push back on the 60% retail media margin and the NT$1.5B revenue: a strong candidate sanity-checks it bottom-up (visits × impressions × CPM) and against the 1–2%-of-sales benchmark.",
+    "Curveball in q6: the CEO champions fresh food. Look for a respectful, numbers-based answer that offers sequencing rather than a flat no.",
+    "Written format: the candidate gets the memo and four exhibits for 30 minutes, then presents 3–4 slides for about 10 minutes; use the partner questions for 10 minutes of Q&A and probe whether they adjusted for cannibalization.",
+    "What separates great from good: ranking by incremental profit and return rather than revenue, netting out the display-fee cannibalization, and turning the CEO's objection into a sequenced plan."
+  ],
+  "writtenCase": {
+    "prepMinutes": 30,
+    "background": "MEMO — CONFIDENTIAL\nTo: Strategy engagement team\nFrom: Office of the CEO, Brightway Mart\nRe: Choosing our next flagship business\n\nBrightway Mart operates about 6,000 convenience stores across Taiwan (roughly 70% franchised) and generated NT$150 billion of revenue and NT$6.0 billion of EBIT in FY2025. Our stores serve about 6 million customer visits a day, and our loyalty program has 12 million members, about half of Taiwan's population; 6 million of them use our app every month.\n\nOur traditional growth engine is running out of road. Taiwan already has one of the highest convenience-store densities in the world, and our net new store openings have fallen every year since 2019 (Exhibit ex1). Same-store sales grow only 1–2% a year, roughly in line with inflation.\n\nThe CEO has asked us to choose ONE new flagship business for the next three years. Management bandwidth is limited, so the other options will be partnered, piloted or postponed. The board has set two criteria: the new business must add at least NT$300 million of incremental EBIT a year by FY2028 (Year 3), and its upfront capital must not exceed NT$2.0 billion.\n\nThe project team has shortlisted four options. Management's Year-3 projections are in Exhibit ex2.\n- Fresh food expansion: a wider range of ready meals, salads and bakery, supported by two new central kitchens and cold-chain upgrades.\n- Retail media network (RMN): selling advertising to consumer-goods brands on in-store screens, our app and receipts, targeted and measured with loyalty data. Franchisees would receive 15% of in-store ad revenue.\n- Parcel lockers: 3,000 smart lockers at stores for e-commerce pickups and returns.\n- Fintech: a digital wallet with buy-now-pay-later, run with a bank partner.\n\nSeveral additional points came up in our interviews and analysis:\n1. Fresh food: about 25% of new fresh-food sales are expected to cannibalize existing ready-meal sales, which earn a similar margin. The other major chain is already building central kitchens.\n2. Retail media: consumer-goods brands are shifting marketing budgets toward retail media (Exhibit ex3). However, in interviews our top 20 suppliers said about one-third of any spend on our RMN would be redirected from the in-store display and POP fees they pay us today, which are almost pure margin. Exhibit ex4 shows the income we currently receive from suppliers.\n3. Parcel lockers: we expect about 20 million parcels a year by Year 3. About 25% of customers who pick up a parcel buy something, with an average basket of NT$80 at a 30% gross margin. Note that our counters already handle around 150 million e-commerce pickups a year, so some locker volume would simply move from the counter.\n4. Fintech: requires an electronic-payment license (12–18 months) and a bank partner for BNPL. Credit losses are uncertain, and the business is not expected to break even before Year 4 or 5.\n5. Data privacy: about 90% of loyalty members have consented to marketing use of their data; any RMN must comply with Taiwan's Personal Data Protection Act.\n\nPlease recommend which option Brightway should prioritize, how much it is really worth to us, what it will take to make it succeed, and what we should do with the other three options.",
+    "exhibitIds": ["ex1", "ex2", "ex3", "ex4"],
+    "deliverable": "Prepare 3–4 slides for the CEO: (1) an executive summary with your recommendation; (2) a comparison of the four options on incremental EBIT (adjusted for cannibalization and halo effects), capital and time to launch against the board's two criteria; (3) what it takes to make the chosen option succeed and the key risks; (4, optional) a three-year roadmap including what to do with the other options. You will present for about 10 minutes, followed by 10 minutes of partner Q&A.",
+    "partnerQuestions": [
+      "Fresh food is our core and the biggest revenue opportunity. Why shouldn't it be the flagship?",
+      "How confident are you in NT$1.5B of retail media revenue by Year 3? Walk me through a sanity check.",
+      "Our largest suppliers may see retail media as just another fee. How do we get them on board without losing the display income?",
+      "What happens to your recommendation if half, rather than one-third, of retail media spend comes out of display fees?",
+      "How do we use member data for targeting without creating a privacy problem under the Personal Data Protection Act?",
+      "What would you do with parcel lockers and fintech over the next three years?"
+    ]
+  },
+  "groupCase": null
+}

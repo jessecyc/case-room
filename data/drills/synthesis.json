@@ -1,0 +1,178 @@
+[
+  {
+    "id": "syn-coffee-chain-kaohsiung",
+    "situation": {
+      "zh": "一家台北起家的精品咖啡連鎖，在高雄試營運 3 家店滿一年。董事會想知道是否應該在未來兩年於高雄再開 30 家店。",
+      "en": "A Taipei-based specialty-coffee chain has run three pilot stores in Kaohsiung for a year. The board wants to know whether to open 30 more stores in Kaohsiung over the next two years."
+    },
+    "findings": [
+      "Kaohsiung's specialty-coffee market is about NT$6B and growing about 8% a year",
+      "The three pilots average NT$12M revenue and a 4% store margin, vs NT$18M and 15% for Taipei stores",
+      "Two pilots near offices and a university make NT$14M and NT$15M; the suburban pilot makes only NT$7M",
+      "A 3-year payback on the NT$8M fit-out needs about a 12% store margin, reached at about NT$15M revenue",
+      "Delivery is 35% of Kaohsiung pilot revenue (15% in Taipei) at a 30% platform commission, i.e. about 10% of revenue paid in commissions"
+    ],
+    "modelSynthesis": "My recommendation is not to commit to 30 stores now, but to open five to eight more stores only in high-footfall office and university districts and fix the delivery mix before scaling. Three reasons. First, the market is attractive: about NT$6 billion and growing 8% a year. Second, the format works in the right locations: the two pilots near offices and a university make NT$14 to 15 million, close to the NT$15 million needed for a three-year payback, while the suburban store at NT$7 million drags the average down to NT$12 million and a 4% margin. Third, delivery is 35% of sales at a 30% commission, costing about 10% of revenue; shifting customers to app pick-up could close most of the margin gap. Next steps: relocate the suburban store, test pick-up incentives for three months, and scale once new stores reach a 12% margin.",
+    "rubricNotes": [
+      "Leads with a clear decision (not 'it depends'), including a scaled-down alternative to the board's 30-store plan",
+      "Uses the location split to explain the weak average instead of rejecting Kaohsiung outright",
+      "Quantifies the delivery commission drag (35% × 30% ≈ 10% of revenue)",
+      "Links the recommendation to the payback threshold (NT$15M / 12% margin)",
+      "Ends with concrete next steps and a trigger for scaling"
+    ]
+  },
+  {
+    "id": "syn-bank-branch-closures",
+    "situation": {
+      "zh": "一家擁有 120 家分行的台灣銀行，考慮關閉績效最差的 20 家分行，總經理請你給出建議。",
+      "en": "A Taiwanese bank with 120 branches is considering closing its 20 worst-performing branches. The President asks for your recommendation."
+    },
+    "findings": [
+      "The 20 branches together lose NT$180M a year; closing them removes that net cost",
+      "They hold NT$45B in deposits, earning a net interest margin of about 1.2%",
+      "In past closures, about 15% of affected customers' deposits left the bank within a year",
+      "60% of customers at these branches are aged 60+, and they do 70% of their transactions in branch",
+      "85% of customers under 50 at these branches already bank digitally"
+    ],
+    "modelSynthesis": "I recommend closing the 20 branches, but in phases and with a dedicated plan for elderly customers, which should deliver about NT$100 million a year of net benefit. The branches lose NT$180 million a year. If 15% of their NT$45 billion in deposits leaves, as in past closures, we lose about NT$6.75 billion of deposits and NT$81 million of margin, so the net gain is still about NT$99 million. The real risk is our older customers: 60% are over 60 and do most of their banking in branch, so they are the most likely to leave and to complain publicly. To protect them, we should convert a few of the busiest locations into small advisory points, offer assisted digital onboarding and partner with nearby branches or post offices for cash services. Next steps: rank branches by deposit-at-risk, start with five where digital adoption is highest, and track deposit retention monthly.",
+    "rubricNotes": [
+      "States a clear yes with a quantified net benefit (≈ NT$99M a year)",
+      "Correctly nets deposit attrition (15% × NT$45B × 1.2% = NT$81M) against cost savings",
+      "Identifies the elderly segment as the key risk and proposes specific mitigations",
+      "Proposes phasing and a metric to monitor",
+      "Does not drown the listener in all five findings; uses the ones that drive the decision"
+    ]
+  },
+  {
+    "id": "syn-saas-restaurant-pos-churn",
+    "situation": {
+      "zh": "一家台灣餐廳 POS SaaS 新創有 6,000 家付費客戶，過去一年客戶流失率明顯上升，執行長擔心是競爭對手的免費硬體方案造成的。",
+      "en": "A Taiwanese restaurant point-of-sale SaaS start-up with 6,000 paying customers has seen churn rise sharply over the past year. The CEO fears a competitor's free-hardware offer is the cause."
+    },
+    "findings": [
+      "Monthly customer churn rose from 1.5% to 2.8%; average revenue per account is NT$2,500 a month",
+      "Customers in their first 6 months churn at 6.5% a month vs 1.2% for customers older than 2 years",
+      "45% of new customers do not finish menu set-up within 30 days, and they churn three times as often",
+      "Exit surveys: set-up difficulty 40%, price 25%, missing features 20%, restaurant closed 15%",
+      "The customer-success team covers 400 accounts per person vs an industry norm of about 150"
+    ],
+    "modelSynthesis": "Our churn problem is mainly an onboarding problem, not a pricing problem, so we should fix the first 90 days rather than match the competitor's free hardware. Churn has nearly doubled from 1.5% to 2.8% a month, which means about 78 extra restaurants lost every month, or about NT$2.3 million of annual recurring revenue each month. The losses are concentrated in new customers: they churn at 6.5% a month, and the 45% who don't finish menu set-up in their first 30 days churn three times as often. Set-up difficulty is the top exit reason at 40%, ahead of price at 25%. Our customer-success team is stretched at 400 accounts per person. I'd invest in guided onboarding: done-for-you menu set-up, a 30-day success check-in, and more customer-success staff for new accounts. Next, we should A/B test the onboarding package on new sign-ups for two months and target new-customer churn below 3%.",
+    "rubricNotes": [
+      "Reframes the CEO's hypothesis using data (set-up 40% vs price 25%)",
+      "Quantifies the impact of excess churn (1.3 pts × 6,000 ≈ 78 accounts ≈ NT$2.3M ARR a month)",
+      "Points to the tenure split as the key evidence",
+      "Recommends specific actions plus a test and a target metric",
+      "Keeps within 60 seconds by not listing every finding equally"
+    ]
+  },
+  {
+    "id": "syn-supermarket-private-label",
+    "situation": {
+      "zh": "一家年營收 500 億元的台灣連鎖超市，考慮把自有品牌占比從 12% 提升到 25%，請給出建議。",
+      "en": "A Taiwanese supermarket chain with NT$50B in annual sales is considering raising private-label share from 12% to 25% of sales. What do you recommend?"
+    },
+    "findings": [
+      "Private-label gross margin is 32% vs 22% for branded products",
+      "Staples (rice, cooking oil, tissue, cleaning products) are 40% of sales; 58% of shoppers say they would buy private label in staples, but only 20% in snacks and beverages",
+      "Taiwan peers are at 10–15% private label; leading chains abroad reach 25–40%",
+      "The top three brand suppliers provide NT$1.2B a year of promotional funding; up to NT$150M is at risk if their shelf space shrinks",
+      "Quality complaints on fresh private-label products are twice those of branded products"
+    ],
+    "modelSynthesis": "I recommend raising private label to about 20% of sales over three years, focused on staples, rather than going straight to 25%. Private label earns about 10 extra points of gross margin, so moving from 12% to 20% shifts about NT$4 billion of sales and adds roughly NT$400 million of gross margin. Customers are ready in staples, which are 40% of sales and where 58% would buy our own brand, but not in snacks and beverages, where only 20% would switch; reaching 25% would mean pushing private label where shoppers do not want it. Two risks to manage: up to NT$150 million of supplier promotional funding, protected by keeping leading brands in each category, and fresh-product quality, where complaints are twice the branded level, so fresh should wait. Next step: launch a staples range in ten categories and track sales, margin and complaints quarterly.",
+    "rubricNotes": [
+      "Gives a clear target (≈ 20%) and explains why not 25%",
+      "Sizes the margin upside (8 pts × NT$50B × 10 pts ≈ NT$400M)",
+      "Uses the customer-acceptance data to choose categories",
+      "Nets supplier-funding risk against the upside",
+      "Mentions quality as a gating condition for fresh categories"
+    ]
+  },
+  {
+    "id": "syn-escooter-vietnam-entry",
+    "situation": {
+      "zh": "一家台灣電動機車與換電公司考慮進軍越南市場，執行長問：我們應該怎麼進入？",
+      "en": "A Taiwanese electric-scooter and battery-swap company is considering entering Vietnam. The CEO asks how it should enter."
+    },
+    "findings": [
+      "Vietnam sells about 3M motorbikes a year; electric share is about 8% (≈ 240k) and growing about 25% a year",
+      "A local champion holds about 70% of electric-motorbike sales, priced about 30% below the client",
+      "A consumer launch would need about 1,500 swap stations across Hanoi and Ho Chi Minh City at about NT$1M each (≈ NT$1.5B)",
+      "A 2-month pilot with a delivery fleet in Ho Chi Minh City signed up 600 riders, who earned 12% more thanks to less downtime and lower energy cost",
+      "About 200 stations would cover the main delivery zones in Ho Chi Minh City"
+    ],
+    "modelSynthesis": "We should enter Vietnam, but through delivery and ride-hailing fleets in Ho Chi Minh City first, not a nationwide consumer launch. The market is real: about 240,000 electric motorbikes a year, growing about 25% annually. But in the consumer segment we would face a local champion with 70% share and prices 30% below ours, and we would need about 1,500 swap stations, roughly NT$1.5 billion, before selling at scale. Fleets are different: our pilot signed up 600 delivery riders in two months, and they earned 12% more because swapping cuts downtime, which is exactly where our technology beats a cheaper bike. Covering the main delivery zones needs only about 200 stations, around NT$200 million, roughly an eighth of the consumer network. Next steps: sign two fleet partners, build the 200-station network, and use utilization data to decide on a consumer launch in 18 to 24 months.",
+    "rubricNotes": [
+      "Answer first: enter, via a specific beachhead segment",
+      "Contrasts the capital need of the consumer launch (≈ NT$1.5B) with the fleet option (≈ NT$0.2B)",
+      "Uses the pilot evidence as the 'right to win' argument",
+      "Acknowledges the local champion instead of ignoring competition",
+      "States a decision point for later expansion"
+    ]
+  },
+  {
+    "id": "syn-elderly-flu-vaccination",
+    "situation": {
+      "zh": "某縣政府衛生局發現 65 歲以上長者的流感疫苗接種率只有 45%，目標是 60%。局長請你提出建議。",
+      "en": "A county health department's flu-vaccination rate among residents aged 65+ is only 45%, against a 60% target. The director asks for your recommendation."
+    },
+    "findings": [
+      "The county has about 300k residents aged 65+; coverage is 58% in urban districts (60% of seniors) and 25% in rural and mountain townships (40% of seniors)",
+      "A mobile-vaccination pilot in two rural townships raised coverage from 30% to 52%, at NT$450 per dose vs NT$250 in clinics",
+      "Unvaccinated seniors say: nobody reminded me 35%, fear of side effects 25%, clinic too far 20%",
+      "About one hospitalization is avoided for every 70 seniors vaccinated; a flu hospitalization costs about NT$80k",
+      "Reaching 60% means about 45,000 additional seniors vaccinated"
+    ],
+    "modelSynthesis": "To reach 60%, the county should focus on rural townships with mobile vaccination teams, and on reminders everywhere. The gap is about 45,000 seniors, and most of it sits in rural areas, where coverage is 25% against 58% in the cities. Doubling rural coverage to about 50%, as the mobile pilot showed is possible, adds roughly 30,000 vaccinations; lifting urban coverage from 58% to 66% through reminders adds about 14,000 more. Mobile teams cost more per dose, NT$450 versus NT$250, but each vaccination avoids about NT$1,100 of hospital costs on average, so the program more than pays for itself. Since 35% of unvaccinated seniors say nobody reminded them, we should use village chiefs, community centers and LINE messages from clinics, plus clear side-effect information for the 25% who are worried. Next steps: schedule mobile teams in all rural townships before flu season and track coverage weekly by district.",
+    "rubricNotes": [
+      "Answer-first with a segment-focused plan",
+      "Sizes the gap (45k) and splits it by segment (≈ 30k rural + ≈ 14k urban)",
+      "Justifies the higher cost per dose with avoided hospital costs (NT$80k ÷ 70 ≈ NT$1,100 > NT$450)",
+      "Uses the survey to design the reminder and communication actions",
+      "Public-sector appropriate: equity, timing before flu season, measurable tracking"
+    ]
+  },
+  {
+    "id": "syn-airline-loss-making-route",
+    "situation": {
+      "zh": "一家台灣航空公司的台北－日本地方城市航線，以完全分攤成本計算每年虧損 6,000 萬元。財務長建議停飛並把飛機改派到新航線。",
+      "en": "A Taiwanese airline's Taipei–regional Japan route loses NT$60M a year on a fully allocated basis. The CFO proposes cutting it and moving the aircraft to a new route."
+    },
+    "findings": [
+      "Before allocated overhead, the route makes a positive contribution of NT$25M a year",
+      "Load factor is 68% vs a network average of 82%: 90% in summer but 52% in winter",
+      "40% of passengers connect to the airline's long-haul flights; those long-haul segments earn NT$900M of revenue a year at about 20% contribution",
+      "If the route is cut, about 30% of these connecting passengers would switch to other airlines",
+      "The aircraft could be redeployed to a new route expected to earn NT$70M of contribution"
+    ],
+    "modelSynthesis": "We should keep the route, but cut winter frequencies and use that aircraft time elsewhere, rather than cancel it. The NT$60 million loss is an accounting view: before allocated overhead, which stays whatever we do, the route contributes NT$25 million a year. More importantly, it feeds our long-haul network. Losing about 30% of the connecting passengers would cost about NT$54 million of long-haul contribution. So cancelling gains NT$70 million on the new route but loses NT$25 million plus NT$54 million, a net loss of about NT$9 million a year. The real weakness is seasonality: 90% load factor in summer but 52% in winter. Next steps: reduce winter frequencies and deploy the aircraft on the new route in those months, and re-test the economics of the new route on a seasonal basis.",
+    "rubricNotes": [
+      "Challenges fully allocated cost and uses contribution for the decision",
+      "Includes network effects (connecting passengers) in the math: 70 − 25 − 54 ≈ −9",
+      "Turns the seasonality finding into a better alternative than a yes/no answer",
+      "Clear answer in the first sentence",
+      "Respectful pushback on the CFO's proposal"
+    ]
+  },
+  {
+    "id": "syn-instant-noodle-sales-decline",
+    "situation": {
+      "zh": "一家台灣泡麵品牌今年營收從 80 億元掉到 75 億元，行銷長認為是品牌老化，想加碼電視廣告。",
+      "en": "A Taiwanese instant-noodle brand's sales fell from NT$8.0B to NT$7.5B this year. The CMO thinks the brand is ageing and wants to increase TV advertising."
+    },
+    "findings": [
+      "By channel: convenience stores (50% of sales) −15%, supermarkets and hypermarkets (42%) −2%, e-commerce (8%) +25%",
+      "Convenience-store chains cut the brand's shelf facings by 30% after launching their own premium private-label noodles",
+      "The premium line (NT$60+, about 19% of sales) grew 18%; the standard line fell 12%",
+      "The brand's trade spend per convenience-store facing is about 20% below its main competitor's",
+      "Brand awareness and purchase intent in consumer tracking are stable year on year"
+    ],
+    "modelSynthesis": "The sales decline is a convenience-store shelf problem, not an ageing brand, so the money should go into convenience-store partnerships and premium products, not more TV advertising. Convenience stores, half our sales, fell 15%, about NT$600 million, more than the entire NT$500 million decline, while supermarkets were nearly flat and e-commerce grew 25%. The cause is visible: after the chains launched their own premium noodles, our shelf facings fell 30%, and we spend about 20% less per facing than our main competitor. Meanwhile consumers still like us: awareness and purchase intent are stable, and our premium line grew 18%. I'd recommend negotiating joint premium or exclusive flavors with the two largest chains to win back facings, shifting the mix toward premium, and continuing to grow e-commerce. Next step: model the trade-spend increase needed to recover facings and compare it with the planned TV budget.",
+    "rubricNotes": [
+      "Directly addresses and reframes the CMO's hypothesis with data",
+      "Shows that the convenience-store loss (≈ NT$0.6B) explains more than the total decline (NT$0.5B)",
+      "Connects the shelf-facing cut and trade-spend gap as the cause",
+      "Uses stable brand metrics to rule out 'brand ageing'",
+      "Specific, actionable recommendation with a next step comparing budgets"
+    ]
+  }
+]

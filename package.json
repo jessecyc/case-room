@@ -1,0 +1,49 @@
+{
+  "name": "case-room",
+  "version": "1.0.0",
+  "description": "Case Room 個案面試練習室 — practise consulting and strategy case interviews with an AI interviewer (Claude). Runs locally with your own API key.",
+  "keywords": [
+    "case interview",
+    "consulting",
+    "mckinsey",
+    "bcg",
+    "bain",
+    "interview practice",
+    "claude",
+    "anthropic"
+  ],
+  "author": "Jesse (https://github.com/jessecyc)",
+  "homepage": "https://github.com/jessecyc/case-room",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jessecyc/case-room.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jessecyc/case-room/issues"
+  },
+  "private": true,
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node scripts/launcher.mjs",
+    "serve": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node scripts/selftest.mjs",
+    "validate": "node scripts/validate-cases.mjs",
+    "check": "node scripts/doctor.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "dompurify": "^3.5.1",
+    "express": "^5.3.0",
+    "marked": "^18.4.1",
+    "zod": "^4.6.7"
+  },
+  "caseRoom": {
+    "updateRepo": "jessecyc/case-room"
+  }
+}

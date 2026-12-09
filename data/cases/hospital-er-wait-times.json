@@ -1,0 +1,583 @@
+{
+  "id": "hospital-er-wait-times",
+  "version": 1,
+  "title": {
+    "zh": "嘉禾市立醫院：急診壅塞改善",
+    "en": "Jiahe Municipal Hospital: ER Overcrowding"
+  },
+  "summary": {
+    "zh": "南台灣一家公立醫院急診長期壅塞，病人久候看診、住院病人滯留急診待床，市府衛生局要求院長在三個月內提出不新增病床的改善計畫。",
+    "en": "A public hospital in southern Taiwan has a chronically overcrowded emergency department, with long waits and admitted patients stuck in the ER waiting for beds, and must present an improvement plan that does not rely on new wards."
+  },
+  "industry": "Healthcare / Public Hospitals",
+  "caseType": "public_sector",
+  "formats": [
+    "interviewer_led",
+    "candidate_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": [
+    "mckinsey",
+    "bcg",
+    "deloitte",
+    "accenture",
+    "pwc"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client is Jiahe Municipal Hospital, a 900-bed public hospital in southern Taiwan. Its emergency department sees about 200 patients a day and is chronically overcrowded: patients wait hours to see a doctor, ambulances are sometimes asked to go elsewhere, and patients who have already been admitted often wait in ER corridors for more than a day before getting a ward bed. The local media has picked up the story, and the city's Department of Health has asked the hospital superintendent to present an improvement plan within three months. Building new wards is not an option in the near term. The superintendent has asked us to help. How would you approach this?",
+  "promptZh": "我們的客戶是嘉禾市立醫院，一家位於南台灣、約 900 床的公立醫院。急診每天大約 200 人次，長期處於壅塞狀態：病人要等好幾個小時才看得到醫師，救護車有時被要求轉送其他醫院，而且已經決定住院的病人，常常在急診走廊等超過一天才分到病床。地方媒體已經開始報導，市政府衛生局要求院長在三個月內提出改善計畫。短期內不可能新建病房。院長請我們協助。你會怎麼切入這個問題？",
+  "objective": "Cut ER crowding within 12 months, halving average boarding time, eliminating >24-hour boarding and getting 80% of triage-level-3 patients seen within 30 minutes, without new beds and within NT$25M of extra annual operating budget.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metrics",
+      "answer": "Within 12 months: halve average boarding time (decision-to-admit until the patient leaves the ER for a ward), no admitted patient boarding more than 24 hours, and 80% of triage level 3 patients seen by a physician within 30 minutes. These are also metrics the city and the hospital accreditation review watch."
+    },
+    {
+      "topic": "Constraints",
+      "answer": "No new beds or construction in the next two years. Up to NT$25M a year of extra operating budget. Nurses are hard to hire: recruiting takes 6–12 months."
+    },
+    {
+      "topic": "Hospital capacity",
+      "answer": "900 beds in total, of which 670 are adult acute ward beds. 30 of those are currently closed because of a nursing shortage, so 640 are staffed. Midnight occupancy of staffed beds is about 95%. ICU and pediatrics are separate and not the focus."
+    },
+    {
+      "topic": "ER set-up",
+      "answer": "50 treatment spaces (36 beds and 14 treatment chairs), staffed 24/7 by emergency physicians and nurses. About 200 visits a day; about 20% are admitted."
+    },
+    {
+      "topic": "Triage system",
+      "answer": "Taiwan Triage and Acuity Scale, levels 1 (resuscitation) to 5 (non-urgent). Target time to see a physician: level 1 immediately, level 2 within 10 minutes, level 3 within 30, level 4 within 60, level 5 within 120."
+    },
+    {
+      "topic": "Patient population",
+      "answer": "38% of ER visits and about 60% of admissions are aged 65 or older. Most patients live within 10 km of the hospital."
+    },
+    {
+      "topic": "Stakeholders",
+      "answer": "Superintendent, ER director, heads of internal medicine and surgery (who control ward beds), nursing department, pharmacy, the city Department of Health, and patients and families. Surgeons are sensitive to any change that could cancel elective operations."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Arrivals by time of day",
+      "detail": "About 200 ER arrivals a day; 133 (66.5%) arrive between 10:00 and 22:00. Weekday pattern is stable through the year, with a winter peak about 10% higher."
+    },
+    {
+      "topic": "Admissions and boarding",
+      "detail": "About 40 patients a day are admitted from the ER. Average boarding time (decision to admit → leaving the ER for a ward bed) is 12 hours; 18% of admitted patients board more than 24 hours. Boarders stay in ER beds or corridor stretchers and still need ER nursing care."
+    },
+    {
+      "topic": "Inpatient flow",
+      "detail": "640 staffed adult acute beds at about 95% midnight occupancy (≈608 occupied). On weekdays about 95 patients are discharged and 95 admitted per day (40 from the ER, 55 elective). Average length of stay 6.4 days."
+    },
+    {
+      "topic": "Bed allocation policy",
+      "detail": "Elective admissions have first claim on beds as they free up, to avoid cancelling operations. Beds are allocated by phone between ward head nurses and the ER; there is no central bed-management function or real-time bed board."
+    },
+    {
+      "topic": "Discharge timing",
+      "detail": "Only 12% of discharges (11 of 95) happen before noon. Public hospitals known for good patient flow reach 35–40% before noon."
+    },
+    {
+      "topic": "Causes of late discharge (staff interviews)",
+      "detail": "Ward rounds finish around 11:20 and discharge orders are written afterwards; take-home medications are only prepared after the order is signed; about 40% of patients wait for a family member who can only come after work; bed cleaning is requested by phone after the patient leaves. Discharge planning usually starts the day before discharge, not at admission."
+    },
+    {
+      "topic": "Weekends",
+      "detail": "Saturday and Sunday discharges are about 40% of the weekday level, so boarding is worst on Monday and Tuesday."
+    },
+    {
+      "topic": "Delayed discharges",
+      "detail": "About 5% of inpatients (≈30 beds) are medically ready to leave but waiting for a long-term care or home-care arrangement, typically for 4–6 extra days."
+    },
+    {
+      "topic": "Low-acuity patients",
+      "detail": "Triage levels 4–5: 70 patients a day. They spend on average about 1.5 hours in a treatment space (the rest of their visit is in the waiting area). 3.5% leave without being seen. Survey: 55% came because their clinic was closed or they did not know where else to go. Twelve community clinics within 3 km are open until 21:30."
+    },
+    {
+      "topic": "Operations office simulation",
+      "detail": "Raising discharges before noon from 12% to 35% and moving elective admissions to the wards to after 13:00 (patients wait in a pre-admission lounge or go straight to surgery) would cut average boarding from 12 hours to about 6 hours."
+    },
+    {
+      "topic": "Fast-track capacity",
+      "detail": "One fast-track clinician (emergency physician or nurse practitioner) can see about 4 low-acuity patients an hour; plan at 80% utilization."
+    },
+    {
+      "topic": "Costs of options (per year)",
+      "detail": "Fast-track team 10:00–22:00 daily (1 emergency physician, 1 nurse practitioner, 1 nurse): about NT$14M. Six discharge coordinators, pharmacy preparing take-home medications the evening before and a discharge lounge: about NT$8M. Central bed-management office and real-time bed board: about NT$3M. Reopening the 30 closed beds: about 20 extra nurses, about NT$20M a year, 6–12 months to hire."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Input (demand into the ER): volume and acuity mix by time of day; how many low-acuity patients could be treated elsewhere (community clinics, night clinics, telemedicine)?",
+      "Throughput (inside the ER): triage, time to physician, tests and imaging turnaround, specialist consults, decision-to-admit time; staffing by hour vs arrivals.",
+      "Output (leaving the ER): how long admitted patients wait for ward beds and why: bed occupancy, closed beds, discharge timing, elective vs emergency bed allocation, weekend discharges, delayed discharges waiting for long-term care.",
+      "Implementation: stakeholders (ward chiefs, surgeons, nursing, pharmacy, city government), budget and staffing constraints, metrics and timeline."
+    ],
+    "keyHypotheses": [
+      "The main driver of crowding is boarding of admitted patients (an output problem), not the number of patients arriving.",
+      "Ward beds become free too late in the day because discharges cluster in the afternoon, and elective admissions take the first free beds.",
+      "Low-acuity patients add to waiting-room delays but occupy relatively few treatment spaces.",
+      "Some ward beds are blocked by patients waiting for long-term care arrangements."
+    ],
+    "redFlags": [
+      "Treating it as an ER-only problem and recommending more ER doctors or a bigger ER without looking at boarding",
+      "Assuming low-acuity 'abuse' of the ER is the main cause without quantifying it",
+      "Using a corporate profitability framework for a public hospital without considering patient safety, equity and stakeholders",
+      "Proposing new beds or construction despite the explicit constraint",
+      "Ignoring surgeons' and ward chiefs' incentives when proposing changes to bed allocation"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach the superintendent's question?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "A patient-flow structure: input (arrivals, acuity mix, time of day, share of low-acuity patients who could be seen elsewhere), throughput (triage, time to physician, tests, consults, decision to admit, staffing by hour) and output (boarding of admitted patients: ward occupancy, closed beds, discharge timing, elective vs ER bed allocation, weekend discharges, delayed discharges). Then implementation: stakeholders, budget, staffing, metrics. A strong candidate hypothesizes up front that output (boarding) is likely the binding constraint, since admitted patients wait more than a day.",
+      "calculation": null,
+      "insight": "ER crowding is usually a whole-hospital flow problem; the structure must look beyond the ER doors.",
+      "goodAnswerSignals": [
+        "Input–throughput–output (or equivalent patient-journey) structure",
+        "Explicitly includes the inpatient wards and discharge process",
+        "Mentions time-of-day mismatch between supply and demand",
+        "Considers stakeholders and the no-new-beds constraint"
+      ],
+      "followUps": [
+        "Which of your three buckets would you investigate first, and why?",
+        "What data would you ask the hospital for on day one?",
+        "How is this different from fixing a bottleneck in a factory?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is how ER patients break down by triage level. What do you take from it?",
+      "exhibitId": "ex1",
+      "dataToGive": null,
+      "expectedAnswer": "Half of patients are level 3 and only 22% of them are seen within the 30-minute target (median 68 minutes), the most serious performance gap. Levels 4–5 are 35% of visits (70 a day) and also miss their targets, but are almost never admitted. Admission rates are high for levels 1–2 and about 20% overall (≈40 admissions a day). Patients in the levels with high admission rates have very long ER stays (13.5 hours for level 1, 9.8 for level 2), much longer than treatment would take, suggesting admitted patients are stuck waiting for beds. Next: how much ER capacity do boarders take?",
+      "calculation": "Admissions/day = 4 × 70% + 26 × 50% + 100 × 22% + 56 × 4% + 14 × 1% = 2.8 + 13 + 22 + 2.2 + 0.1 ≈ 40 (20% of 200). Levels 4–5 = 56 + 14 = 70 patients (35%).",
+      "insight": "The waits hurt level 3 patients most, and the long stays of the sickest, most-often-admitted patients point to an exit block rather than an ER treatment problem.",
+      "goodAnswerSignals": [
+        "Focuses on the level 3 gap because it combines volume and clinical risk",
+        "Quantifies admissions per day",
+        "Notices that long LOS correlates with admission rate",
+        "Does not jump to 'low-acuity patients are the problem'"
+      ],
+      "followUps": [
+        "Why do level 1 patients, who are seen immediately, have the longest ER stays?",
+        "Levels 4 and 5 are a third of volume. Aren't they the obvious problem?",
+        "What would you want to know next?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "This chart shows how ER treatment spaces are used through a typical weekday. On average, how many of the 50 spaces are taken by admitted patients waiting for a bed, and how does that compare with low-acuity patients?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked: about 40 admissions a day from the ER; average boarding time 12 hours. Low-acuity (levels 4–5) patients: 70 a day, about 1.5 hours each in a treatment space.",
+      "expectedAnswer": "From the chart, boarders average 20 patients (15 to 29 across the day), i.e. 40% of the 50 spaces on average and 58% at the 16:00 peak, when 67 patients are crammed into 50 spaces. Little's law confirms it: 40 admissions/day × 12 hours / 24 = 20 spaces. By contrast, all low-acuity patients together occupy only about 70 × 1.5 / 24 ≈ 4.4 spaces. Even diverting every level 4–5 patient would free about 4 spaces; halving boarding would free 10.",
+      "calculation": "Average boarders from chart: (15 + 18 + 19 + 25 + 29 + 14) / 6 = 120 / 6 = 20. Little's law: 40 patients/day × 12 h ÷ 24 h = 20 occupied spaces (40% of 50). Peak at 16:00: 29 / 50 = 58%; total patients 29 + 38 = 67 vs 50 spaces → 17 on corridor stretchers or chairs. Low acuity: 70 × 1.5 h ÷ 24 h ≈ 4.4 spaces. Halving boarding to 6 h: 40 × 6 ÷ 24 = 10 spaces → frees 10.",
+      "insight": "Boarding is the dominant cause of crowding: admitted patients take 40% of ER capacity, about four to five times the space used by all low-acuity patients combined. The fix must be in the wards, not at the front door.",
+      "goodAnswerSignals": [
+        "Reads the average correctly and cross-checks with Little's law",
+        "Compares boarders with low-acuity patients quantitatively",
+        "Notes the afternoon peak and overflow into corridors",
+        "States the so-what: the binding constraint is output"
+      ],
+      "followUps": [
+        "Why does the boarder count peak at 16:00 rather than overnight?",
+        "If you halved boarding time, what would happen to level 3 waiting times?",
+        "What assumptions does Little's law make here?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "exhibit",
+      "ask": "Let's look at why beds are not available. This shows ward discharges, elective admissions and ER admission requests across the day. What's going on?",
+      "exhibitId": "ex2",
+      "dataToGive": "If the candidate asks why discharges happen late, share the staff-interview causes and show Exhibit 4.",
+      "expectedAnswer": "There is a timing mismatch. ER admission requests arrive steadily from 10:00 to midnight (about 5 every 2 hours), but only 11 of 95 discharges (12%) happen before noon; most happen 12:00–18:00. Meanwhile 34 elective admissions arrive before 14:00 and have first claim on any bed. So by 14:00 only 27 beds have been freed and all go to electives, ER requests pile up all morning, and boarders peak around 16:00 until afternoon discharges finally free beds for them. Requests made in the evening wait until the next afternoon. Root causes of late discharge: discharge orders written after ward rounds (around 12:40), take-home medication prepared only afterwards (around 14:15), families arriving after work, bed cleaning requested by phone (bed ready around 16:50), discharge planning starting too late, and weekend discharges at 40% of weekday level.",
+      "calculation": "Discharges before noon: 1 + 3 + 7 = 11 of 95 = 12%. Cumulative discharges by 14:00 = 27, elective admissions by 14:00 = 8 + 12 + 14 = 34. Elective admissions total 55, ER requests total 40, discharges total 95 = admissions 95 (steady state). From Exhibit 4: round end 11:20 → bed ready 16:50 = 5.5 hours (80 + 95 + 35 + 50 + 70 minutes).",
+      "insight": "The hospital frees beds in the afternoon but needs them from the morning, and gives the first ones to elective patients; ER boarding is the buffer that absorbs this mismatch.",
+      "goodAnswerSignals": [
+        "Reads the shape of all three lines, not just discharges",
+        "Identifies the elective-first allocation as part of the problem",
+        "Digs into the discharge process step by step",
+        "Mentions weekends and delayed discharges waiting for long-term care"
+      ],
+      "followUps": [
+        "Surgeons will say elective patients can't wait. How would you handle that?",
+        "Which step in the discharge process would you attack first?",
+        "Why would families matter so much in Taiwan specifically?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "What operational changes would you consider to reduce ER crowding? Give me a broad set, then tell me which you'd prioritize.",
+      "exhibitId": "ex4",
+      "dataToGive": null,
+      "expectedAnswer": "Output (biggest impact): discharge-before-noon program (expected discharge date set at admission, discharge orders written the afternoon before, 'discharge first' ward rounds, take-home medications prepared the evening before, a discharge lounge where patients wait for family, automated bed-cleaning alerts); move elective admissions to the wards after 13:00 and give ER boarders equal priority via a central bed-management office with a real-time bed board; weekend discharge teams; discharge coordinators and partnerships with long-term care and home-care providers to release the ~30 beds blocked by delayed discharges; reopen closed beds through nurse recruitment and retention (medium term). Throughput: fast-track area for levels 4–5 10:00–22:00, physician-in-triage for level 3, faster lab and imaging turnaround, earlier specialist consults, ER staffing matched to arrival curve. Input: partnerships with community clinics for after-hours care and referral-back, public communication, telephone or online triage advice, home-care and nursing-home outreach to avoid avoidable elderly visits. Prioritize the output levers plus fast-track: they attack the binding constraint and fit within budget.",
+      "calculation": null,
+      "insight": "The best ideas move bed availability earlier in the day and protect ER boarders' access to beds; front-door ideas help waiting times but are second-order.",
+      "goodAnswerSignals": [
+        "Organizes ideas by input / throughput / output",
+        "Generates concrete, operational ideas (not just 'improve efficiency')",
+        "Uses Exhibit 4 to target specific discharge steps",
+        "Prioritizes with impact, cost, speed and stakeholder resistance",
+        "Considers equity and patient safety for a public hospital"
+      ],
+      "followUps": [
+        "Which of these ideas would ward doctors resist most, and how would you win them over?",
+        "What would you do about weekends?",
+        "How would the city government help with the delayed-discharge problem?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "math",
+      "ask": "Let's test your top ideas. What would the discharge and elective-timing changes free up in the ER, how many fast-track clinicians would you need, and does it fit the budget?",
+      "exhibitId": null,
+      "dataToGive": "Operations office simulation: discharges before noon from 12% to 35% plus elective ward admissions after 13:00 → average boarding from 12 to about 6 hours. Levels 4–5: 70 a day, 66.5% of all arrivals come 10:00–22:00. A fast-track clinician sees about 4 low-acuity patients an hour; plan at 80% utilization. Costs per year: fast-track team NT$14M; discharge coordinators, pharmacy prep and discharge lounge NT$8M; bed-management office NT$3M; reopening 30 closed beds NT$20M (6–12 months to hire). Budget NT$25M.",
+      "expectedAnswer": "Boarding 12 → 6 hours frees 40 × 6 / 24 = 10 ER spaces (20% of capacity); the 16:00 peak overflow of 17 patients would roughly halve. Moving 35% of discharges before noon means about 33 instead of 11 morning discharges. Fast-track: about 47 level 4–5 patients arrive 10:00–22:00, about 3.9 an hour; one clinician at 80% handles 3.2 an hour, so 1.2 FTE → staff two clinicians (1 emergency physician + 1 nurse practitioner), which matches the proposed team. Budget: fast-track NT$14M + discharge program NT$8M + bed-management office NT$3M = NT$25M, exactly the budget. Reopening the 30 closed beds (NT$20M, 6–12 months) needs extra city funding and is phase 2, together with the long-term care partnership to release the ~30 delayed-discharge beds.",
+      "calculation": "Spaces freed: 40 admissions/day × (12 − 6) h ÷ 24 = 10 spaces (10 / 50 = 20% of ER capacity). Morning discharges: 35% × 95 ≈ 33 vs 11 today (+22). Fast-track demand: 70 × 66.5% ≈ 47 patients in 12 hours ≈ 3.9 per hour. Capacity per clinician: 4 × 80% = 3.2 per hour → 3.9 / 3.2 ≈ 1.2 → 2 clinicians. Budget: 14 + 8 + 3 = NT$25M ≤ NT$25M. Phase 2: +NT$20M for 30 reopened beds.",
+      "insight": "The output package delivers the target (boarding halved) within budget; fast-track fixes the waiting-room experience for a third of patients; new staffed beds come later and need separate funding.",
+      "goodAnswerSignals": [
+        "Converts boarding hours into freed ER spaces",
+        "Sizes fast-track staffing with a utilization buffer rather than 100%",
+        "Checks the package against the NT$25M budget",
+        "Phases the expensive, slow-to-hire option"
+      ],
+      "followUps": [
+        "If the simulation is optimistic and boarding only falls to 8 hours, what happens?",
+        "Why plan at 80% utilization rather than 100%?",
+        "Should the fast-track be open overnight too?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The superintendent is meeting the Department of Health tomorrow. What should she say?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: the ER is overcrowded because admitted patients cannot get out, not because too many patients come in, so the plan fixes hospital-wide patient flow. Evidence: admitted patients waiting for beds occupy 20 of 50 ER spaces on average (29 at the 16:00 peak), versus about 4 for all low-acuity patients; only 12% of ward discharges happen before noon and elective admissions take the first free beds. Plan within NT$25M a year: (1) discharge-before-noon program and elective ward admissions after 13:00, with a central bed-management office, cutting average boarding from 12 to about 6 hours and freeing about 10 ER spaces; (2) a fast-track area for levels 4–5 from 10:00 to 22:00 with two clinicians; (3) community clinic partnerships for after-hours care. Phase 2 with city support: reopen 30 closed beds and a long-term care partnership to release about 30 delayed-discharge beds. Risks: physician buy-in, family pick-up habits, winter surge. Track boarding time, >24-hour boarders and level 3 time-to-physician monthly.",
+      "calculation": null,
+      "insight": "The message reframes the problem for the public stakeholder (it's a hospital-wide flow issue), shows a funded plan and asks the city for what only it can provide.",
+      "goodAnswerSignals": [
+        "Leads with the reframed root cause",
+        "Two or three numbers that prove it",
+        "Phased, budgeted plan",
+        "Clear asks of the city and metrics for accountability"
+      ],
+      "followUps": [
+        "A city councillor asks: 'Why not just send non-urgent patients away?' How should she answer?",
+        "What would you show the Department of Health after three months?",
+        "What could make this plan fail?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "ER visits, time to physician, admission rate and length of stay by triage level (weekday average, last quarter)",
+      "kind": "table",
+      "unit": "Patients per day; minutes; hours",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Triage level",
+          "Visits per day",
+          "Target time to physician (min)",
+          "Median time to physician (min)",
+          "% seen within target",
+          "Admission rate",
+          "Median ER length of stay (h)"
+        ],
+        "rows": [
+          [
+            "Level 1 – Resuscitation",
+            4,
+            "Immediate",
+            1,
+            "100%",
+            "70%",
+            13.5
+          ],
+          [
+            "Level 2 – Emergent",
+            26,
+            "10",
+            14,
+            "41%",
+            "50%",
+            9.8
+          ],
+          [
+            "Level 3 – Urgent",
+            100,
+            "30",
+            68,
+            "22%",
+            "22%",
+            5.6
+          ],
+          [
+            "Level 4 – Less urgent",
+            56,
+            "60",
+            112,
+            "24%",
+            "4%",
+            2.8
+          ],
+          [
+            "Level 5 – Non-urgent",
+            14,
+            "120",
+            135,
+            "41%",
+            "1%",
+            2.2
+          ],
+          [
+            "Total",
+            200,
+            "-",
+            "-",
+            "-",
+            "20%",
+            "-"
+          ]
+        ]
+      },
+      "source": "Jiahe Municipal Hospital ER information system",
+      "note": "Length of stay = arrival to leaving the ER (discharge home or transfer to a ward)."
+    },
+    {
+      "id": "ex2",
+      "title": "Ward discharges, elective admissions and ER admission requests by time of day (adult acute wards, average weekday)",
+      "kind": "line",
+      "unit": "Patients per 2-hour block",
+      "categories": [
+        "00–02",
+        "02–04",
+        "04–06",
+        "06–08",
+        "08–10",
+        "10–12",
+        "12–14",
+        "14–16",
+        "16–18",
+        "18–20",
+        "20–22",
+        "22–24"
+      ],
+      "series": [
+        {
+          "name": "Ward discharges",
+          "values": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            7,
+            16,
+            26,
+            24,
+            12,
+            5,
+            1
+          ]
+        },
+        {
+          "name": "Elective admissions to wards",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            8,
+            12,
+            14,
+            12,
+            7,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "ER decisions to admit",
+          "values": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            4
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Hospital admission-discharge-transfer system",
+      "note": "Daily totals: 95 discharges, 55 elective admissions, 40 ER admissions."
+    },
+    {
+      "id": "ex3",
+      "title": "Patients in the ER by status at selected times of day (average weekday)",
+      "kind": "stackedBar",
+      "unit": "Patients",
+      "categories": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00"
+      ],
+      "series": [
+        {
+          "name": "Admitted, waiting for a ward bed",
+          "values": [
+            15,
+            18,
+            19,
+            25,
+            29,
+            14
+          ]
+        },
+        {
+          "name": "Under ER assessment or treatment",
+          "values": [
+            26,
+            18,
+            20,
+            34,
+            38,
+            36
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "ER census snapshots, last quarter",
+      "note": "The ER has 50 treatment spaces (36 beds, 14 chairs). Patients above 50 are on corridor stretchers or chairs. Patients in the waiting room before being seen are not included."
+    },
+    {
+      "id": "ex4",
+      "title": "Discharge process milestones on the ward, median clock time (weekdays)",
+      "kind": "table",
+      "unit": "Clock time; minutes",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Milestone",
+          "Median clock time",
+          "Minutes since previous step",
+          "Most cited reason for delay (staff interviews)"
+        ],
+        "rows": [
+          [
+            "Ward round completed",
+            "11:20",
+            "-",
+            "Rounds cover all patients in bed order, not discharges first"
+          ],
+          [
+            "Discharge order signed",
+            "12:40",
+            80,
+            "Orders written after rounds and after outpatient clinic starts"
+          ],
+          [
+            "Take-home medication ready",
+            "14:15",
+            95,
+            "Pharmacy prepares only after the order is signed"
+          ],
+          [
+            "Billing and paperwork done",
+            "14:50",
+            35,
+            "Paper forms; queue at the cashier"
+          ],
+          [
+            "Patient leaves the ward",
+            "15:40",
+            50,
+            "Waiting for family to collect the patient"
+          ],
+          [
+            "Bed cleaned and ready",
+            "16:50",
+            70,
+            "Housekeeping called by phone after the patient leaves"
+          ]
+        ]
+      },
+      "source": "Time-and-motion sample of 120 discharges; staff interviews",
+      "note": null
+    }
+  ],
+  "recommendation": {
+    "answer": "The ER is overcrowded because admitted patients cannot get out, not because too many patients come in. Jiahe should fix hospital-wide patient flow: a discharge-before-noon program and elective ward admissions after 13:00, run by a central bed-management office, plus a fast-track area for low-acuity patients. Within the NT$25M budget this should halve boarding to about 6 hours and free about 10 ER spaces, with reopened beds and a long-term care partnership as a city-funded phase 2.",
+    "reasons": [
+      "Admitted patients waiting for beds occupy 20 of 50 ER spaces on average (40%) and 29 at the 16:00 peak, versus about 4 spaces for all level 4–5 patients combined.",
+      "Only 12% of ward discharges happen before noon (11 of 95), while ER admission requests arrive from the morning and elective admissions take the first 34 beds freed before 14:00.",
+      "The discharge process takes 5.5 hours from the end of ward rounds to a clean bed, with fixable steps: late orders, medication prepared only after the order, families arriving after work, phone-based cleaning requests.",
+      "The operations simulation shows that 35% discharges before noon plus afternoon elective admissions cut boarding from 12 to about 6 hours, freeing 10 ER spaces (20% of capacity).",
+      "Fast-track for about 47 low-acuity patients arriving 10:00–22:00 needs only two clinicians, and the whole package costs NT$25M a year, within budget."
+    ],
+    "risks": [
+      "Physician and surgeon resistance to changing rounds and elective admission times; needs the superintendent's sponsorship and ward-level targets.",
+      "Families' pick-up habits; mitigate with a discharge lounge and advance notice of discharge dates.",
+      "The simulation may be optimistic; winter peaks (+10% arrivals) could erase gains without the phase-2 bed capacity.",
+      "Pressure to discharge early must not increase readmissions; monitor 14-day readmission rates.",
+      "Nurse hiring for reopened beds may take longer than 12 months."
+    ],
+    "nextSteps": [
+      "Set up a central bed-management office with a real-time bed board in month 1.",
+      "Pilot discharge-before-noon in two internal medicine wards: expected discharge dates at admission, orders the afternoon before, evening medication preparation, discharge lounge.",
+      "Agree with surgery to admit elective patients to wards after 13:00 and give ER boarders equal bed priority, with an escalation rule for boarders over 12 hours.",
+      "Open the fast-track area 10:00–22:00 and agree after-hours referral arrangements with nearby community clinics.",
+      "Ask the city for phase-2 support: funding to reopen the 30 closed beds and a long-term care / home-care bridging program for about 30 delayed-discharge patients.",
+      "Publish monthly metrics: average boarding time, >24-hour boarders, level 3 time to physician, discharges before noon, readmissions."
+    ]
+  },
+  "commonMistakes": [
+    "Recommending more ER doctors or a larger ER without noticing that boarders, not ER treatment, fill the space",
+    "Blaming low-acuity 'misuse' of the ER without sizing it (about 4 spaces vs 20 for boarders)",
+    "Proposing new beds or construction despite the constraint",
+    "Missing the time-of-day mismatch and the elective-first bed allocation in Exhibit 2",
+    "Generic 'improve efficiency' recommendations with no specific discharge-process steps",
+    "Ignoring stakeholders (surgeons, ward chiefs, families, city) in a public-sector setting",
+    "Forgetting patient safety metrics such as readmissions when pushing earlier discharges"
+  ],
+  "interviewerNotes": [
+    "Most candidates start with the ER itself; let them, but in q2/q3 steer them to quantify boarders. The 'aha' is that boarders use 40% of ER capacity while all low-acuity patients use under 10%.",
+    "No calculator: the numbers are designed for mental math (40 × 12 / 24 = 20). Expect candidates to state Little's law or an equivalent intuition.",
+    "At q4, push back as the head of surgery: 'If you delay my elective admissions, operations will be cancelled.' Good candidates propose a pre-admission lounge or same-day surgery admission rather than abandoning the idea.",
+    "In candidate-led mode, give Exhibit 4 only when the candidate asks why discharges happen late; give the delayed-discharge (long-term care) fact only if they ask about patients who are ready to leave but still in beds.",
+    "Great vs good: great candidates reframe the problem as hospital-wide flow, quantify it, and deal with stakeholders and phasing; good candidates list sensible ideas without proving which constraint binds.",
+    "Curveball: 'The city councillor wants a press release saying non-urgent patients will be turned away.' Look for an answer that protects patient safety and equity and redirects to the real cause."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

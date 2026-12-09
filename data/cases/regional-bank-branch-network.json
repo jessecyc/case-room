@@ -1,0 +1,304 @@
+{
+  "id": "regional-bank-branch-network",
+  "version": 1,
+  "title": {
+    "zh": "蓮港銀行：成本收入比攀升與分行網路調整",
+    "en": "Lotus Harbor Bank: Rising Cost-to-Income Ratio and the Branch Network"
+  },
+  "summary": {
+    "zh": "台南一家擁有 120 家分行的區域型銀行，在大舉投資數位通路後，cost-to-income ratio 三年內從 55% 升到 65%，董事長希望兩年內回到 55%，且不強制裁員。",
+    "en": "A Tainan-based regional bank with 120 branches saw its cost-to-income ratio climb from 55% to 65% in three years after heavy digital investment, and the chairman wants it back to 55% within two years without forced layoffs."
+  },
+  "industry": "Financial Services / Retail Banking",
+  "caseType": "cost_reduction",
+  "formats": ["interviewer_led", "candidate_led"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": ["mckinsey", "bcg", "oliver_wyman", "accenture", "deloitte"],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client is Lotus Harbor Bank, a regional bank headquartered in Tainan with 120 branches across southern and central Taiwan. Over the past three years, its cost-to-income ratio has risen from 55% to 65%, while listed peers average around 50%. During the same period, the bank invested heavily in a new mobile app, and most retail customers now bank digitally. The chairman wants to bring the cost-to-income ratio back to 55% within two years, without forced layoffs. How would you help him?",
+  "promptZh": "我們的客戶「蓮港銀行」是一家總部位於台南的區域型銀行，在中南部共有 120 家分行。過去三年，它的 cost-to-income ratio（成本收入比）從 55% 上升到 65%，而上市同業平均大約只有 50%。同一期間，銀行大舉投資新的 mobile app，現在大部分零售客戶都已經改用數位通路。董事長希望在兩年內把 cost-to-income ratio 拉回 55%，而且不能強制裁員。你會怎麼協助他？",
+  "objective": "Bring the cost-to-income ratio from 65% back to 55% by FY2027 without forced layoffs, while protecting the deposit franchise, and set a path toward the ~50% peer level.",
+  "clarifications": [
+    {
+      "topic": "Definition and goal",
+      "answer": "Cost-to-income ratio (CIR) = operating expenses ÷ operating income (net interest income + net fee income + other income). Target: 55% or lower by FY2027, measured on full-year figures. The chairman would like a credible path toward the ~50% peer median afterwards."
+    },
+    {
+      "topic": "Income outlook",
+      "answer": "Operating income has been flat at about NT$10.0B a year since FY2022: the interest-rate tailwind is fading and fee income is under pressure from three internet-only banks. Management expects income to stay roughly flat over the next two years."
+    },
+    {
+      "topic": "Constraints",
+      "answer": "No forced layoffs (strong union, reputation in the local community); headcount can fall through natural attrition, retirements, early-retirement packages and redeployment. Branch closures must be reported to the Financial Supervisory Commission, and the bank wants to keep serving townships where it is the only bank."
+    },
+    {
+      "topic": "Geography and network",
+      "answer": "120 branches: 70 in the Tainan, Kaohsiung and Taichung metro areas and 50 in suburbs, towns and rural townships. No overseas branches."
+    },
+    {
+      "topic": "Customers",
+      "answer": "About 1.6M retail customers; 35% are over 60. About 60% of retail customers are active on the mobile app, and 85% of retail transactions now happen on mobile, online or ATMs. The bank also has a corporate and SME banking business run from HQ."
+    },
+    {
+      "topic": "Staff",
+      "answer": "About 3,500 employees, of whom 2,000 work in branches. Natural attrition plus retirements run at about 7% a year, i.e. roughly 250 people a year."
+    },
+    {
+      "topic": "Competitors",
+      "answer": "Large national banks are expanding in southern Taiwan, and three internet-only banks (no branches) compete on deposit rates and fees. Listed peers' median CIR is about 50%."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Income and cost history",
+      "detail": "Operating income NT$10.0B in each of FY2022–FY2025. Operating expenses NT$5.5B / 5.9B / 6.1B / 6.5B → CIR 55% / 59% / 61% / 65%."
+    },
+    {
+      "topic": "Cost breakdown FY2022 vs FY2025",
+      "detail": "Branch network NT$3.4B → 3.6B; IT & digital NT$0.9B → 1.5B; HQ & other NT$1.2B → 1.4B. FY2025 branch network cost = staff NT$2.5B + rent and facilities NT$1.1B."
+    },
+    {
+      "topic": "Branch staffing",
+      "detail": "2,000 branch FTE at an average fully loaded cost of NT$1.25M each. Typical staffing: metro hub 24 FTE, metro overlap 16, suburban 16, rural 8."
+    },
+    {
+      "topic": "Closure economics (metro-overlap branch)",
+      "detail": "Closing a metro-overlap branch and merging it into a hub saves its rent and facilities (NT$10M a year) and 12 of its 16 FTE (12 × NT$1.25M = NT$15M) through attrition, early retirement or redeployment into open roles; 4 FTE move with the customers to the receiving hub. Recurring saving NT$25M per branch. One-off cost about NT$25M per branch (lease exit, hub refit, early-retirement packages)."
+    },
+    {
+      "topic": "Customer retention",
+      "detail": "In a 2023 pilot, three metro branches were merged into hubs less than 1 km away; 92% of balances were retained after 12 months. Planning assumption: about 90% retention when the receiving branch is within 1 km."
+    },
+    {
+      "topic": "Rural branches",
+      "detail": "Each of the 20 rural branches is the only bank branch in its township. About 60% of their customers are over 60 and hold large, low-cost time and demand deposits; many do not use the app."
+    },
+    {
+      "topic": "Light-format branch",
+      "detail": "An advisory-focused 'light' branch (no cash teller, video-teller kiosk, wealth and loan advisors) needs about 8 FTE and about 60% of the floor space of a standard branch."
+    },
+    {
+      "topic": "Digital adoption",
+      "detail": "Teller transactions are down about 60% since FY2022 while mobile and online transactions have more than doubled. Branch staffing and opening hours were not changed over the period."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Ratio logic: CIR = operating costs ÷ operating income → at flat income of NT$10B, 55% means costs of NT$5.5B, a NT$1.0B (15%) reduction; growing income instead would need +18% in two years",
+      "Cost base by bucket and driver: branch network (number of branches × cost per branch; FTE × cost per FTE; rent), IT & digital (run vs change), HQ & other",
+      "Branch network options: close/merge, convert to light format, change hours/staffing — segmented by traffic, profitability, deposits and proximity to other branches",
+      "Income levers and constraints: fee and wealth income, deposit retention, no-layoff attrition capacity, regulatory and community obligations"
+    ],
+    "keyHypotheses": [
+      "The bank built a digital channel but never resized the branch network — it is paying for two networks",
+      "Some branches overlap heavily in the metro areas and can be merged with little customer loss",
+      "Low traffic is not the same as low profitability: some quiet branches hold valuable deposits",
+      "Natural attrition is enough to absorb the FTE reduction if the plan runs over two years"
+    ],
+    "redFlags": [
+      "Only listing generic cost-cutting ideas without linking them to the ratio target",
+      "Recommending to cut IT/digital spend because it grew fastest",
+      "Closing branches purely by traffic without looking at income, deposits or proximity",
+      "Ignoring the no-forced-layoff constraint and the income side of the ratio"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "The chairman asks how you would think about bringing the cost-to-income ratio back to 55%. How would you structure the problem?",
+      "exhibitId": null,
+      "dataToGive": "If asked: operating income has been flat at NT$10.0B; operating expenses are NT$6.5B in FY2025.",
+      "expectedAnswer": "Starts from the ratio: CIR = costs ÷ income, so both sides matter. Quantifies the target: at flat income, 55% means NT$5.5B of costs, a NT$1.0B (15%) cut; achieving it purely through income would need +18% in two years, which is unrealistic, so costs must do most of the work. Breaks costs into branch network (branches × cost per branch; FTE × cost; rent), IT & digital and HQ. Breaks income into net interest income (balances × margin) and fees. Lists levers per bucket and flags constraints: no forced layoffs (attrition capacity), regulatory and community obligations, customer retention.",
+      "calculation": "Target costs at flat income: 55% × NT$10.0B = NT$5.5B → reduction needed 6.5 − 5.5 = NT$1.0B (about 15% of costs). Income needed at today's costs: 6.5 / 0.55 ≈ NT$11.8B → +18%.",
+      "insight": "The 10-point gap equals NT$1.0B of cost; income growth alone cannot close it in two years.",
+      "goodAnswerSignals": [
+        "Translates the ratio target into a NT$ cost number immediately",
+        "Covers both numerator and denominator",
+        "Uses driver-based branches (count × cost per branch, FTE × cost)",
+        "Brings in the no-layoff constraint as a capacity check (attrition)"
+      ],
+      "followUps": [
+        "Why not just grow income instead?",
+        "Where do you expect the biggest cost pool to be in a regional bank?",
+        "How does the no-layoff constraint change your approach?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is how branch and digital activity, and the related costs, have evolved since FY2022. What does this tell you?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: HQ & other costs rose from NT$1.2B to NT$1.4B over the same period.",
+      "expectedAnswer": "Teller transactions fell 60% and mobile/online transactions more than doubled, yet branch network cost rose 6% (NT$3.4B → 3.6B) and IT & digital cost rose 67% (NT$0.9B → 1.5B). Of the NT$1.0B cost increase, NT$0.6B is IT, NT$0.2B branches and NT$0.2B HQ. The digital channel was added on top of a branch network still sized for FY2022 volumes — the bank is running two networks in parallel. The problem is not that digital is expensive; it is that the branch savings digital should enable were never harvested.",
+      "calculation": "Branch network: 3.4 × 1.06 ≈ NT$3.6B (+0.2B). IT & digital: 0.9 × 1.67 ≈ NT$1.5B (+0.6B). HQ & other: 1.2 → 1.4 (+0.2B). Total +1.0B: 5.5 → 6.5B; with income flat at NT$10B, CIR 55% → 65%. Teller transactions per branch FTE down about 60% (volume −60%, staffing unchanged).",
+      "insight": "Lotus Harbor is paying for two networks: digital took the volume, but the branch capacity and cost stayed.",
+      "goodAnswerSignals": [
+        "Reads the diverging lines: volume down, cost flat/up",
+        "Converts the indices back to NT$ and decomposes the NT$1.0B increase",
+        "Resists the 'cut IT spend' reflex and explains why",
+        "Concludes the network must be resized, and asks which branches"
+      ],
+      "followUps": [
+        "IT cost grew fastest. Shouldn't we cut it?",
+        "If teller volume fell 60%, why didn't branch cost fall?",
+        "What would you want to know about individual branches?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "The COO wants to start by closing the branches with the lowest traffic. Using this exhibit, which branches would you consolidate, and what would that do to the cost-to-income ratio?",
+      "exhibitId": "ex2",
+      "dataToGive": "Closing a metro-overlap branch and merging it into a nearby hub saves its rent and facilities (NT$10M) and 12 of its 16 FTE at NT$1.25M each through attrition or early retirement; 4 FTE move with the customers. One-off cost is about NT$25M per branch. A 2023 pilot kept about 90% of balances when the receiving branch was within 1 km. Bank-wide attrition and retirements are about 250 people a year.",
+      "expectedAnswer": "Compute contribution per branch: metro hub 120 − 40 = NT$80M; metro overlap 30 − 30 = NT$0; suburban 60 − 30 = NT$30M; rural 45 − 15 = NT$30M. The lowest-traffic branches (rural, 40 transactions a day) are profitable — they hold cheap, sticky deposits and are the only bank in their township, so closing them would lose income, customers and goodwill. The right targets are the 40 metro-overlap branches: zero contribution and a hub only 0.8 km away. Saving NT$25M each × 40 = NT$1.0B a year → costs NT$5.5B → CIR 55% at flat income. One-off cost NT$1.0B, payback about one year. FTE reduction 480 vs ~500 attrition over two years, so no forced layoffs are needed. Even if 10% of their income (NT$120M) is lost, CIR is about 55.7%.",
+      "calculation": "Contribution per branch: hub 120 − 40 = 80; overlap 30 − 30 = 0; suburban 60 − 30 = 30; rural 45 − 15 = 30 (NT$M). Saving per overlap closure: rent 10 + 12 FTE × 1.25 = 15 → NT$25M. 40 × 25 = NT$1.0B → costs 6.5 − 1.0 = 5.5 → CIR 5.5 / 10.0 = 55%. One-off: 40 × 25 = NT$1.0B → payback 1.0 / 1.0 = 1 year. FTE: 40 × 12 = 480 vs 2 × 250 = 500 attrition. Income-loss sensitivity: 10% × 40 × 30 = NT$120M → 5.5 / 9.88 ≈ 55.7%. COO's option (close 20 rural): max saving 20 × 15 = NT$0.3B, but up to 20 × 45 = NT$0.9B of income at risk → worst case 6.2 / 9.1 ≈ 68%, i.e. CIR gets worse.",
+      "insight": "Low traffic is not low profitability: the branches to consolidate are the overlapping metro ones, which alone close the full NT$1.0B gap; closing rural branches would make the ratio worse.",
+      "goodAnswerSignals": [
+        "Computes contribution per segment before choosing",
+        "Explicitly rejects the lowest-traffic heuristic with numbers",
+        "Uses proximity (0.8 km) and retention data to justify the choice",
+        "Checks the FTE reduction against attrition and computes payback",
+        "Runs an income-loss sensitivity on the ratio"
+      ],
+      "followUps": [
+        "What if retention is only 80% instead of 90%?",
+        "The rural branches have only 40 transactions a day. Isn't that inefficient?",
+        "How would you sequence the 40 closures over two years?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "brainstorm",
+      "ask": "Consolidation gets us to about 55%. The chairman would like to reach the peer level of 50% over time. Looking at the full cost base, what other levers would you consider — on both costs and income?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked: a light-format branch needs about 8 FTE and about 60% of the floor space of a standard branch.",
+      "expectedAnswer": "Structured by bucket. Branch network: convert the 30 suburban branches to a light advisory format (saves ~NT$14M each, ~NT$420M in total, taking CIR to about 51%); video tellers and self-service kiosks in rural branches; shorter hours; shared branches. Operations and HQ: centralize back office, automate loan processing and KYC, procurement and real-estate savings. IT & digital (NT$1.5B): decommission legacy systems duplicated by the new app, vendor renegotiation, cloud migration — protect customer-facing development. People: reskill tellers into wealth and SME advisors, targeted early retirement. Income: wealth management and insurance for deposit-rich older customers, SME lending, deposit-pricing discipline, fee-based digital products.",
+      "calculation": "Light-format conversion per suburban branch: rent 10 → 6 (60% of space) saves NT$4M; staff 16 → 8 FTE saves 8 × 1.25 = NT$10M → NT$14M per branch × 30 = NT$420M. CIR after both moves: (6.5 − 1.0 − 0.42) / 10.0 = 5.08 / 10.0 ≈ 51%.",
+      "insight": "After consolidation, the next pool is format and operating-model change plus IT rationalization — and the income side, by monetizing the deposit-rich older customer base.",
+      "goodAnswerSignals": [
+        "Structures levers by cost bucket and includes income levers",
+        "Sizes at least one lever (light format ≈ NT$420M)",
+        "Distinguishes IT 'run' cost to cut from 'change' investment to protect",
+        "Keeps the no-layoff constraint in mind (attrition capacity over time)"
+      ],
+      "followUps": [
+        "Which of these would you do first, and why?",
+        "How would you redeploy tellers rather than lose them?",
+        "What could go wrong with cutting IT run costs?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "synthesis",
+      "ask": "You have two minutes with the chairman. What is your recommendation?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: consolidate the 40 overlapping metro branches into nearby hubs — not the low-traffic rural ones — saving about NT$1.0B a year and bringing the CIR from 65% to about 55% within two years, without forced layoffs. Reasons: (1) the ratio rose because digital took 60% of teller volume but the branch network was never resized; (2) metro-overlap branches earn zero contribution and sit 0.8 km from a hub, so about 90% of balances should stay; rural branches are profitable and would make the ratio worse if closed; (3) the 480-FTE reduction fits within ~500 attrition over two years, and the NT$1.0B one-off pays back in a year. Risks: deposit attrition above 10%, union and community reaction, execution slippage. Next steps: branch-by-branch closure waves, retention playbook, FSC engagement, then light-format conversion and IT rationalization to move toward 50%.",
+      "calculation": null,
+      "insight": "Harvest the digital investment by resizing the overlapping part of the network, and protect the quiet but profitable rural deposit base.",
+      "goodAnswerSignals": [
+        "Answer first, with the target reached (55%)",
+        "Explains why the overlapping branches, not the quiet rural ones",
+        "Quantifies savings, one-off cost, payback and FTE vs attrition",
+        "Gives risks and a phased path toward 50%"
+      ],
+      "followUps": [
+        "What would you tell the union?",
+        "What is the first thing you would do on Monday?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Branch and digital transactions vs. channel costs, FY2022–FY2025",
+      "kind": "line",
+      "unit": "Index (FY2022 = 100)",
+      "categories": ["FY2022", "FY2023", "FY2024", "FY2025"],
+      "series": [
+        { "name": "Branch teller transactions", "values": [100, 75, 55, 40] },
+        { "name": "Mobile & online transactions", "values": [100, 140, 180, 220] },
+        { "name": "Branch network cost", "values": [100, 103, 103, 106] },
+        { "name": "IT & digital cost", "values": [100, 122, 144, 167] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Lotus Harbor Bank management information",
+      "note": "FY2022 base: branch network cost NT$3.4B; IT & digital cost NT$0.9B."
+    },
+    {
+      "id": "ex2",
+      "title": "Branch network by segment, FY2025",
+      "kind": "table",
+      "unit": "Per branch",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["Segment", "Branches", "Teller transactions per branch per day", "Deposits per branch (NT$ B)", "Income per branch (NT$ M)", "Cost per branch (NT$ M)", "Avg distance to nearest metro hub"],
+        "rows": [
+          ["Metro hub", 30, 250, 12, 120, 40, "—"],
+          ["Metro overlap", 40, 60, 3, 30, 30, "0.8 km"],
+          ["Suburban / town", 30, 120, 6, 60, 30, "5 km"],
+          ["Rural (only bank in township)", 20, 40, 4.5, 45, 15, "15 km"]
+        ]
+      },
+      "source": "Branch P&L, FY2025",
+      "note": "Income = net interest and fee income attributed to branch customers (NT$7.5B of the bank's NT$10.0B; the rest is corporate banking and treasury). Cost = direct branch staff, rent and facilities (NT$3.6B in total)."
+    },
+    {
+      "id": "ex3",
+      "title": "Operating expenses by category, FY2025",
+      "kind": "pie",
+      "unit": "NT$ B",
+      "categories": ["Branch staff", "Branch rent & facilities", "IT & digital", "HQ & other"],
+      "series": [
+        { "name": "FY2025 operating expenses", "values": [2.5, 1.1, 1.5, 1.4] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Lotus Harbor Bank annual report",
+      "note": "Total operating expenses NT$6.5B."
+    }
+  ],
+  "recommendation": {
+    "answer": "Consolidate the 40 overlapping metro branches into nearby hubs — not the low-traffic rural branches — to save about NT$1.0B a year and bring the cost-to-income ratio from 65% back to about 55% within two years without forced layoffs; then convert suburban branches to a light advisory format and rationalize IT to move toward the ~50% peer level.",
+    "reasons": [
+      "The ratio rose because digital absorbed 60% of teller volume while the branch network stayed the same size: costs rose NT$1.0B (IT +0.6B, branches +0.2B, HQ +0.2B) on flat income — the bank is paying for two networks.",
+      "The 40 metro-overlap branches earn zero contribution and sit 0.8 km from a hub; merging them saves NT$25M each (NT$1.0B in total) with ~90% balance retention, while the quiet rural branches earn NT$30M each and closing them would push the ratio up to as much as ~68%.",
+      "The plan is feasible: the 480-FTE reduction fits within ~500 people of attrition and retirement over two years, and the NT$1.0B one-off cost pays back in about one year."
+    ],
+    "risks": [
+      "Deposit and customer attrition above the 10% planning assumption (each 10 points ≈ NT$120M of income)",
+      "Union and community reaction, and FSC scrutiny of closures",
+      "Attrition may not occur where the roles are cut, requiring redeployment and retraining",
+      "Competitors and internet-only banks targeting customers during the transition"
+    ],
+    "nextSteps": [
+      "Validate the 40 candidates branch by branch (overlap, customer mix, lease terms) and plan 3–4 closure waves over 24 months",
+      "Design a retention playbook: relationship-manager outreach, app onboarding and assisted service at receiving hubs",
+      "Agree a no-layoff workforce plan with HR and the union (hiring freeze, early retirement, reskilling into advisory roles)",
+      "Launch a light-format pilot in 3 suburban branches and an IT run-cost review as phase 2"
+    ]
+  },
+  "commonMistakes": [
+    "Recommending cuts to IT/digital because it grew fastest, which would undermine the very channel that allows branch consolidation",
+    "Closing the lowest-traffic (rural) branches without checking their income and deposits",
+    "Ignoring the income side of the ratio, or assuming income can grow 18% in two years",
+    "Not checking the FTE reduction against natural attrition given the no-layoff constraint",
+    "Forgetting one-off restructuring costs and payback",
+    "Listing levers without sizing them against the NT$1.0B gap"
+  ],
+  "interviewerNotes": [
+    "Run it McKinsey-style: ask the five questions in order, keep each answer focused, and move on when the candidate has the key point — the interviewer drives, not the candidate.",
+    "In q2, many candidates say 'IT costs exploded, cut IT'. Push back: 'If we cut IT, what happens to the 85% of transactions that are now digital?' A strong candidate reframes to 'unharvested branch savings'.",
+    "In q3, if the candidate follows the COO and picks rural branches, ask them to compute contribution per branch for each segment before deciding; do not give the answer.",
+    "Curveball: 'The chairman grew up in one of these rural townships and is worried about the bank's reputation.' Strong candidates show the rural branches are profitable and propose light formats or video tellers there instead of closures.",
+    "What separates great from good: translating the ratio into a NT$1.0B target in q1, explaining the 'two networks' problem in q2, and rejecting the traffic heuristic with contribution math in q3."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

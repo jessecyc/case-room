@@ -1,0 +1,462 @@
+[
+  {
+    "id": "fit-pei-pi-convince-senior",
+    "category": "pei_personal_impact",
+    "question": {
+      "zh": "請分享一次你說服一位比你資深、而且一開始不同意你的人的經驗。",
+      "en": "Tell me about a time you persuaded someone more senior than you who initially disagreed with you."
+    },
+    "whatTheyAssess": "McKinsey PEI Personal Impact (relabelled 'Connection' in 2025 according to prep sources): influencing a senior or skeptical person by first understanding their concerns, then adapting your arguments and building lasting agreement, not just winning the argument.",
+    "probes": [
+      "What exactly was their objection, in their words?",
+      "What did you say in that conversation? Walk me through it line by line.",
+      "How did they react, and how did you feel at that moment?",
+      "What did you change in your approach after the first attempt?",
+      "What was the final outcome, and how do you know they were truly convinced rather than just going along?"
+    ]
+  },
+  {
+    "id": "fit-pei-pi-align-group",
+    "category": "pei_personal_impact",
+    "question": {
+      "zh": "請分享一次你需要讓一群利益不同的人支持同一個決定或想法的經驗。",
+      "en": "Tell me about a time you had to bring a group of people with different interests to support one decision or idea."
+    },
+    "whatTheyAssess": "McKinsey PEI Personal Impact / Connection: reading different stakeholders' motivations, tailoring the message to each, and creating buy-in across a group; the interviewer wants your personal actions, not the team's.",
+    "probes": [
+      "Who were the key people, and what did each of them care about?",
+      "Who was the hardest to convince, and what did you do specifically for that person?",
+      "Did you meet them one by one or as a group? Why?",
+      "What happened at the moment of decision? What did people say?",
+      "Looking back, what would you do differently?"
+    ]
+  },
+  {
+    "id": "fit-pei-pi-skeptical-stakeholder",
+    "category": "pei_personal_impact",
+    "question": {
+      "zh": "請分享一次你和一位原本對你或你的工作抱持懷疑的人建立信任關係的經驗。",
+      "en": "Describe a time you built a relationship with someone who was skeptical of you or your work."
+    },
+    "whatTheyAssess": "McKinsey PEI Personal Impact / Connection: building trust and rapport over time, empathy for another person's perspective, and how that relationship changed the result.",
+    "probes": [
+      "Why do you think they were skeptical of you?",
+      "What was the first thing you did to change that? What did they say?",
+      "Was there a turning point? Describe that exact moment.",
+      "How did the relationship affect the final outcome, in measurable terms if possible?"
+    ]
+  },
+  {
+    "id": "fit-pei-ed-ambitious-goal",
+    "category": "pei_entrepreneurial_drive",
+    "question": {
+      "zh": "請分享一次你替自己設定很有挑戰性的目標，並在遇到重大阻礙時仍堅持達成的經驗。",
+      "en": "Tell me about a time you set yourself an ambitious goal and kept going despite significant obstacles."
+    },
+    "whatTheyAssess": "McKinsey PEI Entrepreneurial Drive (relabelled 'Drive' in 2025 according to prep sources): setting high aspirations, persistence through setbacks and resourcefulness, with a clearly measurable result.",
+    "probes": [
+      "Why did you set that particular goal? Who else thought it was realistic?",
+      "What was the biggest obstacle, and what exactly did you do the day you hit it?",
+      "Was there a moment you thought about giving up? How did you feel?",
+      "What was the final result in numbers?",
+      "What would you do differently if you started again?"
+    ]
+  },
+  {
+    "id": "fit-pei-ed-own-initiative",
+    "category": "pei_entrepreneurial_drive",
+    "question": {
+      "zh": "請分享一件沒有人要求、而是你主動發起的事情。",
+      "en": "Tell me about something you started on your own initiative that nobody asked you to do."
+    },
+    "whatTheyAssess": "McKinsey PEI Entrepreneurial Drive / Drive: ownership and initiative, spotting an opportunity and creating something from nothing, and how you mobilized resources.",
+    "probes": [
+      "How did you notice the opportunity in the first place?",
+      "Who did you need to get on board, and what did you say to them?",
+      "Where did you get the resources (time, money, people)?",
+      "What went wrong along the way, and how did you handle it?",
+      "What impact did it have, and is it still running today?"
+    ]
+  },
+  {
+    "id": "fit-pei-ed-creative-workaround",
+    "category": "pei_entrepreneurial_drive",
+    "question": {
+      "zh": "請分享一次常規做法行不通，你必須想出創新方法才能達成目標的經驗。",
+      "en": "Describe a time when the usual way of doing something did not work and you had to find a creative way to get the result."
+    },
+    "whatTheyAssess": "McKinsey PEI Entrepreneurial Drive / Drive: creative problem solving under constraints, comfort with ambiguity, and bias to action.",
+    "probes": [
+      "What exactly was the constraint that blocked the usual approach?",
+      "Which alternatives did you consider, and why did you choose this one?",
+      "How did others react to your unconventional approach?",
+      "What was the outcome, and what did you learn about yourself?"
+    ]
+  },
+  {
+    "id": "fit-pei-il-diverse-team",
+    "category": "pei_inclusive_leadership",
+    "question": {
+      "zh": "請分享一次你帶領一群背景或工作風格非常不同的人，朝共同目標前進的經驗。",
+      "en": "Tell me about a time you led a team of people with very different backgrounds or working styles toward a common goal."
+    },
+    "whatTheyAssess": "McKinsey PEI Inclusive Leadership (relabelled 'Leadership' in 2025 according to prep sources): creating an environment where everyone contributes, adapting your style to individuals, and delivering a team outcome.",
+    "probes": [
+      "Describe two team members whose styles were most different. How did you work with each?",
+      "Was there someone who was not contributing? What did you do about it, specifically?",
+      "What did you say in the meeting where tension was highest?",
+      "How did you make sure quieter people were heard?",
+      "What was the team's result, and what feedback did you get from the team?"
+    ]
+  },
+  {
+    "id": "fit-pei-il-struggling-member",
+    "category": "pei_inclusive_leadership",
+    "question": {
+      "zh": "請分享一次你協助一位表現不佳或失去動力的團隊成員的經驗。",
+      "en": "Tell me about a time you helped a team member who was struggling or disengaged."
+    },
+    "whatTheyAssess": "McKinsey PEI Inclusive Leadership / Leadership: empathy, coaching and developing others, and balancing the individual's needs with the team's goal.",
+    "probes": [
+      "How did you notice something was wrong?",
+      "What did you say when you first raised it with them? How did they respond?",
+      "What did you learn about why they were struggling?",
+      "What did you change in how the team worked?",
+      "How did that person perform afterwards, and how is your relationship now?"
+    ]
+  },
+  {
+    "id": "fit-pei-il-team-conflict",
+    "category": "pei_inclusive_leadership",
+    "question": {
+      "zh": "請分享一次你在帶領團隊時，必須處理團隊內部衝突的經驗。",
+      "en": "Tell me about a time you had to resolve a conflict within a team you were leading."
+    },
+    "whatTheyAssess": "McKinsey PEI Inclusive Leadership / Leadership: handling conflict constructively, understanding each side, and keeping the team together while still delivering.",
+    "probes": [
+      "What was each side's position, and why did they feel that way?",
+      "Did you talk to them separately or together first? Why?",
+      "What exactly did you propose, and how did each person react?",
+      "Was everyone happy with the outcome? If not, how did you handle that?",
+      "What would you do differently next time?"
+    ]
+  },
+  {
+    "id": "fit-pei-cc-unexpected-change",
+    "category": "pei_courageous_change",
+    "question": {
+      "zh": "請分享一次你的計畫被突如其來的變化打亂，而你必須迅速調整的經驗。",
+      "en": "Tell me about a time your plan was disrupted by an unexpected change and you had to adapt quickly."
+    },
+    "whatTheyAssess": "McKinsey PEI Courageous Change (relabelled 'Growth' in 2025 according to prep sources): adaptability and resilience in uncertainty, staying effective and helping others through change.",
+    "probes": [
+      "What was the change, and when did you find out?",
+      "What did you do in the first 24 hours?",
+      "How did you feel, and how did the people around you react?",
+      "What did you have to give up from the original plan?",
+      "What was the result, and what did you learn about handling change?"
+    ]
+  },
+  {
+    "id": "fit-pei-cc-challenge-status-quo",
+    "category": "pei_courageous_change",
+    "question": {
+      "zh": "請分享一次你挑戰「一直以來都是這樣做」的做法的經驗。",
+      "en": "Tell me about a time you challenged the way things had always been done."
+    },
+    "whatTheyAssess": "McKinsey PEI Courageous Change / Growth: the courage to question the status quo, taking a personal risk, and leading others through a change.",
+    "probes": [
+      "Why did you think the existing way was wrong? What evidence did you have?",
+      "Who resisted, and what did they say?",
+      "What was the personal risk to you in pushing for this?",
+      "How did you bring others along?",
+      "What changed as a result, and has it lasted?"
+    ]
+  },
+  {
+    "id": "fit-pei-cc-major-setback",
+    "category": "pei_courageous_change",
+    "question": {
+      "zh": "請分享一次你遭遇重大挫折的經驗，以及你之後怎麼做。",
+      "en": "Tell me about a time you faced a major setback, and what you did with it."
+    },
+    "whatTheyAssess": "McKinsey PEI Courageous Change / Growth: resilience, learning orientation, turning a setback into progress, and honest self-reflection.",
+    "probes": [
+      "What exactly happened, and what part of it was your responsibility?",
+      "How did you feel in the days after?",
+      "What concrete steps did you take to recover?",
+      "What did you learn, and where have you applied that lesson since?"
+    ]
+  },
+  {
+    "id": "fit-why-consulting",
+    "category": "why_consulting",
+    "question": {
+      "zh": "你為什麼想做顧問？",
+      "en": "Why consulting?"
+    },
+    "whatTheyAssess": "Genuine, specific motivation for the job itself (problem solving, learning curve, impact, working with clients), grounded in your own experiences rather than generic statements about prestige or exit options.",
+    "probes": [
+      "Which experience in your past made you realize you would enjoy this work?",
+      "What do you think a first-year consultant actually does day to day?",
+      "What part of the job do you think you will find hardest?",
+      "Who have you spoken to in consulting, and what did you learn from them?"
+    ]
+  },
+  {
+    "id": "fit-why-consulting-vs-industry",
+    "category": "why_consulting",
+    "question": {
+      "zh": "既然你對科技業（或金融業）有興趣，為什麼不直接進入產業，而要做顧問？",
+      "en": "If you are interested in tech (or finance), why consulting rather than joining a company in that industry directly?"
+    },
+    "whatTheyAssess": "Whether the candidate understands the trade-offs between consulting and industry roles and has a coherent reason for consulting now.",
+    "probes": [
+      "What can you learn in consulting that you could not learn in industry?",
+      "What would you miss by not joining a company directly?",
+      "Where do you see yourself after consulting, and why does this path make sense?",
+      "Have you considered in-house strategy roles? Why not those?"
+    ]
+  },
+  {
+    "id": "fit-why-mckinsey",
+    "category": "why_firm",
+    "question": {
+      "zh": "為什麼是 McKinsey，而不是 BCG 或 Bain？",
+      "en": "Why McKinsey, and not BCG or Bain?"
+    },
+    "whatTheyAssess": "Firm-specific research and fit: knowledge of the firm's people, practices and culture from real conversations, rather than generic claims that apply to any top firm.",
+    "probes": [
+      "Who have you met from the firm, and what stood out in that conversation?",
+      "Which practice or type of work here interests you most, and why?",
+      "What do you think is different about the culture here compared with other firms you've met?",
+      "If you received offers from all three, how would you decide?"
+    ]
+  },
+  {
+    "id": "fit-why-mastercard-ds",
+    "category": "why_firm",
+    "question": {
+      "zh": "為什麼想加入 Mastercard Data & Services，而不是傳統的策略顧問公司？",
+      "en": "Why Mastercard Data & Services rather than a traditional strategy consulting firm?"
+    },
+    "whatTheyAssess": "Understanding of a data-driven advisory model built on payments data (analytics, test-and-learn, issuer and merchant clients) and genuine interest in data plus client work.",
+    "probes": [
+      "What kind of client problems do you think the team solves with payments data?",
+      "Tell me about an analysis you did where data changed a decision.",
+      "Which tools or methods have you used to work with large datasets?",
+      "How do you explain a complex analysis to a non-technical client?"
+    ]
+  },
+  {
+    "id": "fit-why-big4-consulting",
+    "category": "why_firm",
+    "question": {
+      "zh": "為什麼選擇我們這樣的四大顧問部門，而不是純策略顧問公司？",
+      "en": "Why a Big Four consulting practice like ours rather than a pure strategy firm?"
+    },
+    "whatTheyAssess": "Realistic understanding of Big Four consulting (strategy through implementation, technology and risk work, client relationships across service lines) and a convincing reason it fits the candidate's goals.",
+    "probes": [
+      "What kind of projects do you expect to work on here?",
+      "Why does implementation, not just strategy, appeal to you?",
+      "Which of our service lines or industries interests you most, and why?",
+      "How does this role fit with where you want to be in five years?"
+    ]
+  },
+  {
+    "id": "fit-leadership-without-authority",
+    "category": "leadership",
+    "question": {
+      "zh": "請分享一次你在沒有正式職權的情況下領導他人的經驗。",
+      "en": "Tell me about a time you led without formal authority."
+    },
+    "whatTheyAssess": "Ability to influence and organize peers, take ownership and drive results through others when you cannot simply give orders; a key skill for junior consultants working with clients.",
+    "probes": [
+      "Why did you step up rather than someone else?",
+      "How did you get people to follow you without authority?",
+      "Who pushed back, and what did you say to them?",
+      "What was the outcome, and what would you do differently?"
+    ]
+  },
+  {
+    "id": "fit-leadership-tough-decision",
+    "category": "leadership",
+    "question": {
+      "zh": "請分享一次你身為領導者，做出一個不是每個人都同意的困難決定的經驗。",
+      "en": "Tell me about a difficult decision you made as a leader that not everyone agreed with."
+    },
+    "whatTheyAssess": "Judgment, decisiveness and accountability: weighing trade-offs, communicating an unpopular decision, and handling the consequences.",
+    "probes": [
+      "What options did you consider, and how did you weigh them?",
+      "Who disagreed, and what was their argument?",
+      "How did you communicate the decision? What did you say?",
+      "Was it the right decision in hindsight? How do you know?"
+    ]
+  },
+  {
+    "id": "fit-conflict-colleague",
+    "category": "teamwork_conflict",
+    "question": {
+      "zh": "請分享一次你和同事或隊友意見不合的經驗，你是怎麼處理的？",
+      "en": "Tell me about a time you disagreed with a colleague or teammate. How did you handle it?"
+    },
+    "whatTheyAssess": "Collaboration and conflict handling: listening, separating the person from the issue, finding a solution, and maintaining the relationship.",
+    "probes": [
+      "What was the disagreement about, and what was their reasoning?",
+      "What did you say to them, and how did they respond?",
+      "Did you involve anyone else? Why or why not?",
+      "How was the disagreement resolved, and how is your relationship now?"
+    ]
+  },
+  {
+    "id": "fit-conflict-critical-feedback",
+    "category": "teamwork_conflict",
+    "question": {
+      "zh": "請分享一次你收到嚴厲回饋的經驗，你當下怎麼反應？之後做了什麼？",
+      "en": "Tell me about a time you received critical feedback. How did you respond?"
+    },
+    "whatTheyAssess": "Coachability and self-awareness, essential in consulting's intense feedback culture: receiving feedback without defensiveness and acting on it visibly.",
+    "probes": [
+      "What exactly was the feedback, and who gave it?",
+      "How did you feel when you heard it? What did you say back?",
+      "What did you change afterwards, specifically?",
+      "How did you check whether the change worked?"
+    ]
+  },
+  {
+    "id": "fit-failure-biggest",
+    "category": "failure",
+    "question": {
+      "zh": "你人生中最大的失敗是什麼？",
+      "en": "Tell me about your biggest failure."
+    },
+    "whatTheyAssess": "Honesty, ownership and learning: a real failure (not a disguised success), clear personal responsibility, and evidence the lesson changed later behavior.",
+    "probes": [
+      "What part of the failure was your responsibility?",
+      "When did you realize it was failing, and what did you do then?",
+      "How did it affect other people?",
+      "What did you learn, and give me an example of applying it later."
+    ]
+  },
+  {
+    "id": "fit-failure-missed-commitment",
+    "category": "failure",
+    "question": {
+      "zh": "請分享一次你沒有趕上截止期限或沒有兌現承諾的經驗。",
+      "en": "Tell me about a time you missed a deadline or did not deliver on a commitment."
+    },
+    "whatTheyAssess": "Accountability and communication under pressure: early escalation, managing expectations, and preventing a repeat.",
+    "probes": [
+      "When did you first realize you would miss it?",
+      "Who did you tell, when, and what exactly did you say?",
+      "What were the consequences?",
+      "What do you do differently now to avoid this?"
+    ]
+  },
+  {
+    "id": "fit-sw-greatest-weakness",
+    "category": "strengths_weaknesses",
+    "question": {
+      "zh": "你最大的缺點是什麼？",
+      "en": "What is your greatest weakness?"
+    },
+    "whatTheyAssess": "Self-awareness and growth mindset: a genuine, relevant weakness (not a humble-brag), with concrete steps you are taking and evidence of progress.",
+    "probes": [
+      "Give me a specific example of when this weakness hurt your work.",
+      "What are you doing about it, concretely?",
+      "How would your last manager describe this weakness?",
+      "How might it show up in a consulting team, and how would you manage it?"
+    ]
+  },
+  {
+    "id": "fit-sw-manager-view",
+    "category": "strengths_weaknesses",
+    "question": {
+      "zh": "如果我打電話給你前主管，他會說你最大的優點是什麼？還有哪一點需要加強？",
+      "en": "If I called your former manager, what would they say are your top strengths, and one area to improve?"
+    },
+    "whatTheyAssess": "Self-awareness calibrated against others' views, honesty, and whether strengths are backed by evidence.",
+    "probes": [
+      "Give me an example that shows that strength in action.",
+      "What specific feedback have you received on the area to improve?",
+      "Would your peers say something different from your manager? Why?",
+      "How does that strength help you as a consultant?"
+    ]
+  },
+  {
+    "id": "fit-amazon-customer-obsession",
+    "category": "amazon_lp",
+    "question": {
+      "zh": "請分享一次你為了客戶做到超出預期的經驗。",
+      "en": "Tell me about a time you went above and beyond for a customer."
+    },
+    "whatTheyAssess": "Amazon Leadership Principle 'Customer Obsession': starting from the customer, earning trust, and using customer insight to drive a decision. Expect STAR format with data.",
+    "probes": [
+      "How did you know what the customer really needed?",
+      "What trade-off did you make to serve the customer, and who disagreed?",
+      "What was the measurable impact for the customer and the business?",
+      "What did you change permanently as a result?"
+    ]
+  },
+  {
+    "id": "fit-amazon-dive-deep",
+    "category": "amazon_lp",
+    "question": {
+      "zh": "請分享一次你透過分析資料，發現別人忽略的問題的經驗。",
+      "en": "Tell me about a time you used data to uncover a problem that others had missed."
+    },
+    "whatTheyAssess": "Amazon Leadership Principle 'Dive Deep': staying close to the details, auditing data, being skeptical when metrics and anecdotes differ; critical for BizOps and data roles.",
+    "probes": [
+      "What made you suspicious in the first place?",
+      "Walk me through the analysis step by step. What data did you use?",
+      "What was the root cause, and how did you validate it?",
+      "How did you convince others, and what changed as a result?",
+      "What metric moved, and by how much?"
+    ]
+  },
+  {
+    "id": "fit-amazon-disagree-commit",
+    "category": "amazon_lp",
+    "question": {
+      "zh": "請分享一次你不同意主管的決定，但仍然全力投入執行的經驗。",
+      "en": "Tell me about a time you disagreed with your manager's decision but committed to it anyway."
+    },
+    "whatTheyAssess": "Amazon Leadership Principle 'Have Backbone; Disagree and Commit': challenging decisions respectfully with data, then committing wholly once a decision is made.",
+    "probes": [
+      "How did you voice your disagreement, and what data did you bring?",
+      "What did your manager say in response?",
+      "Once the decision was made, what did you do to make it succeed?",
+      "Who turned out to be right, and what did you learn?"
+    ]
+  },
+  {
+    "id": "fit-resume-walkthrough",
+    "category": "resume_walkthrough",
+    "question": {
+      "zh": "請用兩分鐘跟我介紹一下你的履歷。",
+      "en": "Walk me through your résumé in about two minutes."
+    },
+    "whatTheyAssess": "Structured, concise storytelling: a clear thread connecting your choices, highlights with impact, and a natural lead into why this role now. Tests communication as much as content.",
+    "probes": [
+      "Why did you make that move from your first role to your second?",
+      "Which achievement on your résumé are you proudest of, and what was your specific role?",
+      "Pick one number on your résumé and explain how it was calculated.",
+      "What is not on your résumé that I should know about you?"
+    ]
+  },
+  {
+    "id": "fit-motivation-why-now",
+    "category": "motivation_career",
+    "question": {
+      "zh": "你為什麼選擇在這個時間點轉換跑道？未來五年你希望自己在哪裡？",
+      "en": "Why are you looking to move now, and where do you want to be in five years?"
+    },
+    "whatTheyAssess": "Coherent career logic and long-term motivation: a credible reason for the timing, realistic goals, and how this role builds toward them; also flags flight risk.",
+    "probes": [
+      "What is missing in your current role that this role would give you?",
+      "What will you need to learn in the first year to succeed here?",
+      "What would make you leave this job after a year?",
+      "How have your career goals changed over the last few years, and why?"
+    ]
+  }
+]

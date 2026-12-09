@@ -1,0 +1,579 @@
+{
+  "id": "card-issuer-young-spend",
+  "version": 1,
+  "title": {
+    "zh": "港光銀行：20 世代刷卡消費下滑",
+    "en": "Harborlight Bank: Declining Card Spend Among 20–29s"
+  },
+  "summary": {
+    "zh": "一家台灣中型發卡銀行發現 20–29 歲持卡人的刷卡金額一年下滑約 9%，同時年輕人使用行動支付與 BNPL 的比例快速上升，要求以交易資料找出原因並提出對策。",
+    "en": "A mid-sized Taiwanese card issuer sees card spend among cardholders aged 20–29 fall about 9% in a year while young people's use of mobile wallets and BNPL rises, and wants a data-driven diagnosis and action plan."
+  },
+  "industry": "Financial Services / Payments",
+  "caseType": "data_analysis",
+  "formats": [
+    "candidate_led",
+    "interviewer_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": [
+    "mastercard",
+    "accenture",
+    "deloitte",
+    "ey",
+    "kpmg",
+    "inhouse_corporate"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": true,
+  "prompt": "Our client, Harborlight Bank, is a mid-sized Taiwanese credit card issuer with about 1.4 million cardholders. Over the past year, card spend from customers aged 20 to 29 has fallen by roughly 9%, even though spend from every older age band grew. Over the same period, the bank's marketing team keeps hearing young customers talk about mobile wallets and buy-now-pay-later apps. The Head of Cards has asked our Data & Services team to work out what is really driving the decline among young cardholders and what the bank should do about it, in terms of products and partnerships. You'll have access to the bank's transaction data. How would you approach this?",
+  "promptZh": "我們的客戶港光銀行（Harborlight Bank）是台灣一家中型信用卡 issuer，大約有 140 萬名持卡人。過去一年，20 到 29 歲客群的 card spend 下滑了大約 9%，但其他年齡層的消費都還在成長。同一段時間，行銷團隊一直聽到年輕客戶在聊 mobile wallet 和 BNPL（先買後付）。信用卡事業處處長請我們 Data & Services 團隊找出年輕持卡人消費下滑的真正原因，並從產品和合作夥伴（partnership）的角度建議銀行該怎麼做。你可以使用銀行的交易資料。你會怎麼切入這個問題？",
+  "objective": "Identify what is driving the decline in spend among 20–29-year-old cardholders and recommend product and partnership actions that restore their spend and engagement profitably.",
+  "clarifications": [
+    {
+      "topic": "Goal / success metric",
+      "answer": "Restore 20–29 spend to the 2024 level (about NT$11.6B a year) by the end of 2027 and lift the monthly active rate back above 65%, without raising the bank-wide reward-cost ratio by more than 0.1 percentage point. The Head of Cards sees this segment as the bank's future affluent franchise, so long-term engagement matters as much as this year's spend."
+    },
+    {
+      "topic": "Definition of spend",
+      "answer": "Purchase volume on Harborlight credit cards, attributed to the primary cardholder, excluding cash advances, balance transfers and fees. Payments with a Harborlight card stored in a phone wallet (tokenized) count as card spend. Payments through third-party e-wallet apps count only when a Harborlight card is the linked funding source."
+    },
+    {
+      "topic": "Data available",
+      "answer": "Two years (2024–2025) of transaction-level data with channel, merchant category and country; customer data (age, tenure, product, mobile-wallet provisioning status); anonymized card-network panel data showing these customers' spend across all issuers; and a recent survey of young cardholders."
+    },
+    {
+      "topic": "Products held by young customers",
+      "answer": "About 70% of 20–29 cardholders hold 'Harborlight Go' (no annual fee, 1% cashback on everyday spend, 2% online). The rest hold general rewards or co-brand cards. No product has been launched or withdrawn in the last two years."
+    },
+    {
+      "topic": "Competitive landscape",
+      "answer": "Taiwan has about 30 card issuers. In 2024–25 several larger banks launched digital youth cards with mobile-wallet and Japan/Korea cashback offers. Third-party e-wallets (funded by bank account, stored value or a linked card) and BNPL providers have grown fast among young people."
+    },
+    {
+      "topic": "Internal changes",
+      "answer": "No changes to credit policy, approval rates, credit limits or card fees for this age group. There was one rewards change in January 2025; details are available if the candidate asks during the analysis."
+    },
+    {
+      "topic": "Scope and timeline",
+      "answer": "Taiwan only. Six-week diagnostic, with actions launching in 2026. IT capacity is limited: the bank can ship at most two major app releases next year, so prioritization matters."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Customer base aged 20–29",
+      "detail": "300k primary cardholders in 2024 and 302k in 2025 (about 22% of all cardholders). About 38k new cards were acquired and 36k closed in 2025, so the base is essentially flat."
+    },
+    {
+      "topic": "Active rate",
+      "detail": "Active = at least one purchase in the month. The average monthly active rate for 20–29s fell from 70% in 2024 to 61% in 2025, i.e. from about 210k to about 184k active cardholders per month. For 30–39s it was stable at 74%."
+    },
+    {
+      "topic": "Spend per active cardholder",
+      "detail": "Average monthly spend per active 20–29 cardholder rose from NT$4,600 in 2024 to NT$4,780 in 2025."
+    },
+    {
+      "topic": "Mobile-wallet provisioning",
+      "detail": "Share of 20–29 cardholders with their Harborlight card added to a phone wallet: 25% (75k) end-2024, 32% (96k) end-2025. Digital-first issuers in Taiwan report about 55% among young customers. Harborlight has no push provisioning: customers must add the card manually in the phone wallet (type the card number, then an OTP), and a new card can only be used after the plastic arrives, about 7 days after approval."
+    },
+    {
+      "topic": "Before/after evidence on provisioning",
+      "detail": "15k cardholders aged 20–29 added their card to a phone wallet during 2025. Their average monthly spend per cardholder (active or not) went from NT$2,900 in the 6 months before to NT$3,900 in the 3 months after. A matched control group that did not provision (same age, tenure and prior spend) went from NT$2,900 to NT$2,700 over the same period."
+    },
+    {
+      "topic": "Survey: e-wallet funding",
+      "detail": "Survey of 1,200 cardholders aged 20–29 (Q4 2025): 58% use a third-party e-wallet at least weekly. Of those, 64% fund it from a bank account or stored value, 22% link a Harborlight card, 14% link another issuer's card. The most cited reason for not linking Harborlight (41%) is the cut in rewards on e-wallet payments."
+    },
+    {
+      "topic": "Rewards change (January 2025)",
+      "detail": "Rewards on payments made through third-party e-wallets (Harborlight card as linked funding source) were cut from 1.0% to 0.3% for all ages to save cost. Estimated saving: about NT$38M a year bank-wide."
+    },
+    {
+      "topic": "BNPL",
+      "detail": "Industry panel: share of 20–29 online shoppers in Taiwan using BNPL at least monthly rose from 9% (2024) to 17% (2025). Typical BNPL basket about NT$6,800; electronics and fashion are about 70% of BNPL volume. Harborlight's card installment plan must be requested by hotline or web form after the purchase, has a NT$3,000 minimum and takes up to 2 working days to approve. Installment volume from 20–29s fell 18% in 2025."
+    },
+    {
+      "topic": "Cross-border share of wallet",
+      "detail": "Network panel data: Harborlight's share of its own 20–29 cardholders' total cross-border card spend (across all issuers) fell from 41% in 2024 to 36% in 2025. Harborlight charges a 1.5% foreign-transaction fee and pays 1% cashback; rival youth cards pay up to 3% in Japan and Korea with no fee. Japan and Korea are about 60% of 20–29 cross-border spend."
+    },
+    {
+      "topic": "Unit economics",
+      "detail": "Contribution on 20–29 spend (interchange + installment fees + interest − rewards − fraud and credit losses) is about 1.4% of spend. Building push provisioning (network token APIs + app work) costs about NT$6M one-off; a first-use incentive would cost NT$100 per newly provisioned cardholder."
+    },
+    {
+      "topic": "Other age bands",
+      "detail": "Annual spend 30–39: NT$20,760M (2024) → NT$21,502M (2025), +3.6%. Age 40+: NT$38,100M → NT$39,874M, +4.7%. Bank total about NT$72B in 2025."
+    },
+    {
+      "topic": "Dormancy and attrition",
+      "detail": "20–29 cardholders who are inactive for 6+ consecutive months close their card within the next 12 months at three times the rate of active ones (27% vs 9%). About 41k 20–29 cardholders are currently in a 6+ month inactive streak."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Diagnose where the spend went (driver tree): spend = cardholders × monthly active rate × spend per active (frequency × ticket). Which lever moved? Is it fewer customers, fewer active customers, or shallower spend?",
+      "Cut the data to localize the decline: by channel (in-store plastic, in-store tokenized wallet, domestic online, cross-border), by merchant category, by customer segment (product, tenure, wallet provisioning). Use 30–39s as a control group to separate young-specific effects from market-wide shifts.",
+      "Separate external vs internal causes: external (payment habits moving to phone wallets, e-wallets funded from bank accounts, BNPL at checkout, competitor youth cards, travel recovery) vs internal (rewards changes, app and provisioning experience, installment process, credit policy).",
+      "Actions and economics: product, partnership and engagement moves for each driver, sized by spend recovered and contribution vs cost; prioritized given limited IT capacity."
+    ],
+    "keyHypotheses": [
+      "Young customers are not abandoning cards in general; they are moving everyday, low-ticket payments to their phones, and Harborlight loses the transaction whenever its card is not the card in the phone or the e-wallet.",
+      "The decline is an engagement (active-rate) problem, not a spend-depth problem: customers who still use the card are spending more.",
+      "BNPL is taking big-ticket online purchases (electronics, fashion) because the card's installment process is slow and has a high minimum.",
+      "Cross-border is growing but Harborlight is losing share of it to rival travel cards."
+    ],
+    "redFlags": [
+      "Generic profitability tree (revenue − cost) or 4P marketing framework with no spend driver decomposition",
+      "Jumping straight to 'launch a BNPL product' or 'more cashback' before locating the decline in the data",
+      "Treating all mobile-wallet growth as cannibalization of the card (tokenized wallet spend IS card spend)",
+      "No control group: not comparing with older age bands to separate young-specific causes from market trends",
+      "Ignoring internal causes (the rewards cut, the provisioning journey) and blaming only external competition"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this problem?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "A data-driven issue tree. (1) Decompose spend = cardholders × monthly active rate × spend per active (frequency × average ticket) to see which lever moved. (2) Localize the decline by channel, merchant category and customer segment (product, tenure, wallet provisioning), using the 30–39 band as a control. (3) Test external hypotheses (shift to phone wallets and bank-account-funded e-wallets, BNPL, competitor youth and travel cards) against internal ones (rewards changes, provisioning and app experience, installment process, credit policy). (4) Translate findings into product/partnership actions, sized by spend recovered and contribution vs cost, prioritized for limited IT capacity.",
+      "calculation": null,
+      "insight": "The candidate should frame this as 'where exactly did the spend go and why' before proposing products; the data is rich enough to localize the decline precisely.",
+      "goodAnswerSignals": [
+        "Explicit spend driver tree with active rate separated from spend per active",
+        "Uses older age bands as a control group",
+        "Names both internal and external causes",
+        "Mentions network/panel data to see spend at other issuers (share of wallet)",
+        "States what data cut they would request first"
+      ],
+      "followUps": [
+        "Which single cut of the data would you ask for first, and why?",
+        "How would you know whether young customers are spending less in total or just spending less on our cards?",
+        "What internal changes would you want to rule out?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Our data team pulled spend by channel for the last two years, with growth rates for the older age bands for comparison. What do you take away from this?",
+      "exhibitId": "ex1",
+      "dataToGive": null,
+      "expectedAnswer": "20–29 spend fell NT$1,025M (−8.8%). The biggest drop is in-store with the physical card: −NT$1,220M (−24.5%), four times worse than 30–39s (−6%). Tokenized wallet spend grew NT$370M (+32%), at a similar rate to older bands, so it offsets only about 30% of the in-store loss: young customers are moving in-store payments to their phones but most of those payments are not landing on Harborlight's card. Domestic online fell NT$390M (−10.2%) while older bands grew 5–6%, a young-specific leak, likely to BNPL or e-wallets at checkout. Cross-border grew NT$215M (+13.1%), the only bright spot.",
+      "calculation": "Change by channel (2025 − 2024, NT$ M): physical in-store 3,760 − 4,980 = −1,220; wallet in-store 1,520 − 1,150 = +370; domestic online 3,430 − 3,820 = −390; cross-border 1,856 − 1,641 = +215. Total 10,566 − 11,591 = −1,025 (−8.8%). Net in-store = −1,220 + 370 = −850, i.e. 83% of the net decline. Wallet offset = 370 / 1,220 ≈ 30%.",
+      "insight": "The decline is concentrated in in-store payments and is young-specific: the shift to phone payments is happening for all ages, but only for young customers is the spend leaving Harborlight rather than moving to the tokenized card.",
+      "goodAnswerSignals": [
+        "Quantifies each channel's contribution, not just growth rates",
+        "Compares to the 30–39 and 40+ columns to isolate young-specific behaviour",
+        "Notes that tokenized wallet spend is still card spend, so the question is where the rest went",
+        "Flags cross-border as a growth pocket worth checking for share"
+      ],
+      "followUps": [
+        "If young people are paying with their phones, why doesn't the wallet line make up for the plastic decline?",
+        "Is the online decline the same problem or a different one?",
+        "What would you want to look at next?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Let's decompose the decline. Using these figures, how much of the roughly NT$1 billion drop comes from the number of cardholders, from the active rate, and from spend per active cardholder?",
+      "exhibitId": null,
+      "dataToGive": "Cardholders aged 20–29: 300k in 2024, 302k in 2025. Average monthly active rate (at least one purchase in the month): 70% in 2024, 61% in 2025. Average monthly spend per active cardholder: NT$4,600 in 2024, NT$4,780 in 2025.",
+      "expectedAnswer": "2024 spend ≈ 300k × 70% × 4,600 × 12 = NT$11,592M; 2025 ≈ 302k × 61% × 4,780 × 12 = NT$10,567M (matches the exhibit within rounding). Sequential decomposition: cardholders +NT$77M, active rate −NT$1,500M, spend per active +NT$398M; total −NT$1,025M. Equivalently ×1.007 cardholders × 0.871 active rate × 1.039 spend per active = 0.912. The whole decline (and more) comes from fewer active customers; those who still use the card spend about 4% more.",
+      "calculation": "Cardholder effect: (302k − 300k) × 70% × 4,600 × 12 = 2,000 × 0.70 × 55,200 = NT$77.3M. Active-rate effect: 302k × (61% − 70%) × 4,600 × 12 = 302,000 × (−0.09) × 55,200 = −NT$1,500.3M. Spend-per-active effect: 302k × 61% × (4,780 − 4,600) × 12 = 184,220 × 180 × 12 = NT$397.9M. Sum = 77.3 − 1,500.3 + 397.9 = −NT$1,025.1M. Ratio check: (302/300) × (61/70) × (4,780/4,600) = 1.0067 × 0.8714 × 1.0391 = 0.9116 → −8.8%. Active cardholders per month: 210k → 184k (about 26k fewer).",
+      "insight": "This is an engagement problem, not an acquisition or wallet-depth problem: about 26k fewer young customers use the card in a typical month, while active users spend more. The fix must win back everyday usage, not just push bigger tickets.",
+      "goodAnswerSignals": [
+        "Sets up the multiplicative tree before calculating",
+        "Isolates each driver holding the others constant and checks the pieces sum to the total",
+        "Translates the active-rate drop into ~26k fewer active customers per month",
+        "Draws the so-what: engagement, not spend depth"
+      ],
+      "followUps": [
+        "Does the order of the decomposition change your conclusion?",
+        "Spend per active went up. Is that good news?",
+        "Which customers do you think went inactive, and how would you check?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "exhibit",
+      "ask": "Here is the same 20–29 spend broken down by merchant category. What does this add to the picture?",
+      "exhibitId": "ex2",
+      "dataToGive": null,
+      "expectedAnswer": "Everyday, low-ticket categories (convenience stores & supermarkets −25%, food & beverage −17%, transport −21%; average tickets NT$185–410) fell NT$890M combined, about 87% of the net decline. These high-frequency transactions are what keep a card 'top of wallet' and drive the monthly active rate, so losing them explains the engagement drop. Their main alternative is an e-wallet funded from a bank account, so Harborlight is not even the funding source. Big-ticket online (marketplaces & fashion, electronics) fell NT$490M, consistent with BNPL taking installment-type purchases. Travel (+17%) and entertainment (+12.5%) grew. A strong candidate asks whether anything changed internally and uncovers the January 2025 rewards cut on e-wallet-linked payments (1.0% → 0.3%), which removed the reason to link the Harborlight card inside e-wallets.",
+      "calculation": "Everyday categories: 2024 = 1,520 + 2,050 + 760 = NT$4,330M; 2025 = 1,140 + 1,700 + 600 = NT$3,440M; change −NT$890M = 87% of the −NT$1,025M net decline. Big-ticket online: 2024 = 2,240 + 1,380 = NT$3,620M; 2025 = 1,980 + 1,150 = NT$3,130M; change −NT$490M. Travel + entertainment: +250 + 80 = +NT$330M.",
+      "insight": "Harborlight is losing the habit-forming everyday transactions that keep customers active; once a customer stops using the card for coffee, convenience stores and transport, the card falls out of the monthly routine.",
+      "goodAnswerSignals": [
+        "Links low-ticket, high-frequency categories to the active-rate decline found in q3",
+        "Distinguishes the everyday-payments leak from the big-ticket BNPL leak",
+        "Asks about internal changes and finds the rewards cut",
+        "Notes that the competing payment method bypasses the card entirely"
+      ],
+      "followUps": [
+        "Why would losing a NT$185 convenience-store transaction matter more than its value suggests?",
+        "The rewards cut saved NT$38M a year bank-wide. Was it a mistake?",
+        "How would you test whether BNPL is really the cause of the electronics decline?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "math",
+      "ask": "The team split young cardholders by whether their card is stored in a phone wallet. What do you conclude, and roughly what would closing the provisioning gap be worth to the bank?",
+      "exhibitId": "ex3",
+      "dataToGive": "Give only if asked: benchmark provisioning among young customers at digital-first issuers is about 55%. Before/after data on 2025 provisioners and the matched control group (NT$2,900 → NT$3,900 vs NT$2,900 → NT$2,700 monthly spend per cardholder). Contribution ≈ 1.4% of spend; push-provisioning build NT$6M one-off; incentive NT$100 per newly provisioned cardholder.",
+      "expectedAnswer": "Provisioned customers are healthy: active rate 84% → 87%, spend per active NT$5,700 → 6,050; their annual spend rose from about NT$4.3B to NT$6.1B. Non-provisioned customers collapsed: active rate 65.3% → 48.9%, spend per active NT$4,130 → 3,725; annual spend fell from about NT$7.3B to NT$4.5B (−NT$2.8B). The decline sits entirely with customers whose card is not in their phone. A strong candidate flags selection bias (engaged customers provision) and asks for causal evidence; the before/after vs matched control shows an uplift of about NT$1,200 per cardholder per month. Raising provisioning from 32% to the 55% benchmark adds about 69.5k cardholders × NT$1,200 × 12 ≈ NT$1.0B of annual spend, roughly the whole 2025 decline (NT$0.5B with a 50% haircut). At 1.4% contribution that is NT$14M a year (NT$7M conservative) against about NT$12.9M one-off, a payback of about 11–22 months, before counting reduced attrition.",
+      "calculation": "Segment annual spend = cardholders × active rate × spend per active × 12. Provisioned 2024: 75k × 84% × 5,700 × 12 = NT$4,309M; 2025: 96k × 87% × 6,050 × 12 = NT$6,064M (+1,755). Not provisioned 2024: 225k × 65.3% × 4,130 × 12 = NT$7,282M; 2025: 206k × 48.9% × 3,725 × 12 = NT$4,503M (−2,779). Net −1,024 ≈ −1,025 (rounding). Uplift (difference-in-differences): (3,900 − 2,900) − (2,700 − 2,900) = 1,000 + 200 = NT$1,200 per cardholder per month. Gap: 302k × (55% − 32%) = 69,460 cardholders. Incremental spend: 69,460 × 1,200 × 12 = NT$1,000M a year (NT$500M with 50% haircut). Contribution at 1.4%: NT$14.0M (NT$7.0M). One-off cost: NT$6M build + 69,460 × NT$100 = NT$6.9M → NT$12.9M. Payback: 12.9 / 14.0 × 12 ≈ 11 months (≈ 22 months conservative).",
+      "insight": "The bank's problem is that its card is not in young customers' phones: where it is, young customers are more engaged than ever. Getting the card into the phone is worth roughly the entire 2025 decline and pays back within two years even on conservative assumptions.",
+      "goodAnswerSignals": [
+        "Computes segment-level spend rather than eyeballing rates",
+        "Raises selection bias unprompted and uses the matched control to estimate a causal uplift",
+        "Uses the benchmark to set a realistic target rather than assuming 100% provisioning",
+        "Includes cost and payback, not just spend",
+        "Mentions attrition risk from dormant customers as extra upside"
+      ],
+      "followUps": [
+        "Isn't this just correlation? Engaged customers are the ones who bother to add their card to their phone.",
+        "Why might the 15k customers who provisioned in 2025 overstate the uplift for the next 70k?",
+        "What would you do with the 41k customers already inactive for 6+ months?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "brainstorm",
+      "ask": "What product and partnership actions would you recommend to the Head of Cards? Think broadly, then tell me which ones you would prioritize.",
+      "exhibitId": "ex4",
+      "dataToGive": "Show Exhibit 4 when the candidate raises cross-border or travel. If asked: Harborlight's share of its 20–29 cardholders' cross-border card spend fell from 41% to 36%.",
+      "expectedAnswer": "Organized by driver. (A) Get into the phone: push provisioning from the Harborlight app, instant digital card at approval (usable in the phone wallet before the plastic arrives), NT$100 first-use incentive, 'set as default' nudges. (B) Win everyday payments: partner with a leading third-party e-wallet and/or convenience-store chain to become the preferred linked card for young users, restore e-wallet rewards for 20–29s within a monthly cap, co-branded offers at convenience stores, coffee chains and transit. (C) Defend big-ticket online vs BNPL: instant in-app 'split this purchase' installments with a low minimum (e.g. NT$1,500), 0% 3-month plans co-funded by partner marketplaces and electronics retailers, installment option shown at checkout. (D) Attack cross-border: Japan/Korea travel proposition (waive the 1.5% FX fee or offer up to 3% cashback, travel insurance, in-app FX alerts); the market for these customers grew about 29% while Harborlight grew 13%. (E) Reactivate dormant customers with personalized offers before they close their cards. Prioritize A and B: they address the active-rate problem in the categories behind 87% of the decline, and A fits within one app release.",
+      "calculation": "Cross-border market (all issuers) for Harborlight's 20–29 customers: 2024 = 1,641 / 41% ≈ NT$4,002M; 2025 = 1,856 / 36% ≈ NT$5,156M (+28.8%). Holding a 41% share would have given 5,156 × 41% ≈ NT$2,114M, about NT$258M more than actual. Japan +19.4% (720 → 860), Korea +44.4% (180 → 260).",
+      "insight": "Actions must map to the diagnosed drivers: the biggest prize is everyday engagement through the phone and e-wallet partnerships; BNPL defence and travel are secondary but real pockets of value.",
+      "goodAnswerSignals": [
+        "Structures ideas by driver rather than listing random products",
+        "Includes partnership ideas (e-wallet, convenience stores, marketplaces), not only bank-built products",
+        "Reads Exhibit 4 and spots that growth hides a share loss",
+        "Prioritizes explicitly using size, cost and IT constraint",
+        "Considers reward-cost guardrails (caps, targeting 20–29s only)"
+      ],
+      "followUps": [
+        "If you can only ship two app releases next year, which two initiatives go first?",
+        "An e-wallet partner will ask for a revenue share. How would you decide how much to give?",
+        "Should Harborlight launch its own BNPL product instead?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The Head of Cards walks in and has one minute. What do you tell her?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: young customers have not stopped using cards; they moved everyday payments to their phones, and Harborlight loses those transactions because two-thirds of them don't have its card in their phone. Evidence: spend fell NT$1.0B (−8.8%) entirely because the active rate dropped from 70% to 61%, while spend per active rose 4%; everyday low-ticket categories explain 87% of the decline; customers with the card in a phone wallet grew their spend, those without lost NT$2.8B. Recommendation: (1) push provisioning and instant digital cards, targeting 55% provisioning, worth about NT$0.5–1.0B of spend with payback under two years; (2) an e-wallet / convenience-store partnership with targeted rewards to win everyday payments back; then (3) instant in-app installments against BNPL and (4) a Japan/Korea travel offer where share fell from 41% to 36%. Risks: reward cost, partner economics, selection bias in the uplift. Next steps: A/B-test the provisioning incentive, negotiate partner terms, build the installment feature.",
+      "calculation": null,
+      "insight": "A crisp synthesis leads with the reframed problem (phone/engagement, not 'youth abandon cards') and quantifies both the diagnosis and the prize.",
+      "goodAnswerSignals": [
+        "Leads with the answer, not the analysis journey",
+        "Uses 3–4 numbers maximum, each supporting a point",
+        "Prioritized actions with sizing",
+        "Names risks and concrete next steps"
+      ],
+      "followUps": [
+        "She says: 'Our competitors are all launching BNPL. Why shouldn't we?' How do you respond?",
+        "What would you measure in the first 90 days to know it's working?",
+        "Finance says restoring e-wallet rewards undoes a NT$38M saving. What's your answer?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Card spend by channel and age band, 2024 vs 2025",
+      "kind": "table",
+      "unit": "NT$ M",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Channel",
+          "Age 20–29: 2024 (NT$ M)",
+          "Age 20–29: 2025 (NT$ M)",
+          "Age 20–29 YoY",
+          "Age 30–39 YoY",
+          "Age 40+ YoY"
+        ],
+        "rows": [
+          [
+            "In-store – physical card (chip / contactless)",
+            4980,
+            3760,
+            "-24.5%",
+            "-6.0%",
+            "-1.0%"
+          ],
+          [
+            "In-store – card in phone wallet (tokenized)",
+            1150,
+            1520,
+            "+32.2%",
+            "+28.0%",
+            "+25.0%"
+          ],
+          [
+            "Domestic online (card-not-present)",
+            3820,
+            3430,
+            "-10.2%",
+            "+5.0%",
+            "+6.0%"
+          ],
+          [
+            "Cross-border (travel + overseas online)",
+            1641,
+            1856,
+            "+13.1%",
+            "+11.0%",
+            "+8.0%"
+          ],
+          [
+            "Total",
+            11591,
+            10566,
+            "-8.8%",
+            "+3.6%",
+            "+4.7%"
+          ]
+        ]
+      },
+      "source": "Harborlight Bank transaction data",
+      "note": "Domestic online includes payments made inside third-party e-wallet or marketplace apps where a Harborlight card is the linked funding source."
+    },
+    {
+      "id": "ex2",
+      "title": "Card spend by merchant category, cardholders aged 20–29, 2024 vs 2025",
+      "kind": "table",
+      "unit": "NT$ M",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Merchant category",
+          "2024 (NT$ M)",
+          "2025 (NT$ M)",
+          "YoY",
+          "Avg ticket 2025 (NT$)",
+          "Main non-card alternative (industry panel)"
+        ],
+        "rows": [
+          [
+            "Convenience stores & supermarkets",
+            1520,
+            1140,
+            "-25.0%",
+            185,
+            "E-wallet funded by bank account / stored value"
+          ],
+          [
+            "Food & beverage / dining",
+            2050,
+            1700,
+            "-17.1%",
+            410,
+            "E-wallet funded by bank account / stored value"
+          ],
+          [
+            "Transport & ride-hailing",
+            760,
+            600,
+            "-21.1%",
+            240,
+            "E-wallet / transit stored-value card"
+          ],
+          [
+            "Online marketplaces & fashion",
+            2240,
+            1980,
+            "-11.6%",
+            1150,
+            "BNPL at checkout / marketplace wallet"
+          ],
+          [
+            "Electronics & 3C",
+            1380,
+            1150,
+            "-16.7%",
+            8600,
+            "BNPL installments"
+          ],
+          [
+            "Travel (airlines, hotels, OTAs)",
+            1450,
+            1700,
+            "+17.2%",
+            6900,
+            "Other issuers' travel cards"
+          ],
+          [
+            "Entertainment, streaming & subscriptions",
+            640,
+            720,
+            "+12.5%",
+            390,
+            "-"
+          ],
+          [
+            "Other (bills, insurance, education)",
+            1551,
+            1576,
+            "+1.6%",
+            2300,
+            "-"
+          ],
+          [
+            "Total",
+            11591,
+            10566,
+            "-8.8%",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "source": "Harborlight Bank transaction data; industry payments panel",
+      "note": "Categories cut across channels (e.g., Japan restaurant spend is in Food & beverage and in Cross-border)."
+    },
+    {
+      "id": "ex3",
+      "title": "Cardholders aged 20–29 by phone-wallet provisioning status: activity and spend, 2024 vs 2025",
+      "kind": "table",
+      "unit": "Cardholders (k), %, NT$",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Segment (status at year end)",
+          "Cardholders 2024 (k)",
+          "Cardholders 2025 (k)",
+          "Monthly active rate 2024",
+          "Monthly active rate 2025",
+          "Monthly spend per active 2024 (NT$)",
+          "Monthly spend per active 2025 (NT$)"
+        ],
+        "rows": [
+          [
+            "Card added to a phone wallet",
+            75,
+            96,
+            "84.0%",
+            "87.0%",
+            5700,
+            6050
+          ],
+          [
+            "Card not in a phone wallet",
+            225,
+            206,
+            "65.3%",
+            "48.9%",
+            4130,
+            3725
+          ],
+          [
+            "All cardholders aged 20–29",
+            300,
+            302,
+            "70.0%",
+            "61.0%",
+            4600,
+            4780
+          ]
+        ]
+      },
+      "source": "Harborlight Bank customer and transaction data",
+      "note": "Active = at least one purchase in the month; annual average of monthly figures. Totals may differ slightly due to rounding."
+    },
+    {
+      "id": "ex4",
+      "title": "Cross-border card spend by destination, cardholders aged 20–29, 2024 vs 2025",
+      "kind": "groupedBar",
+      "unit": "NT$ M",
+      "categories": [
+        "Japan",
+        "South Korea",
+        "Southeast Asia",
+        "Europe & North America",
+        "Overseas online merchants"
+      ],
+      "series": [
+        {
+          "name": "2024",
+          "values": [
+            720,
+            180,
+            210,
+            170,
+            361
+          ]
+        },
+        {
+          "name": "2025",
+          "values": [
+            860,
+            260,
+            215,
+            160,
+            361
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Harborlight Bank transaction data",
+      "note": "Totals: NT$1,641M (2024), NT$1,856M (2025)."
+    }
+  ],
+  "recommendation": {
+    "answer": "Harborlight's young customers have not stopped using cards; they have moved everyday payments onto their phones, and the bank loses those transactions because two-thirds of them don't have a Harborlight card in their phone or e-wallet. The bank should make its card the default in young customers' phones: launch push provisioning with instant digital cards and a small first-use incentive, and partner with a leading e-wallet / convenience-store ecosystem to win back everyday payments; then defend big-ticket online with instant in-app installments and capture travel with a Japan/Korea offer.",
+    "reasons": [
+      "The NT$1,025M (−8.8%) decline is entirely an engagement problem: the monthly active rate fell from 70% to 61% (−NT$1.5B effect) while spend per active rose 4% (+NT$0.4B).",
+      "Everyday low-ticket categories (convenience, F&B, transport) account for NT$890M, 87% of the net decline; in-store physical-card spend fell 24.5% vs −6% for 30–39s.",
+      "Customers with the card in a phone wallet grew their spend from NT$4.3B to NT$6.1B; customers without it fell from NT$7.3B to NT$4.5B. A matched before/after comparison shows about +NT$1,200 per cardholder per month from provisioning.",
+      "Raising provisioning from 32% to the 55% benchmark is worth about NT$0.5–1.0B of annual spend and NT$7–14M of contribution against about NT$12.9M one-off, a payback of 11–22 months, plus lower attrition among dormant customers.",
+      "Secondary pockets: BNPL is taking big-ticket online purchases (−NT$490M in marketplaces and electronics) and cross-border share of wallet fell from 41% to 36% (about NT$258M of missed spend) despite 13% growth."
+    ],
+    "risks": [
+      "Selection bias: the 2025 provisioners may be more responsive than the next 70k; mitigate with a randomized incentive test before scaling.",
+      "Reward cost: restoring e-wallet rewards reverses part of a NT$38M bank-wide saving; target 20–29s with monthly caps and partner co-funding.",
+      "Partner economics: e-wallet or convenience-store partners may demand revenue share or exclusivity.",
+      "Installment and BNPL-style features raise credit risk in a young, thin-file segment; keep credit limits and affordability checks unchanged.",
+      "IT capacity of two major releases a year limits how many initiatives can run in parallel."
+    ],
+    "nextSteps": [
+      "Ship push provisioning and instant digital card issuance in the first 2026 app release; run an A/B test on the NT$100 incentive to measure true uplift.",
+      "Open partnership talks with one major e-wallet and one convenience-store chain; model a capped, co-funded reward for 20–29s.",
+      "Design instant in-app installments (NT$1,500 minimum, approval in seconds) with two electronics/marketplace partners for the second release.",
+      "Build the business case for a Japan/Korea travel proposition using network share-of-wallet data.",
+      "Launch a reactivation campaign for the 41k cardholders in a 6+ month inactive streak."
+    ]
+  },
+  "commonMistakes": [
+    "Concluding that 'young people are abandoning credit cards' without checking spend per active, which actually rose",
+    "Treating tokenized phone-wallet spend as lost to competitors, when it is still Harborlight card spend",
+    "Jumping to 'launch BNPL' or 'raise cashback' without locating which categories and customers drive the decline",
+    "Not using the 30–39 and 40+ bands as a control, so market-wide trends get mistaken for young-specific causes",
+    "Reading the provisioning split as proof of causation and ignoring selection bias",
+    "Recommending a list of products with no sizing, cost or prioritization against the IT constraint",
+    "Missing the cross-border share loss because the line is growing"
+  ],
+  "interviewerNotes": [
+    "In candidate-led mode, release Exhibit 1 when the candidate asks for spend by channel or a breakdown of the decline; release Exhibit 2 when they ask about categories or merchants; release Exhibit 3 only when they ask about customer segments, digital behaviour or mobile-wallet usage.",
+    "Reveal the January 2025 rewards cut only if the candidate asks whether anything changed internally; reward candidates who ask before being prompted.",
+    "Push hard on causality at q5: say 'Engaged customers are the ones who add their card to their phone; isn't this just correlation?' Strong candidates ask for a before/after with a control group; give them the matched-control fact. Average candidates accept the correlation.",
+    "Calculator is allowed; still expect the candidate to state the formula before computing and to sanity-check that segment totals add up to about NT$1,025M.",
+    "What separates great from good: reframing the problem as 'getting into the phone and the everyday routine' with numbers, and prioritizing given the two-release IT limit, rather than listing many products.",
+    "Curveball for strong candidates: 'Finance wants to keep the e-wallet rewards cut. Convince them.' Look for a targeted, capped proposal with partner co-funding and a payback calculation."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

@@ -1,0 +1,463 @@
+{
+  "id": "lcc-ancillary-revenue",
+  "version": 1,
+  "title": {
+    "zh": "亞洲廉航：提升每位旅客的附加營收",
+    "en": "Asian LCC: Growing Ancillary Revenue per Passenger"
+  },
+  "summary": {
+    "zh": "一家以台北為基地的廉價航空，每位旅客的獲利被票價戰壓縮，CEO 想知道附加營收能補回多少、應該優先推動哪些措施。",
+    "en": "A Taipei-based low-cost carrier whose profit per passenger has been squeezed by fare competition wants to know how much ancillary revenue can add and which initiatives to prioritize."
+  },
+  "industry": "Aviation / Travel",
+  "caseType": "growth",
+  "formats": [
+    "interviewer_led",
+    "candidate_led"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": [
+    "mckinsey",
+    "bcg",
+    "oliver_wyman",
+    "kearney",
+    "lek"
+  ],
+  "region": "Taiwan / Asia-Pacific",
+  "calculatorAllowed": false,
+  "prompt": "Our client is Swiftlet Air, a Taipei-based low-cost carrier that flies about 6 million passengers a year on short-haul routes to Japan, Korea and Southeast Asia. Over the past two years, new low-cost capacity on its key routes has pushed average fares down, and operating profit has fallen to about US$3 per passenger. The CEO doesn't expect fares to recover. She has asked us how much ancillary revenue (checked bags, seat selection, fare bundles, insurance, hotel and car partnerships) could add to profit, and which initiatives Swiftlet should prioritize to reach US$8 of operating profit per passenger within three years. How would you approach this?",
+  "promptZh": "我們的客戶是 Swiftlet Air（雨燕航空），一家以台北為基地的廉價航空，每年載客約 600 萬人次，主要飛日本、韓國和東南亞的短程航線。過去兩年，主要航線上不斷有新的 LCC 加入運能，平均票價一路被壓低，現在每位旅客的營業利益只剩大約 3 美元。CEO 認為票價短期內不會回升，所以想請我們評估：附加營收（ancillary revenue）——包括托運行李、選位、組合票價（bundle）、旅平險、飯店和租車合作——能為獲利帶來多少貢獻？Swiftlet 應該優先推動哪些措施，才能在三年內把每位旅客的營業利益拉到 8 美元？你會怎麼切入這個問題？",
+  "objective": "Raise operating profit per passenger from about US$3 to US$8 (+US$30M a year at a flat 6M passengers) within three years, mainly through higher-margin ancillary revenue rather than fares.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metric",
+      "answer": "Operating profit per passenger, from about US$3 today to US$8 within three years. Assume passenger volume stays flat at 6M and fares stay flat, so the target is roughly +US$30M of annual operating profit."
+    },
+    {
+      "topic": "Business model and network",
+      "answer": "Single-class fleet of 30 A320-family aircraft flying point-to-point from Taoyuan and Kaohsiung. Flights are 1.5–4.5 hours: Japan is 55% of capacity, Southeast Asia 30% and Korea 15%. Load factor is 85%. There are no lounges, and the frequent-flyer scheme is only a basic app membership."
+    },
+    {
+      "topic": "Customers",
+      "answer": "About 60% leisure, 25% visiting friends and relatives, 15% budget-conscious business travelers. Mostly Taiwanese residents; leisure travelers fly in groups of about 2.2 people on average."
+    },
+    {
+      "topic": "Current ancillary offering",
+      "answer": "Everything is sold à la carte: checked bags, seat selection, pre-ordered meals, travel insurance through a partner insurer, and a basic hotel-booking link on the website. There are no fare bundles (fare families) today."
+    },
+    {
+      "topic": "Distribution channels",
+      "answer": "40% of passengers book direct on the website or app, 50% through online travel agencies (OTAs), and 10% through traditional travel agents and tour groups."
+    },
+    {
+      "topic": "Competitors and benchmarks",
+      "answer": "Two other Taiwan-based LCCs and several Japanese, Korean and Southeast Asian LCCs fly the same routes, and the full-service carriers sell 'light' fares without bags. Best-practice Asian LCC peers earn US$20–25 of ancillary revenue per passenger."
+    },
+    {
+      "topic": "Constraints",
+      "answer": "Taiwan's consumer-protection rules require mandatory fees to be shown upfront, so 'drip pricing' of mandatory items is not allowed. Optional add-ons are fine. Roughly US$8M of one-off IT and digital budget is available."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "The board wants a prioritized roadmap within 3 months, with all initiatives fully implemented within 3 years."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "2025 financials",
+      "detail": "6.0M passengers; average base fare US$80 (ticket revenue US$480M); ancillary revenue US$72M (US$12 per passenger); operating profit US$18M (US$3 per passenger)."
+    },
+    {
+      "topic": "Profit trend",
+      "detail": "Operating profit per passenger was US$8 in 2023. Since then, lower fares cut US$6 per passenger and higher fuel and airport charges cut another US$1. Ancillaries (+US$1) and cost savings (+US$1) offset part of the decline."
+    },
+    {
+      "topic": "Checked bags",
+      "detail": "40% of passengers buy a checked bag, at an average US$15 → US$6 per passenger. Bag prices are in line with peers."
+    },
+    {
+      "topic": "Bag price elasticity",
+      "detail": "Revenue management estimates that a 20% increase in bag fees would reduce bag take-up by about 15%."
+    },
+    {
+      "topic": "Seat selection",
+      "detail": "10% of passengers pay for a seat, at an average US$20 → US$2 per passenger. Peers reach about 20% take-up by pricing seats dynamically by row, flight and time before departure."
+    },
+    {
+      "topic": "Fare bundles at peers",
+      "detail": "Peers sell 2–3 fare families, for example 'Value' (fare + bag + seat) and 'Max' (adds flexibility and a meal). Typically 25–30% of direct bookers choose a bundle."
+    },
+    {
+      "topic": "OTA booking flow",
+      "detail": "Most OTAs show only Swiftlet's base fare. Some let customers add bags at a mark-up, but none sell seats or meals. Swiftlet gets the passenger's e-mail or phone number for only 30% of OTA bookings, so most OTA passengers see their first ancillary offer at airport check-in, at airport prices."
+    },
+    {
+      "topic": "Contribution margins by product",
+      "detail": "Seats ~100% (no incremental cost); bundles 75% (includes bag handling); post-booking ancillaries sold to OTA passengers 80%; hotel and car commissions 100%; bags ~80%; meals ~40%."
+    },
+    {
+      "topic": "Hotel and car partnership today",
+      "detail": "A partner hotel platform pays about US$15 commission per booking. Today Swiftlet generates about 80,000 bookings a year (~1.3% of passengers), worth US$1.2M, or US$0.2 per passenger."
+    },
+    {
+      "topic": "Digital channels",
+      "detail": "35% of direct bookings are made in the app, which has 1.2M monthly active users. 45% of passengers use online check-in."
+    },
+    {
+      "topic": "Cost of initiatives",
+      "detail": "About US$8M one-off for IT and digital work (bundles, dynamic seat pricing, post-booking merchandising), plus about US$1M a year in OTA and NDC connectivity fees."
+    },
+    {
+      "topic": "Customer research",
+      "detail": "NPS is +20. The top complaints are 'unexpected extra costs at the airport' and 'can't choose a seat when booking through an OTA'."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Bucket 1 – Size the gap: decompose profit per passenger into fare, ancillary and cost; confirm fares won't recover; translate the target into +US$5 per passenger = +US$30M a year.",
+      "Bucket 2 – Ancillary revenue per passenger = exposure (which passengers see an offer, by channel and touchpoint) × take-up × price, for each product (bags, seats, bundles, F&B, insurance, partnerships); benchmark each against peers.",
+      "Bucket 3 – Profit impact of each lever: incremental contribution (margins differ by product), one-off investment, payback and time to implement.",
+      "Bucket 4 – Risks and enablers: customer experience and NPS, fare-transparency regulation, OTA relationships and distribution technology, cannibalization between bundles and à-la-carte sales, competitor reaction on fares."
+    ],
+    "keyHypotheses": [
+      "The gap to peers is in under-developed products (bundles, paid seats), not in bag fees, which are already at market level.",
+      "Many passengers never see an ancillary offer because they book through OTAs, so distribution and exposure, not price, are the root cause.",
+      "High-margin products with low cost to serve (seats, bundles) are worth more per dollar of revenue than meals or partner commissions."
+    ],
+    "redFlags": [
+      "Generic revenue/cost profitability framework that never breaks ancillary revenue into exposure × take-up × price",
+      "Jumping straight to 'raise bag fees' without checking the peer benchmark or elasticity",
+      "Treating ancillary revenue as profit and ignoring the different margins",
+      "No booking-channel dimension in the structure",
+      "Drifting into fare increases or cost cutting, which the client has ruled out"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this problem?",
+      "exhibitId": null,
+      "dataToGive": "If asked about the profit decline: profit per passenger fell from US$8 in 2023 to US$3 in 2025, mainly because average fares fell by US$6; the CEO does not expect fares to recover.",
+      "expectedAnswer": "A tailored structure that (1) sizes the target (+US$5 per passenger = +US$30M), (2) breaks ancillary revenue per passenger into exposure × take-up × price by product and by booking channel, benchmarked against peers, (3) converts revenue into contribution using product-specific margins, investment and timing, and (4) checks risks: customer experience, transparency rules, OTA relationships and cannibalization.",
+      "calculation": "Target uplift = (US$8 − US$3) × 6M passengers = US$30M of additional operating profit per year.",
+      "insight": "The goal is profit per passenger, so every ancillary idea has to be judged on incremental contribution, not revenue. Revenue per passenger has three drivers: exposure, conversion and price.",
+      "goodAnswerSignals": [
+        "Quantifies the target in dollars (US$30M) up front",
+        "Includes the booking channel or customer touchpoint as a driver of exposure",
+        "Distinguishes revenue from contribution margin by product",
+        "Mentions customer experience or NPS as a guardrail"
+      ],
+      "followUps": [
+        "Why not simply raise fares?",
+        "Which bucket would you look at first, and why?",
+        "What data would you ask the client for on day one?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "The client has pulled together this benchmark against other Asian LCCs. What does it tell you?",
+      "exhibitId": "ex1",
+      "dataToGive": null,
+      "expectedAnswer": "Swiftlet earns US$12 per passenger vs. a peer average of US$22, a US$10 gap. Bags are almost at parity (US$6 vs. US$7), so bag pricing is not the problem. The gap is concentrated in fare bundles (US$5; Swiftlet has none) and seat selection (US$2), which together make up US$7, or 70% of the gap. Insurance (US$0.7), hotel and car (US$0.8) and meals (US$0.5) are small.",
+      "calculation": "Gap = 22 − 12 = US$10 per passenger. Bundles 5 + seats 2 = US$7 → 70% of the gap. Bags 7 − 6 = US$1 → 10%. Insurance 0.7 + hotel/car 0.8 + meals 0.5 = US$2 → 20%. Closing the whole gap would be worth 10 × 6M = US$60M of revenue.",
+      "insight": "The CCO's instinct to raise bag fees targets the smallest gap. The opportunity is in products Swiftlet barely sells today: bundles and paid seats.",
+      "goodAnswerSignals": [
+        "Computes the US$10 gap and shows 70% of it sits in bundles and seats",
+        "Explicitly concludes that bag fees are not the lever",
+        "Asks whether the peer average is a fair benchmark (route mix, customer mix)"
+      ],
+      "followUps": [
+        "The CCO wants to raise bag fees by 20%. Revenue management expects bag take-up to fall by 15%. What is that worth? (Answer: 6 × 1.2 × 0.85 = US$6.12 → +US$0.12 per passenger ≈ US$0.7M revenue, ~US$0.6M contribution. Almost nothing, and it irritates customers.)",
+        "Is the peer average the right benchmark for Swiftlet?",
+        "Why do you think Swiftlet is so far behind on seats and bundles?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "exhibit",
+      "ask": "Let's understand why Swiftlet sells so few ancillaries. Here is a cut by booking channel. What do you take away?",
+      "exhibitId": "ex2",
+      "dataToGive": "If asked: Swiftlet gets contact details for only 30% of OTA bookings, so most OTA passengers first see an ancillary offer at airport check-in, at airport prices.",
+      "expectedAnswer": "Direct bookers already spend US$20, close to the peer average, so the products do sell when customers see them. OTA bookers are half of all passengers but spend only US$7, and only 25% buy anything. Swiftlet can contact only 30% of them, so most never see an offer before the airport. The root cause is exposure and distribution, not price or product appeal. Agents and tour groups are small (10% of passengers).",
+      "calculation": "Weighted average = 0.4 × 20 + 0.5 × 7 + 0.1 × 5 = 8 + 3.5 + 0.5 = US$12. If OTA passengers reached US$12 (+US$5, still well below direct because of self-selection): 3.0M × 5 = US$15M of revenue.",
+      "insight": "Half of Swiftlet's passengers are invisible to its merchandising. Reaching OTA bookers before the airport is a bigger lever than any price change.",
+      "goodAnswerSignals": [
+        "Spots that direct bookers already perform near peer level",
+        "Identifies missing contact details/exposure as the root cause",
+        "Recognizes self-selection: OTA passengers won't reach US$20"
+      ],
+      "followUps": [
+        "Isn't the direct channel just attracting passengers who like add-ons anyway?",
+        "How would you get OTA passengers' contact details?",
+        "Should Swiftlet pull its seats from OTAs to force everyone to book direct?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Management has four initiatives on the table. Please calculate the incremental operating profit of each. Do they get Swiftlet to its target?",
+      "exhibitId": "ex3",
+      "dataToGive": "If asked: one-off IT investment for all four is about US$8M, plus about US$1M a year in OTA/NDC connectivity fees.",
+      "expectedAnswer": "Bundles US$9M, OTA post-booking upsell US$12M, dynamic seat pricing US$9M, hotel and car partnership US$1.8M. Total US$31.8M ≈ US$5.3 per passenger, which takes profit to about US$8.3 per passenger and just clears the US$8 target (≈US$8.1 after connectivity fees). The OTA upsell is the biggest single lever (~40% of the uplift). The hotel and car partnership is the smallest (~6%). The US$8M one-off cost pays back in about a quarter, but the buffer above target is thin.",
+      "calculation": "1) Bundles: 2.4M direct passengers × 25% = 0.6M bundles × US$20 = US$12M revenue × 75% = US$9.0M. 2) OTA upsell: 3.0M × US$5 = US$15M × 80% = US$12.0M. 3) Seats: 6.0M × US$1.5 = US$9M × ~100% = US$9.0M. 4) Hotel/car: 6.0M × 2% = 120,000 bookings × US$15 = US$1.8M × 100% = US$1.8M. Total = US$31.8M ÷ 6M ≈ US$5.3 per passenger → US$3 + 5.3 ≈ US$8.3. Net of US$1M fees: US$30.8M ≈ US$5.1 → ≈US$8.1. Ancillary revenue rises by US$37.8M, from US$12 to ≈US$18.3 per passenger, still below the US$22 peer average. Payback on US$8M ≈ 8 ÷ 31.8 × 12 ≈ 3 months.",
+      "insight": "The portfolio just reaches the target. The OTA upsell matters most, and the CEO's favourite hotel and car partnership barely moves the needle. With so little buffer, execution risk on bundles and OTA upsell decides success.",
+      "goodAnswerSignals": [
+        "Applies margins to get contribution rather than stopping at revenue",
+        "Converts the total back to per-passenger profit and compares it with the target",
+        "Ranks initiatives and notices the thin buffer",
+        "Mentions one-off cost and payback"
+      ],
+      "followUps": [
+        "Finance thinks bundles will cannibalize more, so net revenue is only US$10 per bundle. What happens? (Bundles → US$4.5M; total US$27.3M ≈ US$4.55 per passenger → ≈US$7.55, missing the target.)",
+        "Which assumption are you least confident in, and how would you test it?",
+        "How would you sequence these four initiatives over three years?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "Let's focus on the biggest lever. How could Swiftlet raise ancillary spend among passengers who book through OTAs? And what other ancillary ideas would you explore?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Structured ideas. Capture the contact: make contact details mandatory in OTA API bookings, give an incentive (free seat-change alerts, faster online check-in), push app download. Sell after booking: manage-my-booking e-mails, app push messages, 72-hour pre-departure offers, online check-in upsell priced below airport prices. Distribute through OTAs: sell ancillaries via NDC/API with a revenue share for the OTA. Pricing architecture: make airport prices for bags higher than online prices, and offer family/group bundles. New ancillaries: seat or bag subscription pass, priority boarding, empty-seat-next-to-you or upgrade bidding, extra-legroom rows, duty-free pre-order, Japan rail passes, attraction tickets, eSIMs, airport transfers, travel insurance at booking, co-branded credit card.",
+      "calculation": null,
+      "insight": "Treat the booking as the start of the customer relationship, not the end: capture the contact, then sell at every touchpoint up to the gate. Partner-funded products (co-branded card, eSIM, rail passes) fit the Japan/Korea leisure mix.",
+      "goodAnswerSignals": [
+        "Organizes ideas by customer journey touchpoint or by lever (reach, conversion, price, new products)",
+        "Addresses why an OTA would cooperate (revenue share)",
+        "Includes at least one non-flight revenue stream (co-branded card, eSIM, rail pass)"
+      ],
+      "followUps": [
+        "Why would an OTA agree to share customer data with you?",
+        "Which idea would you pilot first, and how would you measure it?",
+        "Any revenue that doesn't depend on a flight booking at all?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The CEO worries that pushing ancillaries harder will make Swiftlet look like a 'hidden-fee' airline and damage the brand. How do you respond?",
+      "exhibitId": null,
+      "dataToGive": "If asked: NPS is +20; top complaints are 'unexpected extra costs at the airport' and 'can't choose a seat when booking through an OTA'.",
+      "expectedAnswer": "The concern is valid but manageable, and the plan actually addresses today's top complaints. Selling earlier and transparently (bundles show an all-in price; OTA passengers can choose seats before the airport) reduces surprises. Mandatory fees stay in the base fare, as required. Avoid punitive tactics beyond peer norms, and skip the bag-fee hike, which adds almost nothing and irritates customers. Use NPS and complaint rate as guardrail KPIs and A/B test before rolling out.",
+      "calculation": null,
+      "insight": "Done well, ancillaries improve the customer experience (choice and no surprises at the airport) as well as revenue. NPS should be the guardrail metric.",
+      "goodAnswerSignals": [
+        "Uses the customer-research data to turn the objection around",
+        "Proposes concrete guardrails (NPS, complaint rate, A/B tests)",
+        "Recommends against low-value, high-irritation moves like the bag-fee hike"
+      ],
+      "followUps": [
+        "Which KPIs would you put on the CEO's dashboard?",
+        "Is charging more for a bag at the airport than online a penalty?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The CEO has just walked in and wants your recommendation. What do you tell her?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: ancillaries can take Swiftlet to about US$8 per passenger, by fixing reach and product range rather than bag prices. Prioritize the OTA post-booking upsell, fare bundles on the direct channel and dynamic seat pricing, worth ~US$30M of contribution a year (~US$5 per passenger) for ~US$8M of one-off IT spend. Then give 2–3 supporting numbers, the main risks (thin buffer, OTA cooperation, brand) and next steps.",
+      "calculation": null,
+      "insight": "Lead with the number and the counter-intuitive point: the lever is distribution, not price.",
+      "goodAnswerSignals": [
+        "Answer-first with a quantified impact",
+        "Reasons are backed by the exhibits (benchmark gap, channel gap, initiative math)",
+        "Names risks and concrete next steps"
+      ],
+      "followUps": [
+        "What would you do in the first 90 days?",
+        "If you could only do one initiative, which one and why?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Ancillary revenue per passenger by category: Swiftlet Air vs. Asian LCC peer average, 2025",
+      "kind": "groupedBar",
+      "unit": "US$ per passenger",
+      "categories": [
+        "Checked baggage",
+        "Seat selection",
+        "Fare bundles",
+        "Meals & onboard sales",
+        "Insurance & travel services",
+        "Hotel & car commissions",
+        "Change fees & other"
+      ],
+      "series": [
+        {
+          "name": "Swiftlet Air",
+          "values": [
+            6,
+            2,
+            0,
+            2,
+            0.8,
+            0.2,
+            1
+          ]
+        },
+        {
+          "name": "Asian LCC peer average",
+          "values": [
+            7,
+            4,
+            5,
+            2.5,
+            1.5,
+            1,
+            1
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Swiftlet management accounts; peer annual reports; team analysis",
+      "note": "Peer average of five Asian LCCs. Bundle revenue = premium paid over the base fare; items inside bundles are not double-counted in other categories. Totals: Swiftlet US$12, peers US$22."
+    },
+    {
+      "id": "ex2",
+      "title": "Passengers and ancillary performance by booking channel, 2025",
+      "kind": "table",
+      "unit": "US$ per passenger; % of passengers",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Booking channel",
+          "Share of passengers",
+          "Ancillary revenue per passenger (US$)",
+          "Passengers buying ≥1 ancillary",
+          "Contact details captured"
+        ],
+        "rows": [
+          [
+            "Direct (website & app)",
+            "40%",
+            20,
+            "65%",
+            "100%"
+          ],
+          [
+            "Online travel agencies (OTAs)",
+            "50%",
+            7,
+            "25%",
+            "30%"
+          ],
+          [
+            "Travel agents & tour groups",
+            "10%",
+            5,
+            "15%",
+            "10%"
+          ],
+          [
+            "Total / weighted average",
+            "100%",
+            12,
+            "40%",
+            "56%"
+          ]
+        ]
+      },
+      "source": "Swiftlet booking and revenue-accounting data",
+      "note": "Ancillaries bought by OTA and agent passengers are mostly purchased at airport check-in."
+    },
+    {
+      "id": "ex3",
+      "title": "Ancillary initiatives under consideration: management estimates at steady state (per year)",
+      "kind": "table",
+      "unit": "US$, steady state per year",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Initiative",
+          "Passengers addressed",
+          "Key assumption",
+          "Contribution margin",
+          "Time to implement"
+        ],
+        "rows": [
+          [
+            "1. Fare bundles ('Value' and 'Max') on the direct channel",
+            "Direct bookers: 2.4M",
+            "25% buy a bundle; +US$20 net incremental revenue per bundle (after cannibalized à-la-carte sales)",
+            "75%",
+            "9 months"
+          ],
+          [
+            "2. Post-booking upsell to OTA passengers (contact capture, e-mail/app offers, OTA ancillary distribution)",
+            "OTA bookers: 3.0M",
+            "+US$5 ancillary revenue per OTA passenger",
+            "80%",
+            "12–18 months"
+          ],
+          [
+            "3. Dynamic seat pricing and seat-map redesign",
+            "All passengers: 6.0M",
+            "+US$1.5 per passenger",
+            "~100%",
+            "6 months"
+          ],
+          [
+            "4. Hotel and car partnership on website and app",
+            "All passengers: 6.0M",
+            "An additional 2% of passengers book; US$15 commission per booking",
+            "100%",
+            "6 months"
+          ]
+        ]
+      },
+      "source": "Swiftlet commercial team; vendor proposals",
+      "note": "Estimates assume flat passenger volume and fares."
+    }
+  ],
+  "recommendation": {
+    "answer": "Yes, ancillaries can take Swiftlet to about US$8 of operating profit per passenger, but the way to get there is fixing reach and product range, not raising bag prices. Prioritize a post-booking upsell to OTA passengers, fare bundles on the direct channel and dynamic seat pricing. Together they add roughly US$30M of contribution a year (~US$5 per passenger) for about US$8M of one-off IT spend.",
+    "reasons": [
+      "Bags are already near peer level (US$6 vs. US$7). Bundles and paid seats, which Swiftlet barely sells, account for 70% of the US$10 per-passenger gap to peers.",
+      "Half of passengers book through OTAs and spend only US$7 vs. US$20 for direct bookers, because Swiftlet can't reach them before the airport. A post-booking upsell is worth ~US$12M, the largest single lever.",
+      "The four initiatives add ~US$31.8M of contribution (bundles 9, OTA upsell 12, seats 9, hotel/car 1.8) and pay back the IT spend in about a quarter. A 20% bag-fee increase would add less than US$1M."
+    ],
+    "risks": [
+      "Thin buffer: if bundles cannibalize more (US$10 instead of US$20 net per bundle), profit reaches only ~US$7.5 per passenger.",
+      "OTAs may be slow to share customer data or may demand commission on ancillaries.",
+      "Brand and NPS damage if ancillaries feel like hidden fees; regulators watch fare transparency closely.",
+      "Competitors may match by spending their ancillary profit on lower fares, pushing fares down further."
+    ],
+    "nextSteps": [
+      "A/B test two bundle designs on three Japan leisure routes within 3 months.",
+      "Negotiate contact-data sharing and ancillary distribution (NDC/API, revenue share) with the top three OTAs.",
+      "Roll out dynamic seat pricing (6 months) and the hotel/car widget as quick wins.",
+      "Set up a dashboard: ancillary revenue and contribution per passenger by channel, take-up by product, with NPS and complaint rate as guardrails.",
+      "Scope a second wave of partner revenue: co-branded credit card, eSIMs, rail passes."
+    ]
+  },
+  "commonMistakes": [
+    "Recommending a bag-fee increase without checking the benchmark or elasticity (it adds only ~US$0.12 per passenger).",
+    "Adding up revenue uplifts and calling them profit, ignoring different margins (meals ~40% vs. seats ~100%).",
+    "Averaging across all passengers and missing that OTA bookers spend about a third of what direct bookers spend.",
+    "Assuming OTA passengers can reach the direct-channel level of US$20, ignoring self-selection.",
+    "Declaring the target met without accounting for one-off IT cost, ongoing fees and implementation timing.",
+    "Over-weighting hotel and car partnerships because they sound strategic; they are worth only ~US$1.8M."
+  ],
+  "interviewerNotes": [
+    "Run it in a friendly, interviewer-led McKinsey style and keep the candidate moving. Show Exhibit 1 right after the structure, Exhibit 2 when the candidate asks 'why', and Exhibit 3 for the math.",
+    "Challenge bag fees early with the elasticity data (+20% price, −15% take-up). Strong candidates see 1.2 × 0.85 = 1.02 straight away: only +2% bag revenue.",
+    "When the candidate reads the channel table, ask 'so what?'. Great candidates name exposure/distribution as the root cause and recognize that OTA passengers won't reach US$20 because of self-selection.",
+    "Curveball after the math: 'Finance thinks bundles will only net US$10 each because of cannibalization.' The plan drops to ~US$7.5 per passenger. Great candidates suggest additional levers (co-branded card, online vs. airport bag pricing, ancillaries for tour groups) instead of giving up.",
+    "What separates great from good: thinking in profit, not revenue; spotting the channel insight; and a synthesis that leads with the number (~US$30M ≈ US$5 per passenger)."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

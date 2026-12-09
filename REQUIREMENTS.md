@@ -1,0 +1,87 @@
+# 系統需求與功能規格
+
+## 執行環境需求
+
+| 項目 | 需求 |
+|---|---|
+| 作業系統 | Windows 10／11、macOS、Linux |
+| Node.js | 20.12 以上（使用 `process.loadEnvFile`）；建議 22 LTS 以上；已在 26.13 測試 |
+| npm | 隨 Node.js 安裝 |
+| 瀏覽器 | Chrome／Edge（完整支援，含語音）；Firefox／Safari（除語音輸入外皆可） |
+| 網路 | 呼叫 Claude API、載入 Google Fonts（離線時退回系統字型） |
+| Claude API | 選用。`ANTHROPIC_API_KEY`、`ANTHROPIC_AUTH_TOKEN` 或 `ant auth login` 登入皆可 |
+
+## 套件相依（package.json）
+
+| 套件 | 版本 | 用途 |
+|---|---|---|
+| `@anthropic-ai/sdk` | ^1.18.0 | 官方 Claude SDK（串流、結構化輸出、beta 功能） |
+| `express` | ^5.3.0 | 本機網站伺服器 |
+| `zod` | ^4.6.7 | 評分報告、案例產生、訓練評分的結構化輸出 schema |
+| `marked` | ^18.4.1 | Markdown 轉 HTML（方法論文章、面試官訊息） |
+| `dompurify` | ^3.5.1 | 清理 HTML，防止注入 |
+
+前端為原生 ES modules，不需要建置工具。
+
+## Claude API 使用方式
+
+| 用途 | 呼叫 | 預設思考深度（effort） |
+|---|---|---|
+| 面試官即時對話 | `client.beta.messages.stream`，系統提示詞與最後一則使用者訊息加 prompt caching | low |
+| 時間提醒 | mid-conversation `role: "system"` 訊息（不破壞快取） | — |
+| 評分報告 | 串流 + `output_config.format`（Zod JSON schema） | high |
+| AI 產生案例 | 串流 JSON 輸出（完整案例 schema 太大，無法用嚴格結構化輸出）＋案例驗證器，失敗時自動修正一次 | high |
+| 專項訓練評分 | 結構化輸出 | medium |
+| 練習模式提示 | 一般文字呼叫 | low |
+
+- 預設模型 `claude-opus-5-5`，可在設定改為 `claude-sonnet-5-5`、`claude-haiku-5-5`、`claude-fable-5-2`。
+- 思考為 adaptive（預設開啟，不送 `thinking` 參數），以 `output_config.effort` 控制深度。
+- 預設啟用伺服器端拒答備援：beta `server-side-fallback-2026-07-01` + `fallbacks: "default"`（Haiku 不適用，可在設定關閉）。
+- 對話歷史只附加、不修改；助理回覆的內容區塊（含 thinking）原樣保留。中途備援時依規則省略備援點之前的內部區塊。
+
+## 功能規格（已實作）
+
+### 面試
+- [x] 6 種形式：面試官主導、考生主導、書面案例＋簡報、團體案例、行為面試、非同步錄影面試
+- [x] 20 家公司風格（data/firms.json）：流程、案子風格、fit 指示、評分重點、面試官職稱、在台情況、語言
+- [x] 面試官人設（姓名、職稱、辦公室、個人背景）每場固定
+- [x] 練習／實戰模式、首輪／終輪、面試官風格（友善／中立／嚴格）、時長、fit 開關與時間
+- [x] 語言：中文、英文、中英混合
+- [x] 資訊紀律：被問到才給數據、不透露解答、提示階梯、挑戰與追問、終輪矛盾資訊
+- [x] 階段追蹤、圖表出示、思考／準備／閱讀計時、時間提醒、自動結束
+- [x] 筆記紙（自動儲存、展示給面試官）、圖表分頁、資料包、投影片編輯、計算機（數據型案例）
+- [x] 語音輸入（Web Speech API）與語音朗讀（多發言者不同音高）
+- [x] 練習模式教練提示
+- [x] 失敗時整輪回滾並把回答放回輸入框；開場失敗時可重新按「開始面試」
+- [x] 未完成的面試：開始後沒做完就離開 → 標記「未完成」、不計分；再次進入視為沒開始過、自動從頭重新開始（隨機案例會換新題）；離開面試室前跳出提醒；「結束面試」可選「結束並產生報告」或「先離開」（`POST /api/sessions/:id/restart`）
+- [x] 示範模式（無金鑰時的腳本面試官與示範報告）
+
+### 評分報告
+- [x] 總分、判定、各面向分數（依形式不同）、證據引用、改進建議
+- [x] 時間分配圖、階段評語、關鍵時刻對照、數學核對、示範解答、練習建議、面試官內部回饋表
+- [x] 逐字稿、筆記、投影片、案例完整解答、API 用量；列印／存 PDF；重新評分
+
+### 內容
+- [x] 14 個完整案例（獲利、市場進入、降本、PE、成長＋書面、成長、定價、營運、競爭回應、永續＋團體、數據分析、指標根因、公部門、市場估算）
+- [x] 案例格式規範與驗證器（docs/CASE_SCHEMA.md、scripts/validate-cases.mjs）
+- [x] AI 產生新案例（結構化輸出＋格式驗證＋自動修正）
+- [x] 專項訓練題庫：市場估算 15、架構 15、總結 8、行為題 30
+- [x] 方法論文章 10 篇
+- [x] 研究筆記 3 份（docs/research/）
+
+### 其他
+- [x] 紀錄頁：篩選（公司／形式／狀態）、每場「報告」與「對話」重看、AI 評分平均、通過率、分數趨勢圖、最強／最弱能力、各能力平均與進步幅度、面試官最常建議的練習、最近幾場的改進重點、訓練紀錄
+- [x] 設定頁：金鑰儲存／測試／移除、模型、各用途 effort、拒答備援、姓名、語音試聽
+- [x] 開源與安全：MIT 授權、SECURITY.md、強化的 .gitignore（金鑰、個人紀錄、設定、本機工具與私人開發紀錄不上傳）、.gitattributes；伺服器防護（只聽本機、拒絕非本機 Host 防 DNS rebinding、寫入必須同源且為 JSON、金鑰與設定只能從本機修改、移除 x-powered-by、HOST 對外時啟動警告）；`npm test` 自我檢查（語法、案例、內容、金鑰掃描）與 GitHub Actions CI（Node 20、22）
+- [x] 響應式版面（桌機三欄、平板與手機單欄＋筆記抽屜）、鍵盤焦點、減少動態效果
+- [x] 環境檢查（npm run check）
+- [x] 一鍵啟動：`Case Room.bat`（Windows，缺 Node.js 時以中文對話框詢問並用 winget 安裝）、`Case Room.command`（macOS，Homebrew 或官網）、`case-room.sh`（Linux）；`scripts/launcher.mjs` 負責安裝套件、自動更新、啟動並開啟瀏覽器、重複啟動時只開網頁、更新後自動重新啟動伺服器
+- [x] 自動更新：從 GitHub `jessecyc/case-room` 的 Latest release 下載 tarball，在記憶體中解壓並覆蓋程式檔，永不動到 `.env` 與 `data/` 中的個人資料；移除上一版有、新版沒有的程式檔；依賴變動時自動 `npm install`；git 安裝只提醒不修改；可在設定關閉（`scripts/updater.mjs`、`GET /api/update`、`POST /api/update/apply`）
+- [x] 首次設定精靈：四步驟引導取得並貼上自己的 Claude API 金鑰；儲存前先驗證，錯誤金鑰不會覆蓋可用的金鑰；額度不足等錯誤有明確說明
+- [x] 介面：統一的對話框（標題、關閉鈕、焦點鎖定、Esc 關閉）、取代所有瀏覽器原生 confirm、分類提示訊息、頁面載入狀態、更新提示列、頁尾（版本、作者 Jesse、說明、回報問題）
+
+## 尚未實作／可延伸
+- 真人 case partner 連線對練（目前所有「人」的角色都由 AI 擔任）
+- 真正的錄影（非同步錄影面試目前只保留語音轉文字）
+- Excel／SQL 資料集型的帶回家作業
+- 雲端同步或多使用者

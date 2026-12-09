@@ -1,0 +1,464 @@
+{
+  "id": "chip-packaging-capacity",
+  "version": 1,
+  "title": {
+    "zh": "AI 晶片先進封裝：產能瓶頸與擴產決策",
+    "en": "AI-Chip Advanced Packaging: Finding the Real Bottleneck"
+  },
+  "summary": {
+    "zh": "一家台灣封測廠的 2.5D 先進封裝產線無法滿足 AI 晶片客戶的需求，COO 提案斥資新台幣 6 億元購買 bonder，CEO 想要第二意見。",
+    "en": "A Taiwanese packaging house's 2.5D advanced-packaging line can't keep up with AI-chip demand; the COO wants NT$600M of new bonders and the CEO wants a second opinion."
+  },
+  "industry": "Semiconductors / Advanced Packaging",
+  "caseType": "operations",
+  "formats": [
+    "candidate_led",
+    "interviewer_led"
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 35,
+  "firmFit": [
+    "mckinsey",
+    "bcg",
+    "kearney",
+    "roland_berger",
+    "accenture",
+    "deloitte"
+  ],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Orchid Advanced Packaging, is a Taiwanese OSAT whose Kaohsiung plant runs a 2.5D advanced-packaging line for AI accelerator chips. Demand from its two largest AI-chip customers has exploded: they want 160,000 good packages per month by the end of 2027, but the line ships only about 128,000 today, and customers are already shifting volume to competitors. The COO believes the chip-on-wafer bonders are the bottleneck and has asked the board to approve NT$600 million for four new bonders with a 12-month lead time. The CEO wants a second opinion. How should Orchid close the capacity gap?",
+  "promptZh": "我們的客戶 Orchid Advanced Packaging（蘭花先進封裝）是一家台灣的封測廠（OSAT），高雄廠有一條專做 AI 加速器晶片的 2.5D 先進封裝產線。兩大 AI 晶片客戶的需求暴增，希望 2027 年底前每月能拿到 16 萬顆良品封裝，但這條線目前每月只出貨約 12.8 萬顆，客戶已經開始把部分訂單轉給競爭對手。COO 認為瓶頸在 chip-on-wafer 的 bonder，已經向董事會提案花新台幣 6 億元買四台新 bonder，交期 12 個月。CEO 想聽聽第二意見：Orchid 應該怎麼補上這個產能缺口？",
+  "objective": "Raise good output from ~128,000 to at least 160,000 packages per month by end-2027 with the least capital and the fastest time, while preparing for further growth in 2028.",
+  "clarifications": [
+    {
+      "topic": "Goal and success metric",
+      "answer": "Good (shippable) packages per month: 160,000 by Q4 2027, which equals 8,000 good wafer-equivalents. Capital efficiency and speed also matter, because customers are reallocating volume now."
+    },
+    {
+      "topic": "Process flow",
+      "answer": "Simplified five-step line: micro-bumping → chip-on-wafer (CoW) bonding → underfill & molding → singulation & substrate attach → final test & burn-in. Steps 1–3 process whole interposer wafers. After singulation, steps 4–5 handle individual packages. One interposer wafer yields 20 packages."
+    },
+    {
+      "topic": "Product mix",
+      "answer": "A single product family: a large-interposer AI accelerator package with HBM, which ramped about 9 months ago. The mix is stable."
+    },
+    {
+      "topic": "Customers and business model",
+      "answer": "Two AI-chip designers account for 90% of the line's volume. They consign their own GPU and HBM dies; Orchid charges a packaging fee per good package."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "The board decides on the COO's capex request next month. Demand ramps through 2027 and keeps growing in 2028 (Exhibit 3)."
+    },
+    {
+      "topic": "Constraints",
+      "answer": "The clean room has space for about 25% more tools without a new building. Lead times: bonders 12 months, substrate-attach tools 6 months, testers 4 months."
+    },
+    {
+      "topic": "Competitors",
+      "answer": "Two larger Taiwanese packaging houses and one Korean player. All are capacity-constrained, but they run substrate attach at about 90% uptime and 90% yield."
+    },
+    {
+      "topic": "Outsourcing option",
+      "answer": "A partner OSAT nearby could take over substrate attach and test (steps 4–5) for up to 1,000 wafer-equivalents per month, after a 3-month customer qualification."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Current production",
+      "detail": "Last month: 8,000 wafer starts and 6,400 good wafer-equivalents shipped (= 128,000 good packages)."
+    },
+    {
+      "topic": "Economics",
+      "detail": "Average packaging fee is NT$12,500 per good package (NT$250,000 per good wafer-equivalent). Finance's planning convention: NT$100,000 of contribution per additional good wafer-equivalent shipped."
+    },
+    {
+      "topic": "COO's bonder plan",
+      "detail": "Four thermocompression (TCB) bonders at NT$150M each = NT$600M, 12-month lead time. Each adds about 450 wafers per month of bonding capacity."
+    },
+    {
+      "topic": "Substrate-attach downtime",
+      "detail": "Substrate-attach downtime is dominated by warpage-related jams: the large substrates warp during reflow and jam carriers and handlers (Exhibit 2)."
+    },
+    {
+      "topic": "Uptime program",
+      "detail": "Engineering proposal to raise attach uptime from 80% to 90% with redesigned carriers for warped substrates, auto-recovery software, predictive maintenance and extra technicians: NT$60M one-off, 3 months."
+    },
+    {
+      "topic": "Yield program",
+      "detail": "Program to lift attach yield from 80% to 90%: tighter warpage specs with the two substrate suppliers, reflow-profile optimization and in-line warpage metrology. NT$40M one-off, 6 months."
+    },
+    {
+      "topic": "Outsourcing cost",
+      "detail": "The partner OSAT charges NT$40,000 per wafer-equivalent more than Orchid's internal variable cost for steps 4–5. Its yield is similar (~80%)."
+    },
+    {
+      "topic": "Customer pressure",
+      "detail": "Customer B has said it will move 20% of its volume to a competitor unless yield reaches 90% by Q3 2027. Every package scrapped at substrate attach destroys the customer's consigned GPU and HBM dies."
+    },
+    {
+      "topic": "2028 outlook",
+      "detail": "Customers forecast 200,000 good packages per month by Q4 2028 (Exhibit 3)."
+    },
+    {
+      "topic": "Nominal tool rates",
+      "detail": "At 100% uptime a bonder can process 500 wafers per month and a substrate-attach tool 12,500 packages per month. Exhibit 1 shows capacity at current uptime."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Bucket 1 – Size the gap: demand vs. good output over time (2027 target and 2028 outlook), in a common unit (packages or wafer-equivalents).",
+      "Bucket 2 – Find the true bottleneck: capacity per step = tools × rate × uptime, converted into one unit and adjusted for yield losses between steps; check against actual output.",
+      "Bucket 3 – Levers at the bottleneck: exploit (uptime/OEE, changeovers, yield, quality gate before the bottleneck), elevate (capex), offload (outsourcing). Evaluate output gain, cost, payback, lead time, risk.",
+      "Bucket 4 – Look ahead: what becomes the next bottleneck, balanced capacity plan for 2028, customer commitments."
+    ],
+    "keyHypotheses": [
+      "The bottleneck may not be the most expensive or most talked-about tool; once units and yield are normalized, another step may bind.",
+      "Lost time and yield loss at the bottleneck cost the whole plant's output, so cheap operational fixes may beat capex.",
+      "Capacity must be added in balanced sets; adding a non-bottleneck tool only moves the queue."
+    ],
+    "redFlags": [
+      "Accepting the COO's diagnosis and only comparing capex vs. outsourcing",
+      "Comparing capacities in different units (wafers vs. packages)",
+      "Ignoring uptime and yield",
+      "Generic 'revenue vs. cost' framework for an operations problem"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this problem?",
+      "exhibitId": null,
+      "dataToGive": "If asked: last month the line started 8,000 wafers and shipped 6,400 good wafer-equivalents (128,000 packages). One interposer wafer = 20 packages.",
+      "expectedAnswer": "Size the gap in a common unit; map the process and find the true bottleneck (tools × rate × uptime, in one unit, adjusted for yield); identify levers at the bottleneck (uptime, yield, changeovers, capex, outsourcing) and compare them on output, cost, payback, time and risk; then check the next bottleneck and the 2028 plan.",
+      "calculation": "Gap = 160,000 − 128,000 = 32,000 good packages per month = 1,600 good wafer-equivalents (+25%).",
+      "insight": "Before spending on any tool, verify where the constraint actually is. The COO's diagnosis is a hypothesis, not a fact.",
+      "goodAnswerSignals": [
+        "Treats the bonder bottleneck as a hypothesis to test",
+        "Mentions uptime, yield and unit consistency",
+        "Includes the next bottleneck or 2028 demand"
+      ],
+      "followUps": [
+        "What data would you ask the plant manager for first?",
+        "How would you confirm a bottleneck on the shop floor?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is the line data by process step. Where is the bottleneck, and what is the maximum good output today?",
+      "exhibitId": "ex1",
+      "dataToGive": "If the candidate doesn't notice the units: 'Steps 1–3 are measured in wafers, steps 4–5 in packages; one wafer yields 20 packages.'",
+      "expectedAnswer": "Converted to wafers: bumping 12,000, bonding 9,000, molding 10,000, substrate attach 160,000 packages = 8,000 wafers, test 180,000 packages = 9,000 wafers of input. Only 80% of attach output reaches test, so test could support 11,250 starts. The binding step is substrate attach at 8,000 starts, giving 6,400 good wafers = 128,000 packages, which matches actual output. Bonding has 1,000 wafers of spare capacity, so four new bonders would add zero output.",
+      "calculation": "Bumping 6 × 2,000 = 12,000 wafers. Bonding 20 × 450 = 9,000 wafers. Molding 5 × 2,000 = 10,000 wafers. Attach 16 × 10,000 = 160,000 packages ÷ 20 = 8,000 wafers. Test 60 × 3,000 = 180,000 packages ÷ 20 = 9,000 wafers of test input; test input = starts × 80% → supports 9,000 ÷ 0.8 = 11,250 starts. Max starts = 8,000 (substrate attach) → good output = 8,000 × 80% = 6,400 wafers = 128,000 packages.",
+      "insight": "The bottleneck is substrate attach, not bonding. Bonders have spare capacity, so buying more adds nothing.",
+      "goodAnswerSignals": [
+        "Converts packages to wafers before comparing",
+        "Applies yield to downstream load and realizes test is not binding",
+        "Reconciles the computed maximum with actual output (6,400 good wafers)"
+      ],
+      "followUps": [
+        "Why might the COO have concluded that bonding was the bottleneck?",
+        "If we installed the four bonders tomorrow, what would output be? (Still 128,000 packages.)",
+        "Where would you expect to see WIP piling up on the shop floor?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "exhibit",
+      "ask": "Let's dig into substrate attach. Here is how tool time is used. What do you see?",
+      "exhibitId": "ex2",
+      "dataToGive": "If asked: at 100% uptime an attach tool can process 12,500 packages per month.",
+      "expectedAnswer": "Substrate attach is never idle (fully loaded) but loses 20% of its time, mainly to warpage-related jams (12% vs. 3% at peers). Changeovers are 5% vs. 4%. Matching peer uptime (90%) raises attach capacity to 180,000 packages = 9,000 wafers: +1,000 starts, +800 good wafers at 80% yield. The bonders' 10% idle time confirms they are starved or blocked, not constraining. After the fix, bonding (9,000) and attach (9,000) limit the line together.",
+      "calculation": "Per-tool capacity at 90% uptime = 12,500 × 90% = 11,250 packages; × 16 = 180,000 packages = 9,000 wafers. Starts rise from 8,000 to 9,000 (now also bonding's limit). Good output = 9,000 × 80% = 7,200 wafers = 144,000 packages (+16,000).",
+      "insight": "An hour lost at the bottleneck is an hour lost for the whole plant. Closing the jam gap to peer levels unlocks +12.5% output without a single new tool.",
+      "goodAnswerSignals": [
+        "Reads idle time on bonders as evidence they are not the constraint",
+        "Quantifies the uptime gain in wafers and packages",
+        "Spots that bonding becomes a co-bottleneck after the fix"
+      ],
+      "followUps": [
+        "Is 90% uptime realistic? How would you validate it?",
+        "What else, besides jams, would you attack at this step?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Let's compare the options. What is the output impact and payback of (a) the COO's bonder plan, (b) the attach uptime and yield programs, and (c) outsourcing steps 4–5 to the partner OSAT?",
+      "exhibitId": null,
+      "dataToGive": "Bonders: 4 tools, NT$600M, 12-month lead time. Uptime program: NT$60M, 3 months (attach uptime 80% → 90%). Yield program: NT$40M, 6 months (attach yield 80% → 90%). Outsourcing: up to 1,000 wafer-equivalents per month, NT$40,000 premium per wafer over internal cost, 3-month qualification, ~80% yield. Contribution: NT$100,000 per additional good wafer-equivalent.",
+      "expectedAnswer": "(a) Bonders: zero extra output, because attach still binds, so there is no payback. (b) Uptime: +800 good wafers per month, NT$80M per month, payback ~3 weeks. Yield (after the uptime fix): +900 good wafers, NT$90M per month, payback ~2 weeks. Together, NT$100M takes output to 8,100 good wafers = 162,000 packages, above the 160,000 target, for +NT$170M per month (~NT$2B a year). Molding and test still have headroom. (c) Outsourcing: +800 good wafers but only +NT$40M per month net, and only after 3 months of qualification, the same timing as the uptime fix. It is a hedge, not the answer.",
+      "calculation": "(a) Line limited by attach at 8,000 starts → +0 good wafers. (b1) Starts 8,000 → 9,000; good 6,400 → 7,200 (+800) → +800 × NT$100,000 = NT$80M/month; payback 60 ÷ 80 = 0.75 month. (b2) At 9,000 starts, yield 80% → 90%: good 7,200 → 8,100 (+900) → NT$90M/month; payback 40 ÷ 90 ≈ 0.45 month. Combined: NT$100M → +1,700 good wafers → 8,100 × 20 = 162,000 packages ≥ 160,000; +NT$170M/month ≈ NT$2.0B/year. Checks: molding 10,000 ≥ 9,000 starts; test 162,000 ≤ 180,000 packages. (c) Outsource 1,000 wafers of steps 4–5 → starts 9,000 (bonding limit) → +800 good → 800 × 100,000 − 1,000 × 40,000 = NT$40M/month, no capex, from month 3.",
+      "insight": "About NT$100M of debottlenecking delivers the full 2027 target with payback in weeks; NT$600M of bonders would add nothing. Yield is worth even more than the planning convention suggests, because it raises output at the bottleneck and stops destroying customers' dies.",
+      "goodAnswerSignals": [
+        "States clearly that the bonders add zero output",
+        "Sequences uptime then yield and recomputes the bottleneck after each step",
+        "Checks that molding and test can absorb the higher volume",
+        "Frames outsourcing as insurance or a bridge"
+      ],
+      "followUps": [
+        "What if the uptime program only reaches 85%? (Attach = 16 × 12,500 × 85% = 170,000 packages = 8,500 wafers; at 90% yield → 7,650 good wafers = 153,000 packages, about 7,000 short, so keep outsourcing as a bridge.)",
+        "Is NT$100,000 per wafer the right value for yield gains? (Yield gains need no extra starts or materials and avoid destroying consigned dies, so they are worth more.)",
+        "Does the order of the two programs matter?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "Engineering says the uptime and yield targets are ambitious. What specific actions would you take at substrate attach over the next six months?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Uptime: a Pareto analysis of jam root causes; carriers and boats redesigned for warped substrates; incoming warpage screening; auto-recovery and assist software; predictive maintenance; quicker changeovers (SMED: 5% → 4%) and campaign scheduling; planned maintenance during low-load windows; dedicated technicians on every shift; a WIP buffer in front of attach so it never starves; running through breaks and shift changes. Yield: supplier warpage specs with SPC; substrate pre-bake; reflow-profile DOE; in-line warpage metrology; an inspection gate before attach so bad units never use bottleneck time; equipment-vendor applications engineers; copying peer practices; joint engineering with customers on substrate design. Governance: a tiger team with daily OEE/yield reviews.",
+      "calculation": null,
+      "insight": "Theory of constraints: first exploit and protect the bottleneck (never idle, never processing bad units), then elevate it with capex.",
+      "goodAnswerSignals": [
+        "Separates uptime levers from yield levers",
+        "Puts the quality gate before the bottleneck",
+        "Includes supplier (substrate) and governance actions"
+      ],
+      "followUps": [
+        "Where would you put an extra inspection step, before or after substrate attach? Why?",
+        "How would you staff and govern the program?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The COO pushes back: 'AI demand will reach 200,000 packages by the end of 2028, and bonders take 12 months to arrive. If we don't order now, we lose 2028.' Is he right?",
+      "exhibitId": "ex3",
+      "dataToGive": "Clean-room space allows about 25% more tools. Lead times: bonders 12 months, attach tools 6 months, testers 4 months.",
+      "expectedAnswer": "He's right about timing, wrong about scope. After the 2027 fixes, bonding and attach are co-bottlenecks at 9,000 starts. 2028 demand of 200,000 packages = 10,000 good wafers ≈ 11,100 starts at 90% yield. Every step except bumping must grow by 10–25%: about 5 more bonders, 4 more attach tools, 1 molding tool and 7 testers, all within the clean room's 25% headroom. So order the bonders now (12-month lead time), but as part of a balanced, phased plan in which attach tools are ordered ~6 months later, testers later still, and investment is linked to customer commitments (prepayments or take-or-pay). Bought alone, bonders would just move WIP to the next queue.",
+      "calculation": "200,000 ÷ 20 = 10,000 good wafers ÷ 90% ≈ 11,100 starts. Bonding: 11,100 ÷ 450 ≈ 25 tools (+5). Attach: 11,100 × 20 = 222,000 packages ÷ 11,250 ≈ 20 tools (+4). Molding: 11,100 ÷ 2,000 ≈ 6 tools (+1). Test: 200,000 ÷ 3,000 ≈ 67 testers (+7). Bumping: 12,000 ≥ 11,100, OK.",
+      "insight": "Bonders are the right purchase for 2028, not 2027, and only as part of a balanced set of tools.",
+      "goodAnswerSignals": [
+        "Agrees with the lead-time logic instead of simply saying 'no capex'",
+        "Quantifies the balanced 2028 tool set",
+        "Links capex to customer commitments"
+      ],
+      "followUps": [
+        "How would you protect Orchid if AI demand turns out lower in 2028?",
+        "Would you ask customers to co-fund the expansion?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The CEO is about to walk into the board meeting. What is your recommendation?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: don't approve the NT$600M bonder order as the 2027 fix, because substrate attach, not bonding, is the bottleneck. Spend ~NT$100M on attach uptime and yield to lift output from 128,000 to ~162,000 packages a month within 6 months, keep the partner OSAT qualified as a backup, and order a balanced 2028 tool set now. Then the supporting numbers, the risks and the next steps.",
+      "calculation": null,
+      "insight": "Lead with the reframing (wrong bottleneck) and the cost comparison (NT$100M for +34,000 packages vs. NT$600M for zero).",
+      "goodAnswerSignals": [
+        "Answer-first and quantified",
+        "Covers both 2027 and 2028",
+        "Names the critical-path risk (yield deadline from Customer B)"
+      ],
+      "followUps": [
+        "What will you tell the COO?",
+        "What would you report to the board in 3 months to show progress?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "2.5D packaging line: tools, capacity and yield by process step, Q3 2026",
+      "kind": "table",
+      "unit": "per month, at current uptime",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": [
+          "Process step",
+          "Unit processed",
+          "Tools installed",
+          "Capacity per tool per month (at current uptime)",
+          "Uptime",
+          "Step yield"
+        ],
+        "rows": [
+          [
+            "1. Micro-bumping",
+            "Wafers",
+            6,
+            "2,000",
+            "90%",
+            "~100%"
+          ],
+          [
+            "2. Chip-on-wafer bonding (TCB)",
+            "Wafers",
+            20,
+            "450",
+            "90%",
+            "~100%"
+          ],
+          [
+            "3. Underfill & molding",
+            "Wafers",
+            5,
+            "2,000",
+            "85%",
+            "~100%"
+          ],
+          [
+            "4. Singulation & substrate attach",
+            "Packages",
+            16,
+            "10,000",
+            "80%",
+            "80%"
+          ],
+          [
+            "5. Final test & burn-in",
+            "Packages",
+            60,
+            "3,000",
+            "90%",
+            "~100%"
+          ]
+        ]
+      },
+      "source": "Orchid manufacturing execution system (MES), Q3 2026",
+      "note": "1 interposer wafer = 20 packages. Step yield = share of units passing the step's inspection; units failing at step 4 are scrapped together with the customer's consigned dies. '~100%' = losses below 0.5%."
+    },
+    {
+      "id": "ex2",
+      "title": "Use of calendar time: CoW bonding vs. substrate attach, Q3 2026",
+      "kind": "stackedBar",
+      "unit": "% of calendar hours",
+      "categories": [
+        "CoW bonding (Orchid)",
+        "Substrate attach (Orchid)",
+        "Substrate attach (peer best practice)"
+      ],
+      "series": [
+        {
+          "name": "Productive",
+          "values": [
+            80,
+            80,
+            90
+          ]
+        },
+        {
+          "name": "Idle (starved or blocked)",
+          "values": [
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Warpage-related jams & assists",
+          "values": [
+            0,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "Changeovers",
+          "values": [
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "name": "Planned maintenance",
+          "values": [
+            6,
+            3,
+            3
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Orchid MES data; equipment vendor benchmark",
+      "note": "Uptime = 100% minus jams, changeovers and planned maintenance."
+    },
+    {
+      "id": "ex3",
+      "title": "Customer demand forecast vs. current good output, 2.5D packages",
+      "kind": "line",
+      "unit": "thousand good packages per month",
+      "categories": [
+        "Q4 2026",
+        "Q2 2027",
+        "Q4 2027",
+        "Q2 2028",
+        "Q4 2028"
+      ],
+      "series": [
+        {
+          "name": "Customer demand",
+          "values": [
+            140,
+            150,
+            160,
+            180,
+            200
+          ]
+        },
+        {
+          "name": "Current good output",
+          "values": [
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Customer forecasts; Orchid production data",
+      "note": null
+    }
+  ],
+  "recommendation": {
+    "answer": "Don't approve the NT$600M bonder order as the fix for 2027: substrate attach, not bonding, is the bottleneck. Spend about NT$100M on an attach uptime and yield program to lift good output from 128,000 to ~162,000 packages a month within 6 months, keep the partner OSAT qualified as a backup, and place a balanced 2028 capacity order (bonders plus attach, molding and test) now.",
+    "reasons": [
+      "Once units and yield are normalized, substrate attach caps the line at 8,000 wafer starts (6,400 good wafers = 128,000 packages). Bonders have 1,000 wafers of spare capacity and sit idle 10% of the time, so four new bonders would add zero output.",
+      "Bringing attach uptime (80% → 90%) and yield (80% → 90%) to peer levels adds 1,700 good wafers (+34,000 packages) a month for NT$100M: +NT$170M of contribution per month, paying back in weeks.",
+      "2028 demand (200,000 packages) needs ~11,100 starts, so every step except bumping must grow by 10–25%. Bonders, with their 12-month lead time, should be ordered now, but as part of a balanced, phased set."
+    ],
+    "risks": [
+      "Uptime and yield gains may be slower or smaller; at 85% uptime output is only ~153,000 packages. Keep the outsourcing qualification running as a bridge.",
+      "Customer B's 90% yield deadline (Q3 2027) puts the yield program on the critical path.",
+      "After the fix, bonding and attach are co-bottlenecks, so downtime on either hits output directly.",
+      "The substrate suppliers' cooperation on warpage specs, and liability for consigned dies."
+    ],
+    "nextSteps": [
+      "Launch a substrate-attach tiger team with daily OEE and yield tracking; add a WIP buffer and a quality gate in front of attach.",
+      "Start partner-OSAT qualification now as insurance (3 months).",
+      "Rewrite the board paper: approve NT$100M of debottlenecking now and replace the four-bonder request with a balanced 2028 plan (~5 bonders, ~4 attach tools, 1 molding tool, ~7 testers) phased by lead time and backed by customer commitments.",
+      "Share the yield roadmap with Customer B to protect volume."
+    ]
+  },
+  "commonMistakes": [
+    "Comparing capacities without converting packages to wafers, so 160,000 packages looks like the biggest number.",
+    "Taking tools × rate at face value and ignoring uptime and yield.",
+    "Accepting the COO's framing and evaluating only bonder capex vs. outsourcing.",
+    "Forgetting that yield loss reduces the load on downstream steps, so test is not a bottleneck.",
+    "Calculating payback on revenue instead of contribution.",
+    "Stopping at 2027 without asking what the next bottleneck will be."
+  ],
+  "interviewerNotes": [
+    "Final-round difficulty: let the candidate struggle a little with Exhibit 1. If they compare raw numbers, ask 'Are these all in the same unit?'",
+    "Sanity check: the candidate's computed maximum should match last month's actual output (8,000 starts, 6,400 good wafers). If it does, they have found the bottleneck.",
+    "Curveball after the math: 'Customer B will move 20% of its volume unless yield hits 90% by Q3 2027.' The yield program becomes critical path; great candidates re-sequence and add resources there.",
+    "Push hard on the COO's 2028 argument. A great candidate doesn't just say 'no bonders'; they say 'not now, and not alone' and quantify the balanced tool set.",
+    "Great vs. good: great candidates use theory-of-constraints logic naturally (exploit, subordinate, elevate), check the next bottleneck, and value yield above the planning convention because scrap destroys consigned dies."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

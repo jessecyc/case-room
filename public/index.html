@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case Room：用 AI 面試官練習顧問與策略職的 case interview。" />
+  <meta name="author" content="Jesse" />
+  <title>Case Room 個案面試練習室</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2316233F'/><path d='M8 9h16M8 15h10M8 21h13' stroke='%23FBE77A' stroke-width='3' stroke-linecap='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <a class="skip" href="#app">跳到主要內容</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Case Room 首頁">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Case Room</span>
+      <span class="brand-sub">個案面試練習室</span>
+    </a>
+    <nav class="mainnav" aria-label="主選單">
+      <a href="#/new" data-nav="new">開始面試</a>
+      <a href="#/library" data-nav="library">題庫</a>
+      <a href="#/drills" data-nav="drills">專項訓練</a>
+      <a href="#/playbook" data-nav="playbook">方法論</a>
+      <a href="#/history" data-nav="history">紀錄</a>
+      <a href="#/settings" data-nav="settings">設定</a>
+    </nav>
+    <a class="api-pill" id="api-pill" href="#/settings" title="Claude API 連線狀態">檢查連線中…</a>
+  </header>
+  <div id="app-banner" class="app-banner" role="region" aria-label="更新通知" hidden></div>
+  <main id="app" tabindex="-1"></main>
+  <footer id="footer" class="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

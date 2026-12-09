@@ -1,0 +1,392 @@
+{
+  "id": "escooter-sea-entry",
+  "version": 1,
+  "title": {
+    "zh": "隼動電動車：要不要進軍越南？",
+    "en": "Kestrel Mobility: Should a Taiwanese E-Scooter Maker Enter Vietnam?"
+  },
+  "summary": {
+    "zh": "一家擁有自建換電網路的台灣電動機車製造商，因國內市場飽和而考慮進入越南，需要評估市場、競爭、換電站經濟效益與進入模式。",
+    "en": "A Taiwanese electric-scooter maker with its own battery-swap network faces a saturated home market and is weighing entry into Vietnam, including market size, competition, swap-network economics and entry mode."
+  },
+  "industry": "Automotive / Mobility",
+  "caseType": "market_entry",
+  "formats": ["candidate_led", "interviewer_led"],
+  "difficulty": 3,
+  "estimatedMinutes": 35,
+  "firmFit": ["mckinsey", "bcg", "bain", "roland_berger", "lek", "strategyand"],
+  "region": "Southeast Asia",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Kestrel Mobility, is a Taiwanese electric-scooter maker that sells around 50,000 scooters a year and runs its own battery-swapping network of 1,200 stations across Taiwan. With Taiwan's scooter market saturated and electric adoption stalling after subsidy cuts, the CEO is looking abroad. Vietnam is top of the list: around 3 million two-wheelers are sold there every year, and both Hanoi and Ho Chi Minh City have announced plans to restrict gasoline motorbikes in their central districts. Should Kestrel enter Vietnam, and if so, how?",
+  "promptZh": "我們的客戶「隼動電動車」（Kestrel Mobility）是台灣一家電動機車製造商，每年在台灣賣出大約 5 萬台電動機車，並自建了全台 1,200 座換電站（battery swap）網路。由於台灣機車市場已經飽和，加上補助退坡後電動化進展停滯，CEO 開始把目光轉向海外。越南是首選：越南每年大約賣出 300 萬台機車，而且河內和胡志明市都已宣布，未來會逐步限制燃油機車進入市中心。請問：隼動應該進入越南嗎？如果要進入，該怎麼做？",
+  "objective": "Decide whether Kestrel should enter Vietnam and, if so, in which city and customer segment and through which entry mode, so that the Vietnam business reaches operating breakeven within three years of launch on an investment of no more than US$15M.",
+  "clarifications": [
+    {
+      "topic": "Goal / success metric",
+      "answer": "The board wants a second home market. The Vietnam business must reach operating breakeven (excluding one-off launch costs) within three years of launch, with total investment over the first three years capped at US$15M."
+    },
+    {
+      "topic": "Geography and alternatives",
+      "answer": "The CEO wants a view on Vietnam first; Indonesia is the fallback option. Within Vietnam, Kestrel would launch in one city first — the team is open to Ho Chi Minh City (HCMC) or Hanoi."
+    },
+    {
+      "topic": "Business model",
+      "answer": "Same as in Taiwan: Kestrel sells the scooter without a battery, and riders pay per battery swap at Kestrel stations. Kestrel owns the swap network; batteries are financed through a leasing partner, and the lease cost is charged per swap. In Taiwan, about 40% of Kestrel's gross profit comes from swap fees."
+    },
+    {
+      "topic": "Product",
+      "answer": "A mid-range e-scooter comparable to a 110–125cc gasoline scooter (top speed ~70 km/h). One swap replaces a pair of batteries and gives about 50 km of range; a swap takes under a minute."
+    },
+    {
+      "topic": "Constraints",
+      "answer": "No budget to build a factory abroad. Kestrel wants to keep its battery and swap-station technology (its core IP) in-house. The international team is small (about 15 people)."
+    },
+    {
+      "topic": "Regulation",
+      "answer": "Fully built two-wheelers imported from Taiwan face high import duties (roughly 60–70%); locally assembled bikes from imported kits (CKD) face much lower duties. EVs get registration-fee exemptions. HCMC and Hanoi plan to phase gasoline motorbikes out of central districts between 2026 and 2030, but timelines have slipped before."
+    },
+    {
+      "topic": "Competition (if asked before Exhibit 2)",
+      "answer": "Japanese incumbents dominate gasoline motorbikes (~80% of the total market) but have few EV models. Electric two-wheelers are led by a local conglomerate-backed EV brand with its own charging network and aggressive financing, followed by Chinese low-cost brands."
+    },
+    {
+      "topic": "Timeline",
+      "answer": "The CEO wants to launch within about 12 months and to present a go/no-go and entry plan to the board next quarter."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Vietnam two-wheeler market",
+      "detail": "About 3.0M two-wheelers sold per year, roughly flat. Electric share 10% in 2025 (300k units), forecast 30% by 2030 (900k units). About 70M registered motorbikes nationwide, about 8M in HCMC."
+    },
+    {
+      "topic": "HCMC commercial riders",
+      "detail": "HCMC has about 200,000 full-time ride-hailing and delivery riders (roughly 3% of ~6.5M working-age residents). They ride about 40,000 km a year (~110 km a day) and replace their bikes every 2–3 years. Downtime is lost income for them."
+    },
+    {
+      "topic": "Private commuters",
+      "detail": "A typical private commuter in HCMC rides about 10,000 km a year. Around 80% of HCMC households live in alley houses or apartments without a private charging point."
+    },
+    {
+      "topic": "Gasoline running cost",
+      "detail": "Fuel about US$0.85 per liter; a 110cc scooter uses about 2 L per 100 km → ~US$0.017/km, plus ~US$0.008/km for oil and engine maintenance → ~US$0.025/km in total."
+    },
+    {
+      "topic": "Kestrel running cost and pricing",
+      "detail": "Swap price US$0.75 per swap (~50 km) → US$0.015/km; electric powertrain maintenance is negligible. Scooter retail price US$1,500 if locally assembled (20% gross margin, US$300 a unit) or ~US$2,000 if imported fully built. A comparable gasoline scooter costs about US$1,200."
+    },
+    {
+      "topic": "Swap station costs",
+      "detail": "Cabinet and installation US$15,000 per station, 5-year life (US$3,000 a year). Site rent US$1,200 a year. Maintenance and operations US$1,200 a year. Variable cost per swap: electricity US$0.12, battery lease US$0.18. Capacity about 250 swaps per day."
+    },
+    {
+      "topic": "Network coverage",
+      "detail": "To keep a station within ~1 km of riders, Kestrel needs about 300 stations to cover HCMC's core urban districts (Hanoi's core would need about 250)."
+    },
+    {
+      "topic": "Country overhead",
+      "detail": "Local team, marketing and service centers: about US$90k a month, i.e. US$1.08M a year."
+    },
+    {
+      "topic": "Platform partnership offer",
+      "detail": "A leading ride-hailing and delivery platform in Vietnam has offered a fleet partnership: it would finance scooters for its riders through weekly installments and guarantee 5,000 riders in Year 1, in exchange for a rider discount to be negotiated."
+    },
+    {
+      "topic": "Site partner offer",
+      "detail": "A national fuel-retail and convenience chain with ~150 forecourts in HCMC offered to host swap stations in exchange for 10% of swap revenue instead of fixed rent."
+    },
+    {
+      "topic": "Taiwan baseline",
+      "detail": "Taiwan scooter sales ~700k a year; electric share stuck around 10% after subsidy cuts. Kestrel: ~50,000 scooters a year, 1,200 stations, ~300,000 swap riders."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Market attractiveness: size and growth of electric two-wheelers in Vietnam, policy drivers, segments (commuters vs commercial riders vs fleets), city choice",
+      "Ability to win: competitors and their positions, Kestrel's value proposition vs gasoline (total cost of ownership, no home charging needed), price after duties",
+      "Economics: scooter margin plus swap-network economics (contribution per swap, station breakeven, network fixed costs) → time to breakeven vs the 3-year target and US$15M cap",
+      "Entry strategy and risks: where to start (city, segment), how (organic, JV, partnerships, licensing), what must be true, key risks"
+    ],
+    "keyHypotheses": [
+      "The electric segment is growing fast and policy-driven, but the consumer segment is dominated by a well-funded local champion",
+      "Swap-network economics are a density game: profitability depends on swaps per station, so high-mileage riders matter more than rider count",
+      "Import duties make local assembly a must; a partnership model can keep the core IP in-house",
+      "Commercial (ride-hailing/delivery) riders are the best beachhead"
+    ],
+    "redFlags": [
+      "Generic market-entry checklist (market, competition, capabilities, entry mode) with no link to swap-network economics",
+      "Sizing the whole Vietnam market but never asking which segment and city to start with",
+      "Ignoring import duties and the resulting price gap",
+      "Assuming Kestrel can win consumers head-on against a 60%-share local champion without a differentiated angle"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you structure your analysis of whether and how Kestrel should enter Vietnam?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Four tailored buckets: (1) market attractiveness — electric two-wheeler volume and growth, policy, segments and cities; (2) ability to win — competitors, Kestrel's edge (swapping vs plug-in charging), rider total cost of ownership, landed price after duties; (3) economics — scooter margin plus swap-station and network breakeven, investment vs the US$15M cap and 3-year breakeven target; (4) entry strategy — beachhead segment and city, entry mode (organic, JV, partnerships), risks. Hypothesis up front, e.g. 'attractive market, but we can only win in a niche where swapping beats plug-in charging, and we need local assembly.'",
+      "calculation": null,
+      "insight": "Because Kestrel's model is a network business, the entry decision hinges on station density and utilization, not just on market size.",
+      "goodAnswerSignals": [
+        "Includes swap-network economics as a distinct bucket",
+        "Raises the 'where to play' question (segment and city), not only 'whether to enter'",
+        "Mentions duties/local assembly and IP protection under entry mode",
+        "Ties the structure to the board's criteria (3-year breakeven, US$15M)"
+      ],
+      "followUps": [
+        "Which of these buckets would kill the idea fastest if the answer were bad?",
+        "What makes a battery-swap business different from selling scooters?",
+        "What would you want to know about Ho Chi Minh City versus Hanoi?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is the Vietnamese two-wheeler market. What do you see?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: average electric two-wheeler price in Vietnam is roughly US$1,000.",
+      "expectedAnswer": "Total two-wheeler sales are flat at about 3.0M a year, but electric grows from 300k (10%) in 2025 to a forecast 900k (30%) in 2030 — tripling, roughly 25% a year, adding 600k units a year. At ~US$1,000 per unit that is a ~US$0.9B annual market by 2030. Even in 2030, 70% of sales are still gasoline, so the forecast depends on city restrictions actually being enforced. It is a substitution story, not a market-growth story.",
+      "calculation": "2025: 300 / 3,000 = 10%. 2030F: 900 / 3,000 = 30%. Growth factor 900 / 300 = 3x over 5 years → about 25% a year (1.25^5 ≈ 3.05). Incremental units: 900 − 300 = 600k a year. Value: 900k × ~US$1,000 ≈ US$0.9B a year.",
+      "insight": "Electric demand is growing fast but is policy-driven substitution inside a flat market — attractive, but the timing risk is regulatory.",
+      "goodAnswerSignals": [
+        "Separates the flat total market from the fast-growing electric segment",
+        "Computes the growth rate and incremental volume",
+        "Flags dependence on the gasoline restrictions being enforced",
+        "Moves on to 'who captures this growth?'"
+      ],
+      "followUps": [
+        "What would make this 30% forecast wrong?",
+        "Which part of this market do you actually care about for Kestrel?",
+        "Who do you think is selling those 300k electric bikes today?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "exhibit",
+      "ask": "Here is who sells electric two-wheelers in Vietnam today. Given this, where could Kestrel realistically win?",
+      "exhibitId": "ex2",
+      "dataToGive": "If asked: about 80% of HCMC households have no private charging point; HCMC has about 200,000 full-time ride-hailing and delivery riders.",
+      "expectedAnswer": "The market is concentrated: a local conglomerate-backed brand holds 60% with its own charging network and aggressive financing, and Chinese low-cost brands hold another 20% at the bottom of the price range. A head-on consumer play is hard for a newcomer. Kestrel's differentiator is swapping: no home charging needed (80% of HCMC households can't charge at home) and zero downtime. Candidate segments: urban commuters without charging, commercial ride-hailing/delivery riders (high mileage, downtime = lost income), B2B fleets (logistics, postal), premium youth. Strongest hypothesis: commercial riders, then fleets.",
+      "calculation": null,
+      "insight": "Kestrel should not fight the local champion for mainstream consumers; it should find the segment where swapping is decisively better than plug-in charging.",
+      "goodAnswerSignals": [
+        "Recognizes the 60% concentration and the champion's advantages",
+        "Links Kestrel's swap model to specific pain points (no home charging, downtime)",
+        "Generates several segments and picks a hypothesis to test",
+        "Proposes how to test it (rider economics)"
+      ],
+      "followUps": [
+        "Why would a delivery rider care more about swapping than a commuter?",
+        "Couldn't the local champion simply copy the swap model?",
+        "How would you test your segment hypothesis with numbers?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "Let's test the rider's view. How long does it take a rider to recoup the higher purchase price of a Kestrel scooter versus a gasoline scooter?",
+      "exhibitId": "ex3",
+      "dataToGive": "Typical annual mileage: private commuter about 10,000 km; full-time ride-hailing or delivery rider about 40,000 km.",
+      "expectedAnswer": "With local assembly, the price premium is US$300 and the running-cost saving is US$0.010 per km. A commuter saves US$100 a year → 3-year payback, which is weak for price-sensitive buyers. A commercial rider saves US$400 a year → payback in about 9 months, a compelling proposition. If imported fully built, the premium jumps to US$800: 8 years for commuters and 2 years for commercial riders — so local assembly is a prerequisite.",
+      "calculation": "Premium (local assembly): 1,500 − 1,200 = US$300. Saving per km: 0.025 − 0.015 = US$0.010. Commuter: 10,000 × 0.010 = US$100 a year → 300 / 100 = 3.0 years. Commercial rider: 40,000 × 0.010 = US$400 a year → 300 / 400 = 0.75 years = 9 months. Imported: premium 2,000 − 1,200 = US$800 → commuter 800 / 100 = 8 years; commercial 800 / 400 = 2 years.",
+      "insight": "The e-scooter only pays off clearly for high-mileage riders, and only if it is assembled locally to avoid import duties.",
+      "goodAnswerSignals": [
+        "Sets up premium ÷ annual saving cleanly",
+        "Compares both segments and both supply options",
+        "Draws the two so-whats: commercial riders first; local assembly is a must",
+        "Notes that commercial riders may need financing for the upfront price"
+      ],
+      "followUps": [
+        "A delivery rider can't afford US$1,500 upfront. How could you solve that?",
+        "What if fuel prices fall 20%?",
+        "Does the 3-year payback kill the commuter segment forever?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "math",
+      "ask": "Now let's look at Kestrel's side. Using the per-swap economics and the station costs I'll give you, how many riders does a station need to break even? And what does it take for an HCMC launch as a whole to break even?",
+      "exhibitId": "ex4",
+      "dataToGive": "Each station: cabinet and installation US$15,000 depreciated over 5 years; site rent US$1,200 a year; maintenance and operations US$1,200 a year. One swap ≈ 50 km. Covering HCMC's core districts needs about 300 stations. Country overhead (team, marketing, service centers) is US$1.08M a year. HCMC has about 200,000 full-time ride-hailing and delivery riders.",
+      "expectedAnswer": "Contribution is US$0.45 per swap and a station costs US$5,400 a year, so it breaks even at 12,000 swaps a year (~33 a day). A commuter swaps 200 times a year and a commercial rider 800 times, so a station needs 60 commuters or only 15 commercial riders. For HCMC: 300 stations × US$5,400 + US$1.08M overhead = US$2.7M fixed cost a year. A commercial rider contributes US$360 a year and a commuter US$90, so breakeven needs 7,500 commercial riders (under 4% of HCMC's 200,000) or 30,000 commuters. The platform's guaranteed 5,000 riders would cover two-thirds of breakeven in Year 1.",
+      "calculation": "Contribution per swap: 0.75 − 0.12 − 0.18 = US$0.45. Station fixed cost: 15,000 / 5 = 3,000 + 1,200 + 1,200 = US$5,400 a year. Station breakeven: 5,400 / 0.45 = 12,000 swaps a year (~33 a day). Swaps per rider: commuter 10,000 / 50 = 200; commercial 40,000 / 50 = 800. Riders per station: 12,000 / 200 = 60 commuters or 12,000 / 800 = 15 commercial riders. Network: 300 × 5,400 = US$1.62M + US$1.08M = US$2.7M a year. Contribution per rider: 800 × 0.45 = US$360; 200 × 0.45 = US$90. Breakeven: 2.7M / 360 = 7,500 commercial riders (7,500 / 200,000 = 3.75%) or 2.7M / 90 = 30,000 commuters. Year-1 anchor: 5,000 / 7,500 = two-thirds of breakeven.",
+      "insight": "Because the network is mostly fixed cost, one commercial rider is worth four commuters: Kestrel can break even with less than 4% of HCMC's app riders, which is reachable within three years.",
+      "goodAnswerSignals": [
+        "Finds contribution per swap and fixed cost per station before dividing",
+        "Converts swaps into riders for both segments",
+        "Scales up to the full HCMC network including overhead",
+        "Expresses breakeven as a share of the 200,000-rider pool and links it to the 5,000-rider anchor"
+      ],
+      "followUps": [
+        "Check capacity: at 20,000 commercial riders, how busy is each station?",
+        "The platform asks for a 20% swap discount for its riders. What happens to breakeven?",
+        "Why not launch in both HCMC and Hanoi at once?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "brainstorm",
+      "ask": "What are the different ways Kestrel could enter Vietnam? Brainstorm the options first, then tell me which of the three on this exhibit you would pick.",
+      "exhibitId": "ex5",
+      "dataToGive": null,
+      "expectedAnswer": "Brainstorm: export through a local distributor; organic subsidiary; JV with a local motorbike maker; licensing the swap technology; acquiring a local assembler; partnership bundle (contract assembly, fleet deal, site partners). On the exhibit: Option A (organic import) prices at US$2,000 (8-year commuter payback) and uses the full US$15M envelope. Option B (JV) solves price but takes 18–24 months, shares the core IP with a potential future competitor, and comes with a consumer dealer network that targets the wrong segment. Option C (partnerships) prices at US$1,500, costs US$6M, launches in 9 months, keeps the IP and brings 5,000 anchor riders — pick C, with the option to add consumers later.",
+      "calculation": "Option C check: 5,000 anchor riders × US$360 = US$1.8M contribution vs US$2.7M fixed → 2,500 more riders needed to break even. Year-3 ambition of 20,000 commercial riders (10% of HCMC): 20,000 × 360 = US$7.2M − 2.7M = US$4.5M operating profit from swaps, plus 20,000 × US$300 = US$6.0M cumulative scooter gross margin. Capacity: 20,000 × 800 = 16M swaps / 300 stations ≈ 53,000 a year ≈ 150 a day, within the 250-a-day capacity.",
+      "insight": "A partnership-led entry gives local-assembly pricing, anchor demand and speed while keeping the swap IP — the scarce asset — inside Kestrel.",
+      "goodAnswerSignals": [
+        "Generates a broad, structured list of entry modes before judging",
+        "Evaluates options against explicit criteria (price, investment, speed, IP control, demand)",
+        "Uses the earlier numbers (payback, breakeven) to reject Option A",
+        "Spots the IP risk in the JV"
+      ],
+      "followUps": [
+        "The platform now asks for two-year exclusivity. Do you accept?",
+        "What is the biggest risk of depending on one platform for demand?",
+        "When, if ever, would you move to Option B?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The CEO asks for your recommendation. What do you tell him?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Yes, enter Vietnam — but as a battery-swap network for commercial riders in Ho Chi Minh City, not as a mass-market consumer scooter brand. Reasons: commercial riders recover the price premium in 9 months vs 3 years for commuters; the HCMC network breaks even at 7,500 commercial riders (under 4% of the 200,000 riders), and the platform deal brings 5,000 in Year 1; a partnership entry (local contract assembly, platform fleet deal, forecourt sites) costs ~US$6M, launches in 9 months and keeps the swap IP. Risks: dependence on one platform, the local champion copying the model, policy delays, rider credit risk. Next steps: negotiate the platform term sheet, select a contract assembler, pilot 50 stations in two districts.",
+      "calculation": null,
+      "insight": "Enter through the segment where the swap model's economics are strongest, then expand to consumers once the network is dense.",
+      "goodAnswerSignals": [
+        "Clear answer first: go, where, with whom, how",
+        "Supports it with 2–3 numbers (9-month payback, 7,500 breakeven riders, US$6M)",
+        "Covers risks and next steps",
+        "Mentions the phased path to consumers and Hanoi"
+      ],
+      "followUps": [
+        "What would make you recommend Indonesia instead?",
+        "What milestone after 12 months tells you to scale up or stop?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Vietnam two-wheeler sales by powertrain, 2022–2030F",
+      "kind": "stackedBar",
+      "unit": "Thousand units",
+      "categories": ["2022", "2023", "2024", "2025", "2027F", "2030F"],
+      "series": [
+        { "name": "Gasoline", "values": [2820, 2760, 2730, 2700, 2460, 2100] },
+        { "name": "Electric", "values": [180, 240, 270, 300, 540, 900] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Industry association registrations; 2027F and 2030F are consensus forecasts (illustrative)",
+      "note": "Forecasts assume HCMC and Hanoi restrictions on gasoline motorbikes in central districts take effect between 2026 and 2030."
+    },
+    {
+      "id": "ex2",
+      "title": "Vietnam electric two-wheeler sales by brand group, 2025",
+      "kind": "pie",
+      "unit": "% of units",
+      "categories": ["Local conglomerate-backed EV brand", "Chinese low-cost brands", "Local small assemblers", "Japanese incumbents (EV models)", "Other imports"],
+      "series": [
+        { "name": "Share of 2025 units", "values": [60, 20, 10, 5, 5] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Registration data; Kestrel market intelligence",
+      "note": "Total 2025 electric two-wheeler sales: about 300k units."
+    },
+    {
+      "id": "ex3",
+      "title": "Purchase price and running cost: gasoline scooter vs Kestrel e-scooter in Vietnam",
+      "kind": "table",
+      "unit": "US$",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["Item", "Gasoline scooter (110–125cc)", "Kestrel, locally assembled", "Kestrel, imported fully built"],
+        "rows": [
+          ["Purchase price (US$)", 1200, 1500, 2000],
+          ["Energy + powertrain maintenance (US$ per km)", 0.025, 0.015, 0.015],
+          ["Battery", "Included", "Not included (pay per swap)", "Not included (pay per swap)"]
+        ]
+      },
+      "source": "Dealer price checks; Kestrel estimates",
+      "note": "Gasoline: fuel ~US$0.017/km plus oil and engine maintenance ~US$0.008/km. Kestrel: swap fee US$0.75 per ~50 km; electric powertrain maintenance negligible."
+    },
+    {
+      "id": "ex4",
+      "title": "Battery swap: price and variable cost per swap",
+      "kind": "waterfall",
+      "unit": "US$ per swap",
+      "categories": ["Swap price", "Electricity", "Battery lease", "Contribution per swap"],
+      "series": [
+        { "name": "US$ per swap", "values": [0.75, -0.12, -0.18, 0.45] }
+      ],
+      "totals": [0, 3],
+      "horizontal": false,
+      "table": null,
+      "source": "Kestrel Taiwan operating data adjusted for Vietnam electricity tariffs",
+      "note": "One swap = one pair of batteries, about 50 km of range. Fixed station costs are not included."
+    },
+    {
+      "id": "ex5",
+      "title": "Entry mode options for Vietnam",
+      "kind": "table",
+      "unit": "See column headers",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["Option", "Scooter supply", "Retail price (US$)", "Upfront investment, Years 1–3 (US$ M)", "Time to launch", "Battery and swap IP", "Anchor demand"],
+        "rows": [
+          ["A. Organic subsidiary, import fully built", "Import from Taiwan", 2000, 15, "12 months", "Kept in-house", "None"],
+          ["B. 51/49 JV with a local motorbike maker", "JV assembly plant", 1500, 8, "18–24 months", "Shared with JV partner", "Partner's 300 consumer dealers"],
+          ["C. Partnerships: contract assembly + platform fleet deal + forecourt sites", "Local contract assembler (CKD kits)", 1500, 6, "9 months", "Kept in-house", "Platform guarantees 5,000 riders in Year 1"]
+        ]
+      },
+      "source": "Kestrel corporate development team estimates",
+      "note": "Investment includes 300 HCMC swap stations (US$4.5M) where Kestrel builds the network itself."
+    }
+  ],
+  "recommendation": {
+    "answer": "Yes — Kestrel should enter Vietnam, but as a battery-swap network for commercial ride-hailing and delivery riders in Ho Chi Minh City rather than as a mass-market consumer scooter brand, using a partnership-led entry (local contract assembly, a fleet deal with a ride-hailing/delivery platform, and forecourt station sites) that needs about US$6M.",
+    "reasons": [
+      "The value proposition only works for high-mileage riders: commercial riders recover the US$300 premium in about 9 months vs 3 years for commuters (and 8 years if the bike were imported).",
+      "Network economics favor commercial riders: a station breaks even with 15 commercial riders vs 60 commuters, and the HCMC network (US$2.7M fixed cost a year) breaks even at 7,500 commercial riders — under 4% of HCMC's 200,000 riders — with 5,000 guaranteed by the platform in Year 1.",
+      "The partnership model gives local-assembly pricing (US$1,500), the fastest launch (9 months) and the lowest investment (US$6M vs US$15M organic) while keeping the swap IP in-house, and it avoids a head-on fight with the 60%-share local champion for consumers."
+    ],
+    "risks": [
+      "Dependence on one platform for demand and its bargaining power (discount or exclusivity demands — a 20% swap discount raises breakeven to 11,250 riders)",
+      "The local champion could copy the swap model or offer platforms a cheaper fleet deal",
+      "City restrictions on gasoline motorbikes may be delayed, slowing the shift",
+      "Credit risk on rider financing and battery lease cost overruns"
+    ],
+    "nextSteps": [
+      "Negotiate a term sheet with the platform (rider discount, volume guarantee, no long exclusivity)",
+      "Select and audit a local contract assembler; start homologation of the CKD model",
+      "Pilot 50 stations in two dense HCMC districts with ~1,000 commercial riders for 6 months, tracking swaps per station per day",
+      "Define stage gates for scaling to 300 stations and, later, for consumers and Hanoi"
+    ]
+  },
+  "commonMistakes": [
+    "Sizing the total Vietnam market but never choosing a segment or city to start with",
+    "Ignoring import duties and assuming the Taiwan price carries over",
+    "Treating the swap network as a side detail instead of the core economic engine",
+    "Targeting mainstream consumers head-on against a 60%-share local champion",
+    "Choosing the JV for speed without noticing it takes longer and puts the core IP at risk",
+    "Forgetting the board's constraints (3-year breakeven, US$15M cap) when recommending"
+  ],
+  "interviewerNotes": [
+    "In candidate-led mode, reveal Exhibit 2 only when the candidate asks about competition, and give the station cost data only when they ask about the swap network's economics.",
+    "Push back after Exhibit 2: 'The local champion has 60% share and deep pockets — why would anyone buy from a Taiwanese newcomer?' Look for the no-home-charging and downtime arguments.",
+    "Curveball in q5/q6: the platform demands a 20% swap discount. Contribution per swap falls to US$0.30, per rider to US$240, and breakeven rises to 11,250 riders (5.6% of HCMC) — still achievable, but the candidate should negotiate volume guarantees in return.",
+    "The numbers are designed for mental math (0.45 per swap, 12,000 swaps, 7,500 riders); let the candidate set up the math before giving hints.",
+    "What separates great from good: realizing that the swap network is a fixed-cost density business, so the beachhead should be the segment with the most swaps per rider, and linking that to the entry-mode choice."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}

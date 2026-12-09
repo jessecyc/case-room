@@ -1,0 +1,355 @@
+{
+  "id": "coffee-chain-profitability",
+  "version": 1,
+  "title": {
+    "zh": "晨島咖啡：營收成長、獲利卻下滑",
+    "en": "Morning Isle Coffee: Revenue Up, Profit Down"
+  },
+  "summary": {
+    "zh": "台灣一家約 400 家直營門市的連鎖咖啡品牌，兩年內營收成長 20%，operating profit 卻下滑 40%，董事會要求找出原因，並在兩年內讓獲利回到原本水準。",
+    "en": "A Taiwanese coffee chain with about 400 company-owned stores grew revenue 20% in two years while operating profit fell 40%, and the board wants to know why and how to restore profit within two years."
+  },
+  "industry": "Retail / F&B",
+  "caseType": "profitability",
+  "formats": ["candidate_led", "interviewer_led"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "firmFit": ["bcg", "bain", "mckinsey", "kearney", "oliver_wyman"],
+  "region": "Taiwan",
+  "calculatorAllowed": false,
+  "prompt": "Our client, Morning Isle Coffee, is one of Taiwan's largest coffee chains, with about 400 company-owned stores. Over the past two years, revenue has grown 20%, from NT$6.0 billion to NT$7.2 billion, but operating profit has fallen 40%, from NT$720 million to about NT$430 million. The CEO is puzzled: the stores have never been busier, and the CFO blames rising rents and wages. The board has asked management to bring operating profit back to at least NT$720 million within two years. Why is profit falling, and what should the company do?",
+  "promptZh": "我們的客戶「晨島咖啡」是台灣規模最大的連鎖咖啡品牌之一，全台約有 400 家直營門市。過去兩年，營收成長了 20%，從新台幣 60 億元成長到 72 億元，但 operating profit 卻下滑了 40%，從 7.2 億元掉到大約 4.3 億元。CEO 很困惑：門市明明比以前更忙，CFO 則認為是房租和人事成本上漲造成的。董事會要求經營團隊在兩年內讓 operating profit 至少回到 7.2 億元。請問：為什麼獲利會下滑？公司應該怎麼做？",
+  "objective": "Explain why operating profit fell from NT$720M to NT$432M despite 20% revenue growth, and lay out a sized plan to bring operating profit back to at least NT$720M within two years.",
+  "clarifications": [
+    {
+      "topic": "Goal / success metric",
+      "answer": "Operating profit back to at least NT$720M (the FY2023 level) by FY2027. The board cares about absolute operating profit, not just margin. Management would rather not raise in-store menu prices, because convenience-store coffee competes hard at the low end."
+    },
+    {
+      "topic": "Timeline and data",
+      "answer": "The decline happened over FY2023–FY2025 (fiscal year = calendar year). We have channel-level revenue, per-cup cost data and loyalty-member data for the period. The plan should deliver within two years."
+    },
+    {
+      "topic": "Geography",
+      "answer": "Taiwan only. About 70% of stores are in the six special municipalities (Taipei, New Taipei, Taoyuan, Taichung, Tainan, Kaohsiung); the rest are in smaller cities."
+    },
+    {
+      "topic": "Business model and channels",
+      "answer": "100% company-owned stores, no franchising. Two channels: (1) in-store, which covers dine-in, takeaway and order-ahead pickup through the Morning Isle app; (2) delivery through two third-party food-delivery platforms. Average revenue per cup (drink plus food attach) is about NT$100."
+    },
+    {
+      "topic": "Pricing",
+      "answer": "Menu prices have not changed since 2022. Morning Isle charges the same menu prices on the delivery platforms as in its stores."
+    },
+    {
+      "topic": "Store network",
+      "answer": "Store count grew from 360 (FY2023) to 380 (FY2024) and 400 (FY2025). The new stores are standard format and reached chain-average store margins within about 12 months."
+    },
+    {
+      "topic": "Competition and market",
+      "answer": "The Taiwan coffee market grows about 3% a year. Competitors are convenience-store coffee (NT$50–60 a cup) and other specialty chains. Most specialty chains are also on the delivery platforms, and most of them charge 10–15% more on the platforms than in their stores."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Operating profit by year",
+      "detail": "Revenue NT$6,000M / 6,600M / 7,200M and operating profit NT$720M / 594M / 432M in FY2023 / FY2024 / FY2025, i.e. operating margin 12% / 9% / 6%."
+    },
+    {
+      "topic": "Cups sold",
+      "detail": "60M cups in FY2023, 66M in FY2024 and 72M in FY2025. In-store cups: 54.0M / 52.8M / 50.4M. Delivery cups: 6.0M / 13.2M / 21.6M. Average revenue is about NT$100 per cup in both channels."
+    },
+    {
+      "topic": "Platform commission",
+      "detail": "Both delivery platforms charge Morning Isle a 25% commission on delivery revenue (a negotiated rate; small merchants pay 30% or more). Contracts renew annually and are not exclusive."
+    },
+    {
+      "topic": "Fixed costs",
+      "detail": "Rent, store managers and fixed staff, HQ and D&A: NT$2,100M in FY2023, NT$2,310M in FY2024 and NT$2,520M in FY2025 — 35% of revenue in every year. Per store, fixed costs rose about 4% a year (rents +3%, wages +5% a year)."
+    },
+    {
+      "topic": "Cost lines as % of revenue",
+      "detail": "FY2023 vs FY2025: ingredients 30% vs 30%; variable store labor 15% vs 15%; packaging 5.5% vs 6.5%; platform commission 2.5% vs 7.5%; fixed costs 35% vs 35%. Operating margin 12% vs 6%."
+    },
+    {
+      "topic": "Loyalty members",
+      "detail": "1.5M active Morning Isle app members, accounting for about 60% of transactions. About 100,000 members placed their first delivery order in FY2024 (the cohort in Exhibit 3)."
+    },
+    {
+      "topic": "Delivery orders",
+      "detail": "The average delivery order contains 2.5 cups (about NT$250). About 60% of delivery orders go to offices on weekdays."
+    },
+    {
+      "topic": "Order-ahead pickup",
+      "detail": "The app already supports order-ahead pickup, but it accounts for only 5% of in-store cups and earns no extra reward. Pickup cups carry in-store economics (no commission, standard takeaway packaging)."
+    },
+    {
+      "topic": "Customer survey (delivery users, n = 2,000)",
+      "detail": "About one-third of delivery users said they would switch to order-ahead pickup if it were fast and gave a small reward (about NT$5 a cup). 40% said they would 'probably switch to another chain' if Morning Isle disappeared from the delivery apps."
+    },
+    {
+      "topic": "Per-store revenue",
+      "detail": "In-store revenue per store fell from NT$15.0M (5,400 / 360) in FY2023 to NT$12.6M (5,040 / 400) in FY2025, while delivery revenue per store rose from about NT$1.7M to NT$5.4M."
+    }
+  ],
+  "structureGuide": {
+    "goodStructure": [
+      "Revenue: volume (stores × cups per store) × price/mix, split by channel (in-store vs delivery) and by store cohort (mature vs new stores)",
+      "Costs: variable cost per cup by channel (ingredients, packaging, platform commission, labor) vs fixed costs (rent, fixed staff, HQ, D&A), tracked as % of revenue over time",
+      "Mix and quality of growth: is delivery growth incremental demand or existing customers switching channel?",
+      "Solutions and sizing: channel pricing, platform terms, steering to own channels, cost levers — sized against the NT$288M gap to the NT$720M target"
+    ],
+    "keyHypotheses": [
+      "Growth came from the delivery channel, which carries a much lower contribution margin because of platform commission and extra packaging",
+      "Delivery is cannibalizing in-store visits rather than adding new customers",
+      "New stores are dragging margins while they ramp up (to be tested — turns out false)",
+      "Rent and wage inflation are outpacing revenue (the CFO's view — to be tested; turns out false, fixed costs stay at 35% of revenue)"
+    ],
+    "redFlags": [
+      "Generic profit = revenue − cost tree with no split by channel",
+      "Accepting the CFO's rent-and-wages explanation without checking costs as a % of revenue",
+      "Jumping straight to 'cut costs' or 'raise prices' before diagnosing",
+      "Treating all revenue growth as good growth",
+      "Recommending to exit delivery without quantifying what is lost"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "structure",
+      "ask": "How would you approach this problem?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "A profit tree tailored to a coffee chain. Revenue split by channel (in-store vs delivery) and by store cohort (mature vs new), each as cups × revenue per cup. Costs split into variable per-cup costs by channel (ingredients, packaging, platform commission, labor) and fixed costs (rent, fixed staff, HQ). Notes that revenue +20% with profit −40% means margin halved from 12% to 6%, so the issue is margin, not volume. States 2–3 hypotheses (channel mix, new stores, cost inflation) and what data would test each.",
+      "calculation": "Margin check: 720 / 6,000 = 12%; 432 / 7,200 = 6%. Margin halved.",
+      "insight": "With revenue growing, the profit problem must be about which revenue grew and what it costs to serve, not about demand.",
+      "goodAnswerSignals": [
+        "Splits revenue by channel early, not just by price × volume",
+        "Separates variable from fixed costs and proposes looking at them as % of revenue",
+        "Treats the CFO's rent/wage view as a hypothesis to test",
+        "Prioritizes: 'I'd start with where the growth came from'"
+      ],
+      "followUps": [
+        "Which branch of your tree would you investigate first, and why?",
+        "The CFO is sure it's rent and wages. How would you check that quickly?",
+        "What data would you ask the client for on day one?"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "exhibit",
+      "ask": "Here is revenue by channel for the last three years. What do you take away?",
+      "exhibitId": "ex1",
+      "dataToGive": "If asked: store count grew from 360 to 400 and cups sold from 60M to 72M; average revenue is about NT$100 per cup in both channels.",
+      "expectedAnswer": "All the growth came from delivery. Delivery revenue went from NT$600M to NT$2,160M (3.6x), from 10% to 30% of revenue. In-store revenue actually fell, from NT$5,400M to NT$5,040M, even though the chain added 40 stores — so in-store revenue per store fell about 16% (NT$15.0M to NT$12.6M). Delivery growth (+NT$1,560M) is 130% of total revenue growth (+NT$1,200M). Next step: understand the economics of a delivery cup vs an in-store cup, and whether delivery is stealing in-store visits.",
+      "calculation": "Delivery share: 600 / 6,000 = 10% → 2,160 / 7,200 = 30%. Delivery growth: 2,160 − 600 = +1,560. In-store change: 5,040 − 5,400 = −360. Total growth +1,200, so delivery = 1,560 / 1,200 = 130% of growth. In-store per store: 5,400 / 360 = 15.0M → 5,040 / 400 = 12.6M (−16%).",
+      "insight": "Revenue growth is entirely a channel shift towards delivery; in-store sales per store are shrinking, which hints that delivery may be replacing in-store visits.",
+      "goodAnswerSignals": [
+        "Quantifies the shift (10% → 30%) rather than describing it vaguely",
+        "Notices in-store revenue fell despite 40 more stores",
+        "Asks about per-cup economics by channel as the logical next step",
+        "Raises cannibalization as a hypothesis"
+      ],
+      "followUps": [
+        "Is the in-store decline worrying, given the chain added 40 stores?",
+        "Could the 40 new stores explain the profit drop? (Push: they reached average margins within 12 months.)",
+        "What would you want to know about a delivery cup versus an in-store cup?"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "math",
+      "ask": "Here are the per-cup economics by channel. What does a cup earn in each channel, and how much of the margin decline does the channel shift explain?",
+      "exhibitId": "ex2",
+      "dataToGive": "Fixed costs (rent, fixed staff, HQ, D&A) were NT$2,100M in FY2023 and NT$2,520M in FY2025. Delivery was 10% of revenue in FY2023 and 30% in FY2025.",
+      "expectedAnswer": "In-store contribution is NT$50 per cup (50%); delivery is NT$20 per cup (20%), because of the 25% commission and double packaging. Blended contribution margin fell from 47% to 41%. Fixed costs stayed at exactly 35% of revenue, so operating margin fell from 12% to 6% — the full 6-point decline is channel mix, not rent or wages. Had FY2025 kept the FY2023 mix, operating profit would have been NT$864M (12%) instead of NT$432M.",
+      "calculation": "In-store: 100 − 30 − 5 − 15 = NT$50 per cup (50%). Delivery: 100 − 30 − 10 − 25 − 15 = NT$20 per cup (20%). Blended CM FY2023 = 90% × 50% + 10% × 20% = 45% + 2% = 47%. FY2025 = 70% × 50% + 30% × 20% = 35% + 6% = 41%. Fixed costs: 2,100 / 6,000 = 35%; 2,520 / 7,200 = 35%. Operating margin = 47% − 35% = 12% → 41% − 35% = 6%. Counterfactual FY2025 at FY2023 mix: 7,200 × 47% = 3,384 − 2,520 = NT$864M (12%). Cost of the mix shift: 864 − 432 = NT$432M.",
+      "insight": "The CFO is wrong: fixed costs grew in line with revenue (35% every year). The entire margin erosion is the shift to a channel where each cup earns less than half as much.",
+      "goodAnswerSignals": [
+        "Computes both per-cup contributions quickly and correctly",
+        "Uses a blended-margin (mix) calculation rather than only listing cost lines",
+        "Explicitly tests and rejects the rent/wage hypothesis using the 35% fixed-cost ratio",
+        "Builds the NT$864M counterfactual to show the size of the mix effect"
+      ],
+      "followUps": [
+        "So is the CFO right that rent and wages are the problem?",
+        "What would operating profit have been in FY2025 if delivery had stayed at 10% of revenue?",
+        "A delivery cup still makes NT$20. Isn't any extra cup good for us?"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "math",
+      "ask": "The team pulled loyalty data for about 100,000 members who placed their first delivery order in FY2024. What does this tell you?",
+      "exhibitId": "ex3",
+      "dataToGive": "Use the per-cup contributions from the previous exhibit: NT$50 in-store, NT$20 delivery, NT$100 revenue per cup in both channels.",
+      "expectedAnswer": "Before their first delivery order these members bought 8 in-store cups a month; afterwards they buy 3 in-store plus 6 delivery cups. Total cups went from 8 to 9, so revenue per member rose 12.5% — but contribution fell from NT$400 to NT$270 a month (−32.5%). Five of every six delivery cups replaced an in-store cup; only one is incremental. Delivery is mostly not growth: it is existing customers switching to a channel where Morning Isle pays a 25% toll. Annualized, this cohort alone costs about NT$156M of contribution a year.",
+      "calculation": "Before: 8 cups × NT$100 = NT$800 revenue; 8 × NT$50 = NT$400 contribution. After: 3 + 6 = 9 cups × NT$100 = NT$900 revenue (+12.5%); 3 × 50 + 6 × 20 = 150 + 120 = NT$270 contribution (−NT$130, −32.5%). Cannibalization: in-store cups fell by 5 while delivery added 6 → 5 / 6 ≈ 83%. Annualized: 100,000 × NT$130 × 12 = NT$156M a year.",
+      "insight": "Revenue per customer up, profit per customer down: delivery 'growth' is mostly cannibalization of the most profitable channel.",
+      "goodAnswerSignals": [
+        "Computes revenue and contribution before vs after, not just cups",
+        "Names the effect as cannibalization and quantifies the rate (~83%)",
+        "Connects back to the in-store-per-store decline from Exhibit 1",
+        "Annualizes to show it is material"
+      ],
+      "followUps": [
+        "Why would customers who used to walk in now order delivery?",
+        "Is this cohort representative of all delivery customers? What about non-members?",
+        "Does this change how management should judge the delivery business?"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "brainstorm",
+      "ask": "What could Morning Isle do to restore profit? Give me as many ideas as you can, structured.",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Structured ideas, for example: (1) Delivery pricing — menu premium on the platforms (competitors charge 10–15% more), minimum basket, delivery-only bundles, fewer co-funded discounts. (2) Platform terms — renegotiate the commission using volume, play the two platforms against each other, shift to lower-commission self-pickup listings. (3) Steer demand to own channels — rewards for app order-ahead pickup, office pickup points, own delivery for large office orders via a third-party courier at a flat fee. (4) Cost to serve delivery — cheaper packaging design, dedicated packing station and peak scheduling. (5) Win back in-store visits — loyalty perks, coffee subscription pass. Explicitly avoids raising in-store prices (penalizes the profitable channel) and cutting baristas (hurts service).",
+      "calculation": null,
+      "insight": "The fix is to change the economics and routing of delivery demand, not to cut store costs or raise prices for in-store customers.",
+      "goodAnswerSignals": [
+        "MECE buckets (price, platform cost, channel steering, cost to serve, in-store)",
+        "Ideas are specific to delivery economics, not generic cost cutting",
+        "Flags the downside of each idea (e.g., volume loss, platform retaliation)",
+        "Prioritizes by impact and speed"
+      ],
+      "followUps": [
+        "Which two ideas would you pilot first, and why?",
+        "How might the platforms react if you raise your prices on their apps?",
+        "What about raising in-store prices instead? Why or why not?"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "judgment",
+      "ask": "The CEO's instinct is to pull out of the delivery platforms entirely. Would you? And if not, how would you close the NT$288M gap to the board's target?",
+      "exhibitId": null,
+      "dataToGive": "Survey: about one-third of delivery users would switch to order-ahead pickup for a NT$5-per-cup reward; 40% say they would probably switch to another chain if Morning Isle left the delivery apps. Competitors charge 10–15% more on the platforms than in-store. Assume FY2025 volumes.",
+      "expectedAnswer": "Not exit, at least not now. For the adopter cohort, exiting only pays if they bring back at least 5.4 in-store cups a month, i.e. recapture 40% of their 6 delivery cups. The survey says 40% would go to a competitor, and non-member office orders and platform visibility would be lost, so exit is a gamble. Better: reprice and re-route. A 10% delivery premium raises delivery contribution from NT$20 to NT$27.5 per cup; moving one-third of delivery cups (7.2M) to app pickup with a NT$5 reward raises their contribution from NT$20 to NT$45. Together +NT$288M, which brings operating profit back to about NT$720M.",
+      "calculation": "Exit breakeven (per adopter, per month): current contribution NT$270; in-store only earns NT$50 per cup → 270 / 50 = 5.4 cups needed, i.e. recapture (5.4 − 3) / 6 = 40% of delivery cups. Alternative plan: delivery premium +10% → price NT$110; commission 25% × 110 = 27.5; contribution = 110 − 30 − 10 − 27.5 − 15 = NT$27.5 (+7.5). Pickup with NT$5 reward: 95 − 30 − 5 − 15 = NT$45. Shift 1/3 of 21.6M = 7.2M cups to pickup: 7.2M × (45 − 20) = NT$180M. Remaining 14.4M delivery cups × 7.5 = NT$108M. Total +NT$288M → 432 + 288 = NT$720M (assuming delivery volume holds at the new price).",
+      "insight": "Exit only works if 40%+ of delivery volume comes back in-store, which the survey does not support; steering and repricing close the full gap with less risk.",
+      "goodAnswerSignals": [
+        "Calculates the 40% recapture breakeven instead of answering from gut",
+        "Weighs strategic factors: competitor capture, office customers, platform visibility",
+        "Sizes an alternative plan that adds up to the NT$288M gap",
+        "States the key assumption (no volume loss from the premium) and how to test it"
+      ],
+      "followUps": [
+        "What if a 10% premium loses 10% of delivery volume? Does the plan still work?",
+        "Could we renegotiate the commission instead? What would 20% instead of 25% be worth?",
+        "What would make you change your mind and recommend exiting?"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "synthesis",
+      "ask": "The CEO just walked in and has one minute. What do you tell her?",
+      "exhibitId": null,
+      "dataToGive": null,
+      "expectedAnswer": "Answer first: profit is falling because almost all growth came from delivery, where a cup earns NT$20 vs NT$50 in-store, and most delivery cups are existing customers switching channel — not rent or wages. Recommendation: stay on the platforms but reprice and re-route: a ~10% delivery menu premium plus moving about a third of delivery volume to app order-ahead pickup adds ~NT$288M and gets operating profit back to ~NT$720M. Risks: volume loss from the premium, platform retaliation, slower pickup adoption. Next steps: 8-week price test in two cities, launch pickup rewards, renegotiate commission, report P&L by channel monthly.",
+      "calculation": null,
+      "insight": "Delivery should be managed as a separately priced channel with its own P&L, not treated as free growth.",
+      "goodAnswerSignals": [
+        "Leads with the answer, not a recap of the analysis",
+        "Uses 2–3 numbers (NT$50 vs NT$20; 47% → 41% mix; +NT$288M plan)",
+        "Includes risks and concrete next steps",
+        "Under one minute"
+      ],
+      "followUps": [
+        "What is the single biggest risk to this plan?",
+        "What should we track monthly to know it's working?"
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Revenue by channel, FY2023–FY2025",
+      "kind": "stackedBar",
+      "unit": "NT$ M",
+      "categories": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+        { "name": "In-store (dine-in, takeaway, app pickup)", "values": [5400, 5280, 5040] },
+        { "name": "Delivery platforms", "values": [600, 1320, 2160] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Company management accounts",
+      "note": "Store count: 360 (FY2023), 380 (FY2024), 400 (FY2025)."
+    },
+    {
+      "id": "ex2",
+      "title": "Revenue and variable cost per cup by channel, FY2025",
+      "kind": "table",
+      "unit": "NT$ per cup",
+      "categories": [],
+      "series": [],
+      "horizontal": false,
+      "table": {
+        "columns": ["NT$ per cup", "In-store", "Delivery platforms"],
+        "rows": [
+          ["Average revenue per cup", 100, 100],
+          ["Ingredients (coffee, milk, food)", 30, 30],
+          ["Packaging (cups, lids, bags, seals)", 5, 10],
+          ["Platform commission", 0, 25],
+          ["Variable store labor", 15, 15],
+          ["Share of FY2025 cups", "70%", "30%"]
+        ]
+      },
+      "source": "Company cost accounting; platform contracts",
+      "note": "Fixed costs (rent, store managers and fixed staff, HQ, D&A) are not allocated: NT$2,520M in FY2025 (NT$2,100M in FY2023)."
+    },
+    {
+      "id": "ex3",
+      "title": "Average monthly cups per member, members who first ordered delivery in FY2024 (n ≈ 100,000)",
+      "kind": "groupedBar",
+      "unit": "Cups per member per month",
+      "categories": ["6 months before first delivery order", "6 months after first delivery order"],
+      "series": [
+        { "name": "In-store cups", "values": [8, 3] },
+        { "name": "Delivery cups", "values": [0, 6] }
+      ],
+      "horizontal": false,
+      "table": null,
+      "source": "Morning Isle loyalty app data",
+      "note": "Cohort = active app members whose first-ever delivery order was in FY2024."
+    }
+  ],
+  "recommendation": {
+    "answer": "Profit is falling because almost all growth came from third-party delivery, where a cup earns NT$20 of contribution versus NT$50 in-store, and most delivery cups are existing customers switching channel. Morning Isle should not exit delivery but reprice and re-route it: introduce a ~10% delivery menu premium and move about one-third of delivery volume to app order-ahead pickup, which together add ~NT$288M and bring operating profit back to ~NT$720M.",
+    "reasons": [
+      "Channel mix explains the entire decline: blended contribution margin fell from 47% to 41% while fixed costs stayed at 35% of revenue; at the FY2023 mix, FY2025 operating profit would have been NT$864M (12%).",
+      "Delivery is mostly cannibalization: for adopters, revenue rose 12.5% but contribution fell 32.5%, as 5 of every 6 delivery cups replaced an in-store cup.",
+      "The fix is sized and does not touch in-store prices: +10% delivery premium (+NT$7.5 per cup on 14.4M cups = NT$108M) plus 7.2M cups moved to pickup with a NT$5 reward (+NT$25 per cup = NT$180M) = +NT$288M."
+    ],
+    "risks": [
+      "Delivery volume may drop after the price premium (mitigated because competitors already charge 10–15% more on the platforms)",
+      "Platforms may retaliate through ranking or visibility in their apps",
+      "Pickup migration may be slower than the survey suggests, especially for office customers",
+      "Competitors could use cheaper delivery promotions to poach heavy users"
+    ],
+    "nextSteps": [
+      "Run an 8-week test of a 10% delivery premium in two cities, measuring volume and in-store recapture",
+      "Launch a NT$5 app-pickup reward and faster pickup counters in office-heavy stores",
+      "Renegotiate commission with both platforms using Morning Isle's volume and non-exclusivity",
+      "Introduce monthly P&L reporting by channel and track contribution per customer, not just revenue"
+    ]
+  },
+  "commonMistakes": [
+    "Celebrating revenue growth or blaming the 40 new stores without checking their margins",
+    "Accepting the CFO's rent-and-wages story instead of checking that fixed costs stayed at 35% of revenue",
+    "Spotting the platform commission but treating delivery cups as incremental, missing cannibalization",
+    "Recommending an in-store price increase, which taxes the most profitable channel",
+    "Recommending a full exit from delivery without the 40% recapture breakeven or competitive risk",
+    "Listing ideas without sizing them against the NT$288M gap"
+  ],
+  "interviewerNotes": [
+    "In candidate-led mode, hold back Exhibit 2 until the candidate asks about costs or profitability by channel; if they ask for costs as a % of revenue, give the 'Cost lines as % of revenue' fact.",
+    "Push back hard on the CFO hypothesis: 'The CFO is convinced it's rent and wages — convince him otherwise.' A strong candidate uses the constant 35% fixed-cost ratio.",
+    "Most candidates stop at 'the commission is too high'. Use Exhibit 3 to see whether they spot cannibalization unprompted; if not, ask 'Is a delivery cup always an extra cup?'",
+    "Curveball in q6: the CEO wants to exit delivery. Good candidates push back with numbers (40% recapture breakeven) and strategic risks; great candidates also size an alternative that adds up to NT$288M.",
+    "What separates great from good: quantifying the mix effect (NT$864M counterfactual), naming cannibalization, and a sized plan that keeps in-store prices untouched."
+  ],
+  "writtenCase": null,
+  "groupCase": null
+}
