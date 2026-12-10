@@ -14,7 +14,7 @@ const fail = (m) => {
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (["node_modules", ".git", "sessions", "generated"].includes(e.name)) continue;
+    if (["node_modules", ".git", "sessions", "generated", ".venv", "runs", "__pycache__"].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
     else out.push(p);

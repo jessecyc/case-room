@@ -1,0 +1,27 @@
+# Python side of the repository: the contract tests (tests/) and the AI evals (evals/).
+# The app itself does not need Python.
+[project]
+name = "case-room-evals"
+version = "0.1.0"
+description = "Contract tests and AI evals for Case Room"
+requires-python = ">=3.11"
+dependencies = ["anthropic>=1,<2", "httpx2>=2,<3", "pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+caseroom-evals = "caseroom_evals.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["caseroom_evals"]
+package-dir = { "" = "evals" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests/contract", "evals/tests"]
+pythonpath = ["evals", "tests/contract"]
+addopts = "-q"
