@@ -5,15 +5,20 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const DATA_DIR = path.join(ROOT, "data");
+// Personal files (API key, interviews, settings) normally live in the app folder. The tests and the
+// eval harness set CASEROOM_USER_DIR so they can never read or overwrite a real user's files.
+const USER_DIR = process.env.CASEROOM_USER_DIR ? path.resolve(process.env.CASEROOM_USER_DIR) : null;
+const PERSONAL_DIR = USER_DIR || DATA_DIR;
 export const CASES_DIR = path.join(DATA_DIR, "cases");
-export const GENERATED_DIR = path.join(DATA_DIR, "generated");
-export const SESSIONS_DIR = path.join(DATA_DIR, "sessions");
+export const GENERATED_DIR = path.join(PERSONAL_DIR, "generated");
+export const SESSIONS_DIR = path.join(PERSONAL_DIR, "sessions");
 export const DRILLS_DIR = path.join(DATA_DIR, "drills");
 export const PLAYBOOK_DIR = path.join(DATA_DIR, "playbook");
-export const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
-export const ENV_FILE = path.join(ROOT, ".env");
+export const SETTINGS_FILE = path.join(PERSONAL_DIR, "settings.json");
+export const DRILL_LOG = path.join(PERSONAL_DIR, "drill-log.jsonl");
+export const ENV_FILE = path.join(USER_DIR || ROOT, ".env");
 
-for (const d of [DATA_DIR, CASES_DIR, GENERATED_DIR, SESSIONS_DIR, DRILLS_DIR, PLAYBOOK_DIR]) {
+for (const d of [DATA_DIR, PERSONAL_DIR, CASES_DIR, GENERATED_DIR, SESSIONS_DIR, DRILLS_DIR, PLAYBOOK_DIR]) {
   fs.mkdirSync(d, { recursive: true });
 }
 
@@ -84,8 +89,8 @@ export function saveApiKey(key) {
   const clean = String(key || "").trim();
   let lines = fs.existsSync(ENV_FILE) ? fs.readFileSync(ENV_FILE, "utf8").split(/\r?\n/) : [];
   lines = lines.filter((l) => !/^\s*ANTHROPIC_API_KEY\s*=/.test(l));
-  if (clean) lines.push(`ANTHROPIC_API_KEY=${clean}`);
   while (lines.length && lines[lines.length - 1] === "") lines.pop();
+  if (clean) lines.push(`ANTHROPIC_API_KEY=${clean}`);
   fs.writeFileSync(ENV_FILE, lines.join("\n") + "\n");
   if (clean) process.env.ANTHROPIC_API_KEY = clean;
   else delete process.env.ANTHROPIC_API_KEY;
