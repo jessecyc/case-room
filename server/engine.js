@@ -7,6 +7,7 @@ import { MarkerStream, splitMarkers } from "./markers.js";
 import { buildInterviewerSystem, makePersona } from "./prompts/interviewer.js";
 import { EvaluationSchema, buildEvaluatorSystem, buildEvaluatorUser } from "./prompts/evaluator.js";
 import { buildCoachSystem, buildCoachUser } from "./prompts/support.js";
+import { nowIso, nowMs, passTime } from "./clock.js";
 import * as demo from "./demo.js";
 
 export const FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video"];
@@ -125,6 +126,8 @@ function resetProgress(session) {
     evaluation: null,
     busy: false,
     demoState: { step: "start", q: 0, probe: 0, round: 0 },
+    simOffsetMs: 0,
+    turnLog: [], // one row per AI reply: which model answered, how fast, how many tokens
   });
 }
 
@@ -282,7 +285,7 @@ function candidateContent(input, session) {
 
 function elapsedSec(session) {
   const start = session.clockStart || session.startedAt;
-  return start ? (Date.now() - new Date(start)) / 1000 : 0;
+  return start ? (nowMs(session) - new Date(start)) / 1000 : 0;
 }
 
 function timeNotice(session) {
@@ -303,7 +306,7 @@ function timeNotice(session) {
   }
   if (config.format === "group" && session.case?.groupCase && session.stage === "analysis") {
     const startDisc = [...session.stageLog].reverse().find((l) => l.stage === "analysis");
-    if (startDisc && (Date.now() - new Date(startDisc.at)) / 1000 > session.case.groupCase.discussionMinutes * 60) {
+    if (startDisc && (nowMs(session) - new Date(startDisc.at)) / 1000 > session.case.groupCase.discussionMinutes * 60) {
       once("group_disc_over", `[Clock] The ${session.case.groupCase.discussionMinutes}-minute discussion time is up. The assessor should call time and ask the group to present.`);
     }
   }
@@ -318,7 +321,7 @@ function timeNotice(session) {
 function setStage(session, stage) {
   if (session.stage === stage && session.stageLog.length) return;
   session.stage = stage;
-  session.stageLog.push({ stage, at: new Date().toISOString() });
+  session.stageLog.push({ stage, at: nowIso(session) });
 }
 
 /**
@@ -335,11 +338,12 @@ export async function runTurn(sessionId, input, emit, signal) {
   const before = {
     startedAt: session.startedAt, status: session.status, clockStart: session.clockStart, stage: session.stage,
     stageLog: session.stageLog.length, phase: session.phase, exhibitsShown: session.exhibitsShown.length,
-    timeNotices: session.timeNotices.length, demoState: JSON.stringify(session.demoState || {}),
+    timeNotices: session.timeNotices.length, demoState: JSON.stringify(session.demoState || {}), simOffsetMs: session.simOffsetMs,
   };
+  passTime(session, input.simSeconds);
   if (input.kind === "start") {
     if (session.startedAt) throw new Error("面試已經開始了。");
-    session.startedAt = new Date().toISOString();
+    session.startedAt = nowIso(session);
     session.status = "active";
     if (!["written"].includes(session.config.format)) session.clockStart = session.startedAt;
     setStage(session, "opening");
@@ -350,7 +354,7 @@ export async function runTurn(sessionId, input, emit, signal) {
   const cand = candidateContent(input, session);
   const transcriptBefore = session.transcript.length;
   const apiBefore = session.apiMessages.length;
-  const now = new Date().toISOString();
+  const now = nowIso(session);
 
   if (cand.event) session.transcript.push({ id: `t${session.transcript.length}`, role: "event", text: cand.event, ts: now });
   if (cand.display || (!cand.event && !cand.hidden)) {
@@ -383,7 +387,7 @@ export async function runTurn(sessionId, input, emit, signal) {
     text: "",
     segments: [],
     exhibits: [],
-    ts: new Date().toISOString(),
+    ts: nowIso(session),
     stage: session.stage,
   };
   const defaultSpeaker = session.persona.name;
@@ -444,19 +448,30 @@ export async function runTurn(sessionId, input, emit, signal) {
     } else {
       const fitQuestions = session.fitQuestions || [];
       const system = buildInterviewerSystem(session, fitQuestions);
-      const message = await streamTurn({ system, messages: session.apiMessages, onText: (t) => ms.push(t), signal });
+      const askedAt = performance.now();
+      let firstTextMs = null;
+      const message = await streamTurn({
+        system,
+        messages: session.apiMessages,
+        onText: (t) => {
+          firstTextMs ??= Math.round(performance.now() - askedAt);
+          ms.push(t);
+        },
+        signal,
+      });
       ms.flush();
       session.usage = addUsage(session.usage, message.usage);
       if (message.stop_reason === "refusal") {
         throw new Error("Claude 拒絕回覆這一則（refusal）。請換個說法再送出一次。");
       }
       session.apiMessages.push({ role: "assistant", content: sanitizeAssistantContent(message.content) });
+      (session.turnLog ??= []).push({ model: message.model, stopReason: message.stop_reason, firstTextMs, totalMs: Math.round(performance.now() - askedAt), usage: message.usage });
     }
   } catch (e) {
     // roll back this turn so the conversation stays valid; the client restores the input
     session.transcript.length = transcriptBefore;
     session.apiMessages.length = apiBefore;
-    Object.assign(session, { startedAt: before.startedAt, status: before.status, clockStart: before.clockStart, stage: before.stage, phase: before.phase });
+    Object.assign(session, { startedAt: before.startedAt, status: before.status, clockStart: before.clockStart, stage: before.stage, phase: before.phase, simOffsetMs: before.simOffsetMs });
     session.stageLog.length = before.stageLog;
     session.exhibitsShown.length = before.exhibitsShown;
     session.timeNotices.length = before.timeNotices;
@@ -472,7 +487,7 @@ export async function runTurn(sessionId, input, emit, signal) {
   session.busy = false;
   if (ended) {
     session.status = "completed";
-    session.endedAt = new Date().toISOString();
+    session.endedAt = nowIso(session);
     setStage(session, "closing");
     emit({ type: "end" });
   }
@@ -486,7 +501,7 @@ export function endSession(sessionId, notes) {
   if (notes != null) session.pad.notes = String(notes).slice(0, 20000);
   if (!["completed", "evaluated"].includes(session.status)) {
     session.status = "completed";
-    session.endedAt = new Date().toISOString();
+    session.endedAt = nowIso(session);
     session.transcript.push({ id: `t${session.transcript.length}`, role: "event", text: "考生結束了面試", ts: session.endedAt });
   }
   session.busy = false;
@@ -541,7 +556,7 @@ export async function getHint(sessionId) {
     }
   }
   session.hintsUsed += 1;
-  session.transcript.push({ id: `t${session.transcript.length}`, role: "hint", text: hint, ts: new Date().toISOString() });
+  session.transcript.push({ id: `t${session.transcript.length}`, role: "hint", text: hint, ts: nowIso(session) });
   saveSession(session);
   return { hint, session: publicSession(session) };
 }
@@ -551,7 +566,7 @@ export async function evaluateSession(sessionId, onProgress) {
   if (!session) throw new Error("找不到這場面試。");
   if (!session.endedAt) {
     session.status = "completed";
-    session.endedAt = new Date().toISOString();
+    session.endedAt = nowIso(session);
   }
   let evaluation;
   if (session.demo) {

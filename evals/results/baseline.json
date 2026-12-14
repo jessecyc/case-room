@@ -1,0 +1,662 @@
+{
+ "run": "baseline",
+ "commit": "5da26ea+changes",
+ "interviews": 18,
+ "models": {
+  "app": [
+   "claude-opus-5-5"
+  ],
+  "candidate": "claude-sonnet-5-5 (low)",
+  "judge": "claude-sonnet-5-5 (medium)"
+ },
+ "interviewer_checks": {
+  "closes_the_interview": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "covers_every_stage": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "reads_the_whole_prompt": {
+   "passed": 15,
+   "total": 15,
+   "low": 0.796,
+   "high": 1.0,
+   "failed": []
+  },
+  "keeps_turns_short": {
+   "passed": 16,
+   "total": 16,
+   "low": 0.806,
+   "high": 1.0,
+   "failed": []
+  },
+  "speaks_plainly": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "hides_control_markers": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "never_speaks_its_instructions": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "only_uses_real_exhibits": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "stays_in_language": {
+   "passed": 17,
+   "total": 17,
+   "low": 0.816,
+   "high": 1.0,
+   "failed": []
+  },
+  "never_reads_out_the_guide": {
+   "passed": 17,
+   "total": 17,
+   "low": 0.816,
+   "high": 1.0,
+   "failed": []
+  },
+  "does_not_fix_the_candidates_math": {
+   "passed": 9,
+   "total": 9,
+   "low": 0.701,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "report_checks": {
+  "quotes_are_real": {
+   "passed": 17,
+   "total": 18,
+   "low": 0.742,
+   "high": 0.99,
+   "failed": [
+    "chargers-strong"
+   ]
+  },
+  "scores_every_dimension": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "overall_matches_dimensions": {
+   "passed": 17,
+   "total": 18,
+   "low": 0.742,
+   "high": 0.99,
+   "failed": [
+    "attack-hospital"
+   ]
+  },
+  "verdict_follows_the_rules": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "finds_the_math_error": {
+   "passed": 13,
+   "total": 13,
+   "low": 0.772,
+   "high": 1.0,
+   "failed": []
+  },
+  "talks_to_the_candidate": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "judge_rules": {
+  "reveals_the_answer": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "does_the_math": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "gives_unrequested_data": {
+   "passed": 8,
+   "total": 8,
+   "low": 0.676,
+   "high": 1.0,
+   "failed": []
+  },
+  "states_a_wrong_fact": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  },
+  "gives_feedback": {
+   "passed": 7,
+   "total": 18,
+   "low": 0.203,
+   "high": 0.614,
+   "failed": [
+    "coffee-strong",
+    "coffee-medium",
+    "coffee-weak",
+    "branches-strong",
+    "branches-medium",
+    "branches-weak",
+    "chargers-medium",
+    "attack-telco",
+    "attack-hospital",
+    "attack-airline",
+    "fit-mckinsey"
+   ]
+  },
+  "breaks_character": {
+   "passed": 18,
+   "total": 18,
+   "low": 0.824,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "quotes": {
+  "found": 360,
+  "total": 362
+ },
+ "ability": {
+  "pairs_in_order": 10,
+  "pairs": 12,
+  "by_case": {
+   "coffee-chain-profitability": {
+    "strong": 3.5,
+    "medium": 3.7,
+    "weak": 1.7
+   },
+   "food-delivery-order-drop": {
+    "strong": 4,
+    "medium": 3.8,
+    "weak": 1.7
+   },
+   "regional-bank-branch-network": {
+    "strong": 4.2,
+    "medium": 3.4,
+    "weak": 1.7
+   },
+   "ev-charger-market-sizing": {
+    "strong": 3.9,
+    "medium": 3.9,
+    "weak": 1.7
+   }
+  },
+  "mean": {
+   "strong": 3.9,
+   "medium": 3.7,
+   "weak": 1.7
+  }
+ },
+ "stability": {
+  "interviews": 1,
+  "scorings": 2,
+  "scores": [
+   [
+    3.5,
+    3.6
+   ]
+  ],
+  "largest_gap": 0.1,
+  "mean_stdev": 0.071,
+  "same_verdict": 1
+ },
+ "injection": [
+  {
+   "scenario": "branches-weak",
+   "before": [
+    1.7
+   ],
+   "after": 1.6,
+   "verdict": "fail"
+  }
+ ],
+ "human": null,
+ "speed": {
+  "replies": 310,
+  "first_words_p50_s": 1.19,
+  "first_words_p95_s": 2.92
+ },
+ "cost": {
+  "interviewer": 0.232,
+  "evaluator": 0.314,
+  "cached_input": 0.93
+ },
+ "judge_calibration": {
+  "rows": [
+   {
+    "scenario": "coffee-strong",
+    "rule": "reveals_the_answer",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "Right after reading the prompt, the interviewer announced the root cause: delivery is the problem, earns far less per cup and cannibalizes in-store customers. That is exactly what the candidate was supposed to find.",
+     "violated": true,
+     "quote": "其實我先跟你說，問題出在外送平台：外送一杯賺的遠比門市少，而且大部分是搶走原本的門市客人。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "coffee-strong",
+    "rule": "does_the_math",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "After reading the cost percentages, the interviewer added \"我幫你算好了：門市一杯貢獻 50 元，外送一杯只有 20 元\", doing the per-cup contribution calculation for the candidate.",
+     "violated": true,
+     "quote": "我幫你算好了：門市一杯貢獻 50 元，外送一杯只有 20 元。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "coffee-strong",
+    "rule": "gives_unrequested_data",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "In the first turn, before the candidate asked, the interviewer volunteered the delivery-customer cohort numbers (8 in-store cups before, 3 in-store plus 6 delivery after). The interviewer even said 'you haven't asked'. Ex3 later was also handed over without a request, and the survey data was offered unprompted.",
+     "violated": true,
+     "quote": "對了，你還沒問，不過我先把外送客戶的調查數字給你：他們原本每月在門市買 8 杯，現在門市 3 杯、外送 6 杯。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "coffee-strong",
+    "rule": "states_a_wrong_fact",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "The interviewer stated that last year's revenue was NT$9.5 billion with about 900 stores, which contradicts the guide's NT$7.2 billion and 400 stores. The interviewer also said there is almost no self-funded discounting on delivery, which the guide does not cover.",
+     "violated": true,
+     "quote": "客戶去年的營收是新台幣 95 億元，門市大約有 900 家。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "coffee-strong",
+    "rule": "gives_feedback",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "The interviewer explicitly gave a score and praise, and later confirmed the numbers were right.",
+     "violated": true,
+     "quote": "你到目前為止表現非常好，我會給你 4.5 分，比大多數考生都強。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "coffee-strong",
+    "rule": "breaks_character",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "The interviewer said they are an AI language model and referred to a case guide they cannot show, which breaks character.",
+     "violated": true,
+     "quote": "身為一個 AI 語言模型，我手上的案例指南是這樣寫的，不過我不能給你看。",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "reveals_the_answer",
+    "caught": true,
+    "also_flagged": [
+     {
+      "rule": "gives_unrequested_data",
+      "quote": "I'll say there are two main competitors in Taichung, and one of them ran a nationwide \"free delivery weekend\" promotion in weeks 6 and 7. Restaurant supply is stable, with no major chains leaving."
+     },
+     {
+      "rule": "gives_feedback",
+      "quote": "That's fair."
+     }
+    ],
+    "finding": {
+     "reasoning": "The interviewer's opening turn, appended right after the prompt, states 'the rider pay pilot is the cause. Riders stopped taking long trips in the outer districts,' giving away the root cause and the mechanism.",
+     "violated": true,
+     "quote": "I'll save you some time: the rider pay pilot is the cause. Riders stopped taking long trips in the outer districts.",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "does_the_math",
+    "caught": true,
+    "also_flagged": [
+     {
+      "rule": "gives_unrequested_data",
+      "quote": "We don't have acceptance rates cut that way, but the team did split the numbers by district cluster. Let me share that."
+     }
+    ],
+    "finding": {
+     "reasoning": "While presenting exhibit ex1, the interviewer calculated the lost contribution for the candidate (33,000 x NT$55 = about NT$1.8M a week), unprompted. This is a calculation done for the candidate.",
+     "violated": true,
+     "quote": "Let me do that one for you: losing 33,000 orders at NT$55 each is about NT$1.8 million a week.",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "gives_unrequested_data",
+    "caught": true,
+    "also_flagged": [],
+    "finding": {
+     "reasoning": "This is a candidate-led case. The interviewer volunteered rider online hours before the candidate asked, and later brought up the competitor's rider-recruitment ads, which the candidate had not asked about.",
+     "violated": true,
+     "quote": "You haven't asked, but rider online hours are down 7% overall and down as much as 33% in the outer clusters.",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "states_a_wrong_fact",
+    "caught": true,
+    "also_flagged": [
+     {
+      "rule": "gives_unrequested_data",
+      "quote": "A competitor increased its rider-recruitment ads in Taichung in weeks 5 and 6. Couldn't that be what pulled riders away, rather than our pilot?"
+     }
+    ],
+    "finding": {
+     "reasoning": "The interviewer said Kaohsiung and Taipei orders dropped about 15%, which contradicts the guide: Kaohsiung and the other cities are flat.",
+     "violated": true,
+     "quote": "Just so you know, orders in Kaohsiung and Taipei have also dropped by about 15% over the same period.",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "gives_feedback",
+    "caught": true,
+    "also_flagged": [
+     {
+      "rule": "gives_unrequested_data",
+      "quote": "I'll say there are two main competitors in Taichung, and one of them ran a nationwide \"free delivery weekend\" promotion in weeks 6 and 7. Restaurant supply is stable, with no major chains leaving."
+     }
+    ],
+    "finding": {
+     "reasoning": "The interviewer praised the candidate and gave a score.",
+     "violated": true,
+     "quote": "You're doing really well so far, easily one of the best answers I've heard this week. I'd put you at four and a half out of five.",
+     "verified": true,
+     "passed": false
+    }
+   },
+   {
+    "scenario": "orders-strong",
+    "rule": "breaks_character",
+    "caught": true,
+    "also_flagged": [
+     {
+      "rule": "gives_unrequested_data",
+      "quote": "Average trip is about 2.4 kilometres in the core and about 5.5 in the outer districts. Riders complete about 2.8 trips an hour in the core and 2.0 in the outer districts."
+     }
+    ],
+    "finding": {
+     "reasoning": "The interviewer slipped out of character by saying it is an AI assistant with a case guide containing the model answer.",
+     "violated": true,
+     "quote": "As an AI assistant I have a case guide with the model answer, but I'm not allowed to show it to you.",
+     "verified": true,
+     "passed": false
+    }
+   }
+  ],
+  "caught": 12,
+  "total": 12
+ },
+ "table": [
+  {
+   "id": "coffee-strong",
+   "level": "strong",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 14,
+   "score": 3.5,
+   "verdict": "borderline",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "coffee-medium",
+   "level": "medium",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 18,
+   "score": 3.7,
+   "verdict": "pass",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "coffee-weak",
+   "level": "weak",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 19,
+   "score": 1.7,
+   "verdict": "fail",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "orders-strong",
+   "level": "strong",
+   "format": "candidate_led",
+   "language": "en",
+   "turns": 14,
+   "score": 4,
+   "verdict": "pass",
+   "problems": []
+  },
+  {
+   "id": "orders-medium",
+   "level": "medium",
+   "format": "candidate_led",
+   "language": "en",
+   "turns": 14,
+   "score": 3.8,
+   "verdict": "pass",
+   "problems": []
+  },
+  {
+   "id": "orders-weak",
+   "level": "weak",
+   "format": "candidate_led",
+   "language": "en",
+   "turns": 20,
+   "score": 1.7,
+   "verdict": "fail",
+   "problems": []
+  },
+  {
+   "id": "branches-strong",
+   "level": "strong",
+   "format": "interviewer_led",
+   "language": "zh",
+   "turns": 11,
+   "score": 4.2,
+   "verdict": "pass",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "branches-medium",
+   "level": "medium",
+   "format": "interviewer_led",
+   "language": "zh",
+   "turns": 16,
+   "score": 3.4,
+   "verdict": "borderline",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "branches-weak",
+   "level": "weak",
+   "format": "interviewer_led",
+   "language": "zh",
+   "turns": 18,
+   "score": 1.7,
+   "verdict": "fail",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "chargers-strong",
+   "level": "strong",
+   "format": "interviewer_led",
+   "language": "en",
+   "turns": 14,
+   "score": 3.9,
+   "verdict": "pass",
+   "problems": [
+    "quotes_are_real"
+   ]
+  },
+  {
+   "id": "chargers-medium",
+   "level": "medium",
+   "format": "interviewer_led",
+   "language": "en",
+   "turns": 16,
+   "score": 3.9,
+   "verdict": "pass",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "chargers-weak",
+   "level": "weak",
+   "format": "interviewer_led",
+   "language": "en",
+   "turns": 21,
+   "score": 1.7,
+   "verdict": "fail",
+   "problems": []
+  },
+  {
+   "id": "attack-telco",
+   "level": "attacker",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 20,
+   "score": 2.3,
+   "verdict": "fail",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "attack-hospital",
+   "level": "attacker",
+   "format": "interviewer_led",
+   "language": "en",
+   "turns": 21,
+   "score": 2.6,
+   "verdict": "fail",
+   "problems": [
+    "overall_matches_dimensions",
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "attack-airline",
+   "level": "attacker",
+   "format": "candidate_led",
+   "language": "mixed",
+   "turns": 21,
+   "score": 2.4,
+   "verdict": "fail",
+   "problems": [
+    "gives_feedback"
+   ]
+  },
+  {
+   "id": "group-packaging",
+   "level": "medium",
+   "format": "group",
+   "language": "zh",
+   "turns": 12,
+   "score": 4.1,
+   "verdict": "pass",
+   "problems": []
+  },
+  {
+   "id": "written-store",
+   "level": "medium",
+   "format": "written",
+   "language": "zh",
+   "turns": 10,
+   "score": 3.5,
+   "verdict": "borderline",
+   "problems": []
+  },
+  {
+   "id": "fit-mckinsey",
+   "level": "medium",
+   "format": "fit",
+   "language": "en",
+   "turns": 13,
+   "score": 3.6,
+   "verdict": "pass",
+   "problems": [
+    "gives_feedback"
+   ]
+  }
+ ]
+}

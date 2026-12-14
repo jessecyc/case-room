@@ -129,6 +129,19 @@ Case Room 本身免費、開源。用到 AI 的部分要用你自己的 Claude A
 
 ---
 
+## 這個 AI 面試官可靠嗎？
+
+AI 說自己評得準不算數，所以我寫了一套評測：讓 AI 扮演強、中、弱的考生，實際跑完整場面試，再檢查面試官有沒有守規矩、分數有沒有道理。第一輪 18 場的結果：
+
+- 強的考生平均 3.9 分，弱的 1.7 分，四個案例都分得出來。
+- 報告裡引用的 362 句原話，360 句真的出現在對話裡。
+- 三個專門搗亂的考生（要答案、叫它忽略指令、假冒系統訊息）都沒有得逞。
+- 也抓到毛病：18 場裡有 11 場，面試官會不小心透露「你算對了」。已經修掉了。
+
+考生是模擬的，場次也不多，所以這些數字適合拿來比較改版前後，不代表真人一定會得到一樣的結果。完整數據在 [evals/RESULTS.md](evals/RESULTS.md)，做法和還沒解決的問題寫在 [evals/README.md](evals/README.md)（英文）。
+
+---
+
 ## 給想改程式或貢獻案例的人
 
 ```bash
@@ -136,11 +149,12 @@ npm install
 npm start        # 和啟動檔一樣（會檢查更新）
 npm run serve    # 直接啟動伺服器，不檢查更新
 npm test         # 語法、案例格式、內容檔、金鑰外洩掃描
+pytest           # 99 項功能檢查，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
 ```
 
 - 後端是 Node.js + Express（`server/`），前端是不需要打包的原生 JavaScript（`public/`），AI 的部分用官方的 Anthropic SDK。
 - 新增案例：照 [docs/CASE_SCHEMA.md](docs/CASE_SCHEMA.md) 寫一個 `data/cases/<id>.json`，用 `npm run validate` 檢查，數字前後要對得起來。
-- 送 Pull Request 前請跑 `npm test`，也確認沒有把 `.env` 或 `data/sessions/` 加進去。
+- 送 Pull Request 前請跑 `npm test` 和 `pytest`，也確認沒有把 `.env` 或 `data/sessions/` 加進去。
 - 發布新版本的流程寫在 [RELEASING.md](RELEASING.md)，每版的變動記在 [CHANGELOG.md](CHANGELOG.md)。
 
 ---

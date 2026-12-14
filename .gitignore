@@ -29,3 +29,12 @@ desktop.ini
 .idea/
 *.log
 npm-debug.log*
+
+# ── Python tests and evals ──────────────────────────────────
+.venv/
+__pycache__/
+.pytest_cache/
+# raw eval runs (full transcripts) and personal ratings stay on this computer
+evals/runs/
+evals/ratings/
+*.egg-info/

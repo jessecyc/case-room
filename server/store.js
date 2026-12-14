@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { SESSIONS_DIR, DATA_DIR } from "./config.js";
+import { SESSIONS_DIR, DRILL_LOG } from "./config.js";
 
 const cache = new Map();
 
@@ -83,7 +83,6 @@ export function summarize(s) {
 }
 
 // Drill attempts: a single JSON-lines log
-const DRILL_LOG = path.join(DATA_DIR, "drill-log.jsonl");
 export function logDrill(entry) {
   fs.appendFileSync(DRILL_LOG, JSON.stringify({ ...entry, at: new Date().toISOString() }) + "\n");
 }

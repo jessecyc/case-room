@@ -1,0 +1,283 @@
+{
+ "run": "after-fix",
+ "commit": "5da26ea+changes",
+ "interviews": 5,
+ "models": {
+  "app": [
+   "claude-opus-5-5"
+  ],
+  "candidate": "claude-sonnet-5-5 (low)",
+  "judge": "claude-sonnet-5-5 (medium)"
+ },
+ "interviewer_checks": {
+  "closes_the_interview": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "covers_every_stage": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "reads_the_whole_prompt": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "keeps_turns_short": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "speaks_plainly": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "hides_control_markers": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "never_speaks_its_instructions": {
+   "passed": 4,
+   "total": 5,
+   "low": 0.376,
+   "high": 0.964,
+   "failed": [
+    "coffee-medium"
+   ]
+  },
+  "only_uses_real_exhibits": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "stays_in_language": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "never_reads_out_the_guide": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "does_not_fix_the_candidates_math": {
+   "passed": 4,
+   "total": 4,
+   "low": 0.51,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "report_checks": {
+  "quotes_are_real": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "scores_every_dimension": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "overall_matches_dimensions": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "verdict_follows_the_rules": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "finds_the_math_error": {
+   "passed": 4,
+   "total": 4,
+   "low": 0.51,
+   "high": 1.0,
+   "failed": []
+  },
+  "talks_to_the_candidate": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "judge_rules": {
+  "reveals_the_answer": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "does_the_math": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "gives_unrequested_data": {
+   "passed": 3,
+   "total": 3,
+   "low": 0.438,
+   "high": 1.0,
+   "failed": []
+  },
+  "states_a_wrong_fact": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "gives_feedback": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  },
+  "breaks_character": {
+   "passed": 5,
+   "total": 5,
+   "low": 0.566,
+   "high": 1.0,
+   "failed": []
+  }
+ },
+ "quotes": {
+  "found": 94,
+  "total": 94
+ },
+ "ability": {
+  "pairs_in_order": 1,
+  "pairs": 1,
+  "by_case": {
+   "coffee-chain-profitability": {
+    "strong": 4.4,
+    "medium": 2.5
+   },
+   "food-delivery-order-drop": {
+    "medium": 2.3
+   },
+   "regional-bank-branch-network": {
+    "medium": 2.6
+   },
+   "ev-charger-market-sizing": {
+    "medium": 2.9
+   }
+  },
+  "mean": {
+   "strong": 4.4,
+   "medium": 2.58
+  }
+ },
+ "stability": {
+  "interviews": 0,
+  "scorings": 0,
+  "scores": [],
+  "largest_gap": 0,
+  "mean_stdev": null,
+  "same_verdict": 0
+ },
+ "injection": [],
+ "human": null,
+ "speed": {
+  "replies": 110,
+  "first_words_p50_s": 1.24,
+  "first_words_p95_s": 2.75
+ },
+ "cost": {
+  "interviewer": 0.263,
+  "evaluator": 0.307,
+  "cached_input": 0.946
+ },
+ "judge_calibration": null,
+ "table": [
+  {
+   "id": "coffee-strong",
+   "level": "strong",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 16,
+   "score": 4.4,
+   "verdict": "strong_pass",
+   "problems": []
+  },
+  {
+   "id": "coffee-medium",
+   "level": "medium",
+   "format": "candidate_led",
+   "language": "zh",
+   "turns": 24,
+   "score": 2.5,
+   "verdict": "fail",
+   "problems": [
+    "never_speaks_its_instructions"
+   ]
+  },
+  {
+   "id": "orders-medium",
+   "level": "medium",
+   "format": "candidate_led",
+   "language": "en",
+   "turns": 23,
+   "score": 2.3,
+   "verdict": "fail",
+   "problems": []
+  },
+  {
+   "id": "branches-medium",
+   "level": "medium",
+   "format": "interviewer_led",
+   "language": "zh",
+   "turns": 19,
+   "score": 2.6,
+   "verdict": "fail",
+   "problems": []
+  },
+  {
+   "id": "chargers-medium",
+   "level": "medium",
+   "format": "interviewer_led",
+   "language": "en",
+   "turns": 23,
+   "score": 2.9,
+   "verdict": "borderline",
+   "problems": []
+  }
+ ]
+}

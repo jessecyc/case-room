@@ -10,6 +10,10 @@ import {
   DrillGradeSchema, buildDrillSystem, buildDrillUser,
 } from "./prompts/support.js";
 
+function repairPrompt(req, errors, previous) {
+  return `${buildGeneratorUser(req)}\n\nYour previous attempt had these schema problems; write the whole case again and fix them:\n- ${errors.join("\n- ")}\n\nPrevious attempt:\n${JSON.stringify(previous)}`;
+}
+
 export async function generateCase(req, onProgress) {
   if (!isApiReady()) throw new Error("AI 產生案例需要 Claude API。請先到「設定」貼上 API 金鑰並測試連線。");
   const schemaDoc = fs.readFileSync(path.join(ROOT, "docs", "CASE_SCHEMA.md"), "utf8");
@@ -34,7 +38,15 @@ export async function generateCase(req, onProgress) {
       }
       throw new Error(friendlyError(e));
     }
-    const c = normalizeGeneratedCase(r.data);
+    let c;
+    try {
+      c = normalizeGeneratedCase(r.data);
+    } catch (e) {
+      // a field of the wrong type (e.g. text where a list belongs): ask for a repair like any other problem
+      lastErrors = [e.message];
+      user = repairPrompt(req, lastErrors, r.data);
+      continue;
+    }
     // unique id
     const existing = new Set(allCases().map((x) => x.id));
     let id = String(c.id || "generated-case").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "generated-case";
@@ -49,7 +61,7 @@ export async function generateCase(req, onProgress) {
       return c;
     }
     lastErrors = errors;
-    user = `${buildGeneratorUser(req)}\n\nYour previous attempt had these schema problems; write the whole case again and fix them:\n- ${errors.join("\n- ")}\n\nPrevious attempt:\n${JSON.stringify(r.data)}`;
+    user = repairPrompt(req, errors, r.data);
   }
   throw new Error(`AI 產生的案例未通過格式檢查：${lastErrors.slice(0, 3).join("；")}`);
 }

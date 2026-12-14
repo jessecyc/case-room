@@ -23,6 +23,15 @@
 
 前端為原生 ES modules，不需要建置工具。
 
+開發用（一般使用者不需要）：Python 3.11 以上，套件 `anthropic`、`httpx2`、`pydantic`、`pytest`，見 `pyproject.toml`。
+
+### 測試與評測用的環境變數
+
+| 變數 | 用途 |
+|---|---|
+| `CASEROOM_USER_DIR` | 個人檔案（金鑰、面試紀錄、設定）改放這個資料夾，讓測試不會碰到真正的資料 |
+| `CASEROOM_SIM_CLOCK=1` | 面試時鐘可以快轉（`simSeconds`），讓模擬面試有正常的時間壓力；沒設定時完全無效 |
+
 ## Claude API 使用方式
 
 | 用途 | 呼叫 | 預設思考深度（effort） |
@@ -47,7 +56,7 @@
 - [x] 面試官人設（姓名、職稱、辦公室、個人背景）每場固定
 - [x] 練習／實戰模式、首輪／終輪、面試官風格（友善／中立／嚴格）、時長、fit 開關與時間
 - [x] 語言：中文、英文、中英混合
-- [x] 資訊紀律：被問到才給數據、不透露解答、提示階梯、挑戰與追問、終輪矛盾資訊
+- [x] 資訊紀律：被問到才給數據、不透露解答、不透露答得對不對、提示階梯、挑戰與追問、終輪矛盾資訊
 - [x] 階段追蹤、圖表出示、思考／準備／閱讀計時、時間提醒、自動結束
 - [x] 筆記紙（自動儲存、展示給面試官）、圖表分頁、資料包、投影片編輯、計算機（數據型案例）
 - [x] 語音輸入（Web Speech API）與語音朗讀（多發言者不同音高）
@@ -75,6 +84,8 @@
 - [x] 開源與安全：MIT 授權、SECURITY.md、強化的 .gitignore（金鑰、個人紀錄、設定、本機工具與私人開發紀錄不上傳）、.gitattributes；伺服器防護（只聽本機、拒絕非本機 Host 防 DNS rebinding、寫入必須同源且為 JSON、金鑰與設定只能從本機修改、移除 x-powered-by、HOST 對外時啟動警告）；`npm test` 自我檢查（語法、案例、內容、金鑰掃描）與 GitHub Actions CI（Node 20、22）
 - [x] 響應式版面（桌機三欄、平板與手機單欄＋筆記抽屜）、鍵盤焦點、減少動態效果
 - [x] 環境檢查（npm run check）
+- [x] 功能檢查（`tests/contract/`，pytest）：99 項，從外部透過 HTTP 檢查每一項功能，用假的 Claude API，不需要金鑰也不花錢；CI 每次 push 都會跑。換後端時用同一套確認功能沒有少（`CASEROOM_SERVER_CMD` 可指定要測的伺服器）
+- [x] AI 評測（`evals/`，Python）：18 場模擬面試、17 項程式檢查、AI 評審 6 條規則（以故意植入的違規校準）、重複評分與分數操縱測試、人工評分頁、花費上限；結果在 `evals/RESULTS.md`
 - [x] 一鍵啟動：`Case Room.bat`（Windows，缺 Node.js 時以中文對話框詢問並用 winget 安裝）、`Case Room.command`（macOS，Homebrew 或官網）、`case-room.sh`（Linux）；`scripts/launcher.mjs` 負責安裝套件、自動更新、啟動並開啟瀏覽器、重複啟動時只開網頁、更新後自動重新啟動伺服器
 - [x] 自動更新：從 GitHub `jessecyc/case-room` 的 Latest release 下載 tarball，在記憶體中解壓並覆蓋程式檔，永不動到 `.env` 與 `data/` 中的個人資料；移除上一版有、新版沒有的程式檔；依賴變動時自動 `npm install`；git 安裝只提醒不修改；可在設定關閉（`scripts/updater.mjs`、`GET /api/update`、`POST /api/update/apply`）
 - [x] 首次設定精靈：四步驟引導取得並貼上自己的 Claude API 金鑰；儲存前先驗證，錯誤金鑰不會覆蓋可用的金鑰；額度不足等錯誤有明確說明

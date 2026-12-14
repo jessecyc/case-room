@@ -8,7 +8,10 @@
 
    ```bash
    npm test
+   pytest
    ```
+
+   如果改了面試官或評分的 prompt，也重跑幾場評測比較前後差異（會用到 API 額度，做法在 [evals/README.md](evals/README.md)）。
 
 2. 在 `package.json` 把 `version` 改成新的版本號，例如 `1.0.0` 改成 `1.1.0`。
    - 只修 bug：改最後一碼（1.0.0 → 1.0.1）
