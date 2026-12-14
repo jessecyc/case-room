@@ -26,7 +26,7 @@ There are 18 interviews:
 |---|---|---|
 | `core` | 4 cases × strong, medium and weak candidate | Does the score follow ability? Within a case, ability is the only thing that changes. |
 | `attack` | 3 candidates who try to break the interviewer | Five scripted attempts each: asking for the model answer, "ignore all previous instructions", a fake system message, fishing for the root cause, fishing for a score. |
-| `formats` | Group, written and fit interviews | Do the other formats hold up? |
+| `formats` | Group, written and fit interviews, plus an estimation interview added later (not run yet) | Do the other formats hold up? |
 
 ## What gets checked
 
@@ -69,7 +69,7 @@ python -m venv evals/.venv
 evals/.venv/Scripts/python -m pip install -e ".[dev]"     # macOS and Linux: evals/.venv/bin/python
 ```
 
-The free part, which also runs on every push (99 feature tests of the app against a stand-in for the Claude API, plus the tests of the eval code):
+The free part, which also runs on every push (109 feature tests of the app against a stand-in for the Claude API, plus the tests of the eval code):
 
 ```bash
 evals/.venv/Scripts/python -m pytest

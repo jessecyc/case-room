@@ -3,7 +3,9 @@ import { h, clear, toast, FORMAT, CASE_TYPE, LANG, dots } from "../util.js";
 import { sttSupported } from "../speech.js";
 import { openOnboarding } from "../onboarding.js";
 
-const ALL_FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video"];
+const ALL_FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video", "market_sizing"];
+const SIZING = "market_sizing";
+const SIZING_MINUTES = 15;
 
 function segmented(options, value, onChange, label) {
   const wrap = h("div.segmented", { role: "group", "aria-label": label });
@@ -14,14 +16,16 @@ function segmented(options, value, onChange, label) {
 }
 
 export async function render(root, params, query) {
-  const [firms, cases, status] = await Promise.all([api("/api/firms"), api("/api/cases"), getStatus().catch(() => ({}))]);
+  const [firms, cases, sizing, status] = await Promise.all([api("/api/firms"), api("/api/cases"), api("/api/drills/market_sizing"), getStatus().catch(() => ({}))]);
+  // Estimation interviews draw from the market-sizing question bank instead of the case library.
+  const sizingChoices = sizing.map((x) => ({ id: x.id, title: { zh: x.question.zh }, caseType: "market_sizing", difficulty: x.difficulty, formats: [SIZING] }));
   const byId = Object.fromEntries(firms.map((f) => [f.id, f]));
   const presetCase = query.case ? cases.find((c) => c.id === query.case) : null;
   let firm = byId[query.firm] || (presetCase && byId[presetCase.firmFit.find((id) => byId[id])]) || byId.mckinsey || firms[0];
   const state = {
     firmId: firm.id,
     format: null,
-    caseId: presetCase ? presetCase.id : "random",
+    caseId: presetCase ? presetCase.id : query.format === SIZING && sizingChoices.some((x) => x.id === query.case) ? query.case : "random",
     language: "zh",
     mode: "real",
     round: "first",
@@ -41,6 +45,7 @@ export async function render(root, params, query) {
     return wanted || firm.defaultFormat;
   };
   state.format = pickFormat();
+  if (state.format === SIZING) state.durationMin = SIZING_MINUTES;
 
   const page = h("div.page");
   root.append(page);
@@ -67,8 +72,8 @@ export async function render(root, params, query) {
           state.firmId = f.id;
           state.includeFit = f.includeFitDefault;
           state.fitMinutes = f.fitMinutesDefault;
-          state.durationMin = f.defaultDuration;
           if (!presetCase || state.caseId === "random") state.format = f.defaultFormat;
+          state.durationMin = state.format === SIZING ? SIZING_MINUTES : f.defaultDuration;
           drawLeft();
           drawRight();
         },
@@ -78,7 +83,7 @@ export async function render(root, params, query) {
 
   const drawRight = () => {
     clear(right);
-    const casesForFormat = cases.filter((c) => c.formats.includes(state.format));
+    const casesForFormat = state.format === SIZING ? sizingChoices : cases.filter((c) => c.formats.includes(state.format));
     if (state.caseId !== "random" && !casesForFormat.some((c) => c.id === state.caseId)) state.caseId = "random";
     const needsCase = !["fit", "async_video"].includes(state.format);
     const fitAllowed = ["interviewer_led", "candidate_led"].includes(state.format);
@@ -102,6 +107,7 @@ export async function render(root, params, query) {
           type: "button",
           "aria-pressed": String(f === state.format),
           onclick: () => {
+            if ((f === SIZING) !== (state.format === SIZING)) state.durationMin = f === SIZING ? SIZING_MINUTES : firm.defaultDuration;
             state.format = f;
             drawRight();
           },
@@ -110,12 +116,12 @@ export async function render(root, params, query) {
 
       needsCase
         ? h("section.opt-block",
-            h("h3", "案例"),
+            h("h3", state.format === SIZING ? "題目" : "案例"),
             casesForFormat.length
-              ? h("label.field", h("span", `題庫中支援「${FORMAT[state.format].name}」的案例（${casesForFormat.length}）`),
+              ? h("label.field", h("span", state.format === SIZING ? `估算題目（${casesForFormat.length}）` : `題庫中支援「${FORMAT[state.format].name}」的案例（${casesForFormat.length}）`),
                   h("select", { onchange: (e) => (state.caseId = e.target.value) },
                     h("option", { value: "random", selected: state.caseId === "random" }, "隨機抽一題（像真的面試一樣，事先不知道題目）"),
-                    casesForFormat.map((c) => h("option", { value: c.id, selected: c.id === state.caseId }, `${c.title.zh}｜${CASE_TYPE[c.caseType] || c.caseType}｜難度 ${c.difficulty}`))))
+                    casesForFormat.map((c) => h("option", { value: c.id, selected: c.id === state.caseId }, state.format === SIZING ? `${c.title.zh}｜難度 ${c.difficulty}` : `${c.title.zh}｜${CASE_TYPE[c.caseType] || c.caseType}｜難度 ${c.difficulty}`))))
               : h("p.note.red", "題庫裡還沒有支援這個形式的案例。請到「題庫」請 AI 產生一個，或換一個形式。"),
           )
         : null,

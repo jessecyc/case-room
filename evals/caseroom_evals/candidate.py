@@ -147,6 +147,7 @@ class Candidate:
             "candidate_led": "You are expected to lead: say what you want to look at and ask for data.",
             "group": "This is a group exercise with other candidates and an assessor. Keep each turn to two to four sentences.",
             "written": "This is a written case: you prepare slides, present them, then answer questions.",
+            "market_sizing": "This is an estimation interview: size one market out loud. Clarify, lay out your logic, then put numbers on it.",
             "fit": "This is a behavioural interview. Invent one consistent, realistic background (a recent graduate with internships) and tell specific stories from it. There is no calculation, so leave planted_error empty.",
         }[scenario.format]
         self.system = f"""You are playing a candidate in a consulting case interview, to test an interview simulator. Stay in character and speak like a person on a video call: usually 40 to 140 words a turn, no headings, no lists, no markdown.

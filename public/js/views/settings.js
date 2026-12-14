@@ -21,7 +21,7 @@ export async function render(root) {
             h("span.status-dot", { "aria-hidden": "true" }),
             h("div",
               h("strong", "已連線，AI 面試官可以使用"),
-              h("div.small.muted", `金鑰 ${st.keyPreview || "（使用 ant 登入）"}　存在這台電腦的 .env`),
+              h("div.small.muted", st.credMode === "referral" ? `使用推薦碼 ${st.referralPreview}，費用由提供推薦碼的人支付` : `金鑰 ${st.keyPreview || "（使用 ant 登入）"}　存在這台電腦的 .env`),
               h("div.small.muted", `模型 ${st.model}`)))
         : h("div.status-card.warn",
             h("span.status-dot", { "aria-hidden": "true" }),
@@ -29,7 +29,9 @@ export async function render(root) {
               h("strong", "還沒連上 Claude"),
               h("div.small.muted", st.credStatus === "error" ? st.message : "目前是示範模式：面試官照固定腳本進行，評分只是簡易估計。設定你自己的 API 金鑰後，AI 面試官就會上線。"))),
       h("div.btn-row", { style: { marginTop: "14px" } },
-        st.apiReady
+        st.apiReady && st.credMode === "referral"
+          ? h("button.btn", { type: "button", onclick: testConnection }, "測試連線")
+          : st.apiReady
           ? [
               h("button.btn", { type: "button", onclick: () => openOnboarding({ step: 2, onDone: () => reloadStatus() }) }, "更換金鑰"),
               h("button.btn", { type: "button", onclick: testConnection }, "測試連線"),
@@ -44,7 +46,66 @@ export async function render(root) {
   async function reloadStatus() {
     const st = await getStatus(true);
     drawApi(st);
+    drawReferral(st);
     refreshPill(true);
+  }
+
+  // ---------------------------------------------------------------- referral code
+  const referralCard = h("div");
+  function drawReferral(st) {
+    if (!st.referralAvailable) {
+      clear(referralCard, h("p.small.muted", "目前還沒有開放推薦碼。"));
+      return;
+    }
+    if (st.credMode === "referral") {
+      clear(referralCard,
+        h("div.status-card.ok",
+          h("span.status-dot", { "aria-hidden": "true" }),
+          h("div",
+            h("strong", `正在使用推薦碼 ${st.referralPreview}`),
+            h("div.small.muted", "AI 的費用由提供推薦碼的人支付。每個推薦碼每天有使用上限。"))),
+        h("div.btn-row", { style: { marginTop: "14px" } },
+          h("button.btn.ghost", { type: "button", onclick: stopReferral }, "停止使用推薦碼")));
+      return;
+    }
+    const input = h("input", { type: "text", autocomplete: "off", spellcheck: false, maxlength: 64, placeholder: "輸入推薦碼", "aria-label": "推薦碼" });
+    const msg = h("div.field-msg", { role: "status" });
+    const use = h("button.btn.primary", { type: "submit" }, "使用推薦碼");
+    clear(referralCard,
+      h("p.small", "有人給你推薦碼的話，輸入後就能直接使用 AI 面試官，不需要自己的 API 金鑰，費用由對方支付。"),
+      h("form", { onsubmit: async (e) => {
+        e.preventDefault();
+        const code = input.value.trim();
+        if (!code) return;
+        use.disabled = true;
+        msg.className = "field-msg busy";
+        msg.textContent = "正在確認推薦碼⋯";
+        try {
+          const r = await api("/api/settings/referral", { method: "POST", body: { code } });
+          setStatus(r);
+          await reloadStatus();
+          toast("推薦碼已啟用，AI 面試官可以使用了", "success");
+        } catch (err) {
+          msg.className = "field-msg error";
+          msg.textContent = err.message;
+          use.disabled = false;
+          input.focus();
+        }
+      } }, h("div.key-row", input, use), msg),
+      h("p.small.muted", st.credMode === "key" ? "使用推薦碼期間會先用推薦碼，停止使用後回到你自己的金鑰。" : null,
+        "使用推薦碼時，面試內容會經過推薦碼提供者的轉發站再送到 Claude；轉發站只計算次數，不保存內容。"));
+  }
+  async function stopReferral() {
+    const ok = await confirmDialog({
+      title: "停止使用推薦碼？",
+      message: "推薦碼會從這台電腦移除。有自己的 API 金鑰的話會改用你的金鑰，沒有的話回到示範模式。",
+      confirmText: "停止使用",
+    });
+    if (!ok) return;
+    const r = await api("/api/settings/referral", { method: "POST", body: { code: "" } });
+    setStatus(r);
+    await reloadStatus();
+    toast("已停止使用推薦碼", "success");
   }
   async function testConnection(e) {
     const btn = e.currentTarget;
@@ -132,6 +193,10 @@ export async function render(root) {
           h("p", "進階：已經安裝 Anthropic 命令列工具的人，也可以執行 ant auth login 用瀏覽器登入，不需要金鑰，然後按「重新檢查連線」。")))),
 
     h("section.sheet", { style: { marginTop: "18px" } },
+      h("h2", "推薦碼"),
+      referralCard),
+
+    h("section.sheet", { style: { marginTop: "18px" } },
       h("h2", "AI 模型與思考深度"),
       h("label.field", h("span", "模型"),
         h("select", { onchange: (e) => save({ model: e.target.value }) }, models.map((m) => h("option", { value: m.id, selected: s.model === m.id }, m.label))),
@@ -172,7 +237,8 @@ export async function render(root) {
         h("li", h("code", "data/generated/"), "：AI 產生的案例"),
         h("li", h("code", "data/drill-log.jsonl"), "：專項訓練紀錄"),
         h("li", h("code", "data/settings.json"), "：這一頁的設定"),
-        h("li", h("code", ".env"), "：你的 API 金鑰"))),
+        h("li", h("code", ".env"), "：你的 API 金鑰或推薦碼"))),
   );
   drawApi(status);
+  drawReferral(status);
 }

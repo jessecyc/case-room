@@ -156,7 +156,20 @@ export async function render(root, [id]) {
   return () => ctrl?.abort();
 }
 
+function sizingGuide(c) {
+  return h("details.fold",
+    h("summary", "參考解法"),
+    h("div",
+      h("h4", "題目"), h("p", c.promptZh), h("p.small.muted", c.prompt),
+      h("h4", "參考做法"), h("ol", c.approach.map((x) => h("li", x))),
+      h("h4", "關鍵假設"), h("ul", c.keyAssumptions.map((x) => h("li", x))),
+      h("p", h("strong", "參考估計："), c.referenceEstimate),
+      h("p", h("strong", "Sanity check："), c.sanityCheck),
+      h("p.small.faint", "估算題沒有標準答案：數量級對、假設合理、邏輯清楚，比數字剛好接近參考值更重要。")));
+}
+
 export function caseGuide(c) {
+  if (c.kind === "sizing") return sizingGuide(c);
   const width = Math.min(760, (document.querySelector(".page")?.clientWidth || 800) - 80);
   return h("details.fold",
     h("summary", "案例完整解答（面試官手冊）"),

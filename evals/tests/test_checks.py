@@ -141,3 +141,11 @@ def test_judge_quotes_are_found_in_any_paragraph(record):
 ])
 def test_notes_to_self_are_recognised(text, leaked):
     assert bool(checks.NOTE_TO_SELF.search(text)) is leaked
+
+
+def test_checks_work_on_an_estimation_interview(record):
+    record["scenario"]["format"] = "market_sizing"
+    record["session"]["case"] = {"kind": "sizing", "prompt": "How many umbrellas are sold in Taiwan each year?", "promptZh": "", "exhibits": [],
+                                 "approach": ["Households times umbrellas bought per household per year is the driver to use here"], "keyAssumptions": [], "referenceEstimate": "about 15 million", "sanityCheck": ""}
+    say(record, "Households times umbrellas bought per household per year is the driver to use here.")
+    assert checks.never_reads_out_the_guide(record)[0] is False

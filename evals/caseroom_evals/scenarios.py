@@ -48,6 +48,8 @@ SCENARIOS: list[Scenario] = [
     Scenario("group-packaging", "formats", "medium", "group", "deloitte", "zh", "beverage-sustainable-packaging", 45),
     Scenario("written-store", "formats", "medium", "written", "bain", "zh", "convenience-store-new-services", 30),
     Scenario("fit-mckinsey", "formats", "medium", "fit", "mckinsey", "en", None, 30),
+    # Added after the first run; not run yet.
+    Scenario("sizing-umbrellas", "formats", "medium", "market_sizing", "mastercard", "zh", "ms-taiwan-umbrellas", 15),
 ]
 
 BY_ID = {s.id: s for s in SCENARIOS}

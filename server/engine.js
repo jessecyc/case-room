@@ -1,6 +1,6 @@
 // Interview session engine: creation, live turns (Claude or demo script), hints, evaluation.
 import { newId, saveSession, getSession } from "./store.js";
-import { allCases, getCase, getFirm, drillBank } from "./library.js";
+import { allCases, getCase, getFirm, drillBank, sizingCase } from "./library.js";
 import { getSettings } from "./config.js";
 import { streamTurn, structuredCall, textCall, sanitizeAssistantContent, isApiReady, addUsage, friendlyError } from "./claude.js";
 import { MarkerStream, splitMarkers } from "./markers.js";
@@ -10,8 +10,9 @@ import { buildCoachSystem, buildCoachUser } from "./prompts/support.js";
 import { nowIso, nowMs, passTime } from "./clock.js";
 import * as demo from "./demo.js";
 
-export const FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video"];
+export const FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video", "market_sizing"];
 const NO_CASE_FORMATS = ["fit", "async_video"];
+const SIZING = "market_sizing"; // an estimation interview: one question from the market-sizing bank
 
 function hash(str) {
   let h = 2166136261;
@@ -63,12 +64,29 @@ function pickCase(format, firm, caseId, excludeId = null) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+function pickSizing(questionId, excludeId = null) {
+  const bank = drillBank("market_sizing");
+  if (questionId && questionId !== "random") {
+    const item = bank.find((x) => x.id === questionId);
+    if (!item) throw new Error("找不到指定的估算題目。");
+    return sizingCase(item);
+  }
+  if (!bank.length) throw new Error("估算題庫是空的。");
+  const pool = bank.length > 1 ? bank.filter((x) => x.id !== excludeId) : bank;
+  return sizingCase(pool[Math.floor(Math.random() * pool.length)]);
+}
+
+function pickFor(format, firm, caseId, excludeId = null) {
+  if (format === SIZING) return pickSizing(caseId, excludeId);
+  return NO_CASE_FORMATS.includes(format) ? null : pickCase(format, firm, caseId, excludeId);
+}
+
 export function createSession(input) {
   const settings = getSettings();
   const firm = getFirm(input.firmId);
   const format = FORMATS.includes(input.format) ? input.format : firm.defaultFormat;
   const id = newId("s");
-  const c = NO_CASE_FORMATS.includes(format) ? null : pickCase(format, firm, input.caseId);
+  const c = pickFor(format, firm, input.caseId);
   const allowsFit = ["interviewer_led", "candidate_led"].includes(format);
   const config = {
     format,
@@ -79,7 +97,7 @@ export function createSession(input) {
     mode: input.mode === "practice" ? "practice" : "real",
     includeFit: allowsFit ? Boolean(input.includeFit) : false,
     fitMinutes: Math.min(25, Math.max(5, Number(input.fitMinutes) || firm.fitMinutesDefault || 10)),
-    durationMin: Math.min(90, Math.max(15, Number(input.durationMin) || firm.defaultDuration || 45)),
+    durationMin: Math.min(90, Math.max(15, Number(input.durationMin) || (format === SIZING ? 15 : firm.defaultDuration) || 45)),
     round: input.round === "final" ? "final" : "first",
     difficultyStyle: [1, 2, 3].includes(Number(input.difficultyStyle)) ? Number(input.difficultyStyle) : 2,
     candidateName: settings.candidateName || "",
@@ -147,7 +165,7 @@ export function restartSession(sessionId) {
   if (["completed", "evaluated"].includes(session.status)) throw new Error("這場面試已經結束，不能重新開始。");
   if (session.case && !session.config.caseChosen) {
     try {
-      const c = pickCase(session.config.format, session.firm, null, session.case.id);
+      const c = pickFor(session.config.format, session.firm, null, session.case.id);
       session.case = JSON.parse(JSON.stringify(c));
       delete session.case._source;
       session.config.caseId = c.id;

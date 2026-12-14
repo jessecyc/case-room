@@ -84,18 +84,41 @@ export function saveSettings(patch) {
   return next;
 }
 
-// Write (or replace) ANTHROPIC_API_KEY in .env and the running process.
-export function saveApiKey(key) {
-  const clean = String(key || "").trim();
+// Write (or remove) one NAME=value line in .env, and in the running process.
+function setEnvValue(name, value) {
+  const clean = String(value || "").trim();
   let lines = fs.existsSync(ENV_FILE) ? fs.readFileSync(ENV_FILE, "utf8").split(/\r?\n/) : [];
-  lines = lines.filter((l) => !/^\s*ANTHROPIC_API_KEY\s*=/.test(l));
+  lines = lines.filter((l) => l.split("=")[0].trim() !== name);
   while (lines.length && lines[lines.length - 1] === "") lines.pop();
-  if (clean) lines.push(`ANTHROPIC_API_KEY=${clean}`);
+  if (clean) lines.push(`${name}=${clean}`);
   fs.writeFileSync(ENV_FILE, lines.join("\n") + "\n");
-  if (clean) process.env.ANTHROPIC_API_KEY = clean;
-  else delete process.env.ANTHROPIC_API_KEY;
+  if (clean) process.env[name] = clean;
+  else delete process.env[name];
+}
+
+export const saveApiKey = (key) => setEnvValue("ANTHROPIC_API_KEY", key);
+
+// ---- referral codes
+// Someone without a key of their own can enter a referral code from the app's author. Requests then
+// go to the author's relay (relay/ in this repository), which holds the real key; the code is the
+// only thing stored here, in .env like a key. While a code is saved it is used instead of a key.
+export const saveReferralCode = (code) => setEnvValue("CASEROOM_REFERRAL_CODE", code);
+
+export function relayUrl() {
+  if (process.env.CASEROOM_RELAY_URL !== undefined) return process.env.CASEROOM_RELAY_URL.trim();
+  try {
+    return String(JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).caseRoom?.relayUrl || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+export function referral() {
+  const code = (process.env.CASEROOM_REFERRAL_CODE || "").trim();
+  const url = relayUrl();
+  return code && url ? { code, url } : null;
 }
 
 export function hasEnvCredentials() {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || referral());
 }

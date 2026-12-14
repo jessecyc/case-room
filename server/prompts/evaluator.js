@@ -33,10 +33,20 @@ export const DIMENSIONS = {
   ],
 };
 
+DIMENSIONS.market_sizing = [
+  { key: "scoping", name: "釐清範圍 Scoping", desc: "Pins down exactly what is being sized (geography, period, what counts) and the unit before starting." },
+  { key: "structure", name: "拆解邏輯 Structure", desc: "A clear, MECE driver tree (top-down or bottom-up), segmented where behaviour really differs, laid out before computing." },
+  { key: "assumptions", name: "假設品質 Assumptions", desc: "Realistic, stated and justified assumptions anchored on known facts; defends them with reasoning or updates them for a good reason when challenged." },
+  { key: "quantitative", name: "數量分析 Quantitative", desc: "Correct, tidy arithmetic with sensible rounding and units. Judge the logic more than the final number: within about 2x of the reference estimate is fine if the assumptions are sound; an order of magnitude off is not." },
+  { key: "sanity_check", name: "驗證與意涵 Sanity check", desc: "Checks the answer with a second method or a benchmark, and says what the number means for the client or which assumption matters most." },
+  { key: "communication", name: "溝通 Communication", desc: "Thinks out loud, signposts each step, concise; states the final answer clearly with its unit." },
+];
+
 export function dimensionsFor(config) {
   if (config.format === "fit" || config.format === "async_video") return DIMENSIONS.fit;
   if (config.format === "written") return DIMENSIONS.written;
   if (config.format === "group") return DIMENSIONS.group;
+  if (config.format === "market_sizing") return DIMENSIONS.market_sizing;
   const dims = [...DIMENSIONS.case];
   if (config.includeFit) dims.push({ key: "fit", name: "個人經歷 Fit / PEI", desc: "Quality of the behavioural story: personal impact, specificity, results, reflection." });
   return dims;

@@ -1,6 +1,6 @@
 {
   "name": "case-room",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Case Room 個案面試練習室 — practise consulting and strategy case interviews with an AI interviewer (Claude). Runs locally with your own API key.",
   "keywords": [
     "case interview",
@@ -44,6 +44,7 @@
     "zod": "^4.6.7"
   },
   "caseRoom": {
-    "updateRepo": "jessecyc/case-room"
+    "updateRepo": "jessecyc/case-room",
+    "relayUrl": "https://case-room-relay.jessecyc.workers.dev"
   }
 }

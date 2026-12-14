@@ -42,6 +42,7 @@ export async function render(root) {
     ["BCG 考生主導案子", "你主導分析、主動要數據", "#/new?firm=bcg"],
     ["四大團體面試", "和 AI 隊友討論、AI 評審在旁觀察", "#/new?firm=deloitte&format=group"],
     ["書面案例＋簡報", "讀資料包、做投影片、接受 partner 挑戰", "#/new?firm=bain&format=written"],
+    ["估算面試", "15 分鐘估一個市場，面試官會追問你的假設", "#/new?firm=mastercard&format=market_sizing"],
     ["10 題心算暖身", "不需要 API，隨時可以練", "#/drills/math"],
     ["一分鐘總結練習", "練習 answer-first 的建議", "#/drills/synthesis"],
   ];

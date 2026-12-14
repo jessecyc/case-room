@@ -1,5 +1,5 @@
 // First-run setup: walks a new user through getting their own Claude API key and saving it once.
-import { api, setStatus } from "./api.js";
+import { api, setStatus, getStatus } from "./api.js";
 import { h, clear, modal } from "./util.js";
 
 const KEYS_URL = "https://platform.claude.com/settings/keys";
@@ -32,9 +32,50 @@ export function openOnboarding({ step = 0, onDone } = {}) {
     current = i;
     draw();
   };
+  let referralAvailable = false;
+  getStatus().then((st) => {
+    referralAvailable = Boolean(st?.referralAvailable);
+    if (current === 0) draw();
+  }).catch(() => {});
 
   function draw() {
-    clear(body, progress(), [welcome, getKey, pasteKey, finished][current]());
+    // The referral pane (4) sits outside the numbered steps.
+    clear(body, current === 4 ? null : progress(), [welcome, getKey, pasteKey, finished, referralPane][current]());
+  }
+
+  function referralPane() {
+    const input = h("input.key-input", { type: "text", autocomplete: "off", spellcheck: false, maxlength: 64, placeholder: "推薦碼", "aria-label": "推薦碼", autofocus: true });
+    const msg = h("div.field-msg", { role: "status" });
+    const save = h("button.btn.primary", { type: "submit" }, "使用推薦碼");
+    setTimeout(() => input.focus(), 0); // autofocus does not fire for content swapped into an open dialog
+    return h("div.wizard-pane",
+      h("form", { onsubmit: async (e) => {
+        e.preventDefault();
+        const code = input.value.trim();
+        if (!code) return;
+        save.disabled = true;
+        msg.className = "field-msg busy";
+        msg.textContent = "正在確認推薦碼⋯";
+        try {
+          const r = await api("/api/settings/referral", { method: "POST", body: { code } });
+          setStatus(r);
+          const { refreshPill } = await import("./main.js");
+          refreshPill(true);
+          go(3);
+        } catch (err) {
+          msg.className = "field-msg error";
+          msg.textContent = err.message;
+          save.disabled = false;
+          input.focus();
+        }
+      } },
+        h("p", "有人給你推薦碼的話，輸入後就能直接使用 AI 面試官，費用由對方支付，你不需要自己的 API 金鑰。"),
+        h("label.field", h("span", "推薦碼"), input),
+        msg,
+        h("p.small.muted", "使用推薦碼時，面試內容會經過推薦碼提供者的轉發站再送到 Claude。之後想改用自己的金鑰，到「設定」停止使用推薦碼就好。"),
+        h("div.dialog-actions",
+          h("button.btn.ghost", { type: "button", onclick: () => go(0) }, "上一步"),
+          save)));
   }
 
   function welcome() {
@@ -44,6 +85,7 @@ export function openOnboarding({ step = 0, onDone } = {}) {
         h("li", "金鑰只存在你這台電腦，不會上傳到任何地方。"),
         h("li", "使用 AI 的費用由你自己的 Claude 帳戶支付。一場 40 分鐘的面試加評分報告，用預設模型大約 US$0.3–0.6。"),
         h("li", "還沒準備好也沒關係，可以先用「示範模式」看看整個流程（面試官照固定腳本走）。")),
+      referralAvailable ? h("p.small", "有推薦碼？", h("button.btn.small.ghost", { type: "button", onclick: () => go(4) }, "輸入推薦碼")) : null,
       h("div.dialog-actions",
         h("button.btn", { type: "button", onclick: () => { localStorage.setItem(DISMISSED, "1"); close(); } }, "先用示範模式看看"),
         h("button.btn.primary", { type: "button", autofocus: true, onclick: () => go(1) }, "開始設定")));
@@ -116,7 +158,7 @@ export function openOnboarding({ step = 0, onDone } = {}) {
     return h("div.wizard-pane.center",
       h("div.done-mark", { "aria-hidden": "true" }, "✓"),
       h("h3", "AI 面試官已經上線"),
-      h("p.muted", "金鑰已經安全存在你的電腦，下次開啟會自動使用。想換金鑰或模型，隨時到「設定」。"),
+      h("p.muted", "已經存在你的電腦，下次開啟會自動使用。想換金鑰、推薦碼或模型，隨時到「設定」。"),
       h("div.dialog-actions.center",
         h("a.btn", { href: "#/playbook/practice-plan", onclick: () => close() }, "先看練習建議"),
         h("a.btn.primary", { href: "#/new", autofocus: true, onclick: () => close() }, "開始第一場面試")));

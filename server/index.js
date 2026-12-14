@@ -1,8 +1,8 @@
 // Case Room — local web server. Serves the frontend and the JSON/SSE API.
 import express from "express";
 import path from "node:path";
-import { ROOT, PORT, HOST, getSettings, saveSettings, saveApiKey, MODEL_OPTIONS, EFFORT_LEVELS, hasEnvCredentials } from "./config.js";
-import { checkCredentials, resetCredentialCache, isApiReady, validateKey } from "./claude.js";
+import { ROOT, PORT, HOST, getSettings, saveSettings, saveApiKey, saveReferralCode, relayUrl, referral, MODEL_OPTIONS, EFFORT_LEVELS, hasEnvCredentials } from "./config.js";
+import { checkCredentials, resetCredentialCache, isApiReady, validateKey, validateReferral } from "./claude.js";
 import { allCases, caseSummary, getCase, deleteGeneratedCase, firms, drillBank, playbookIndex, playbookArticle } from "./library.js";
 import { getSession, listSessions, deleteSession, logDrill, readDrillLog } from "./store.js";
 import { createSession, publicSession, runTurn, getHint, endSession, saveNotes, evaluateSession, submitAsyncAnswers, restartSession } from "./engine.js";
@@ -85,17 +85,29 @@ const keyPreview = () => {
   return k ? `${k.slice(0, 7)}…${k.slice(-4)}` : null;
 };
 
-// ---------------------------------------------------------------- status & settings
-app.get("/api/status", async (req, res) => {
-  const cred = await checkCredentials(false);
-  res.json({
+// Never the code itself: enough to recognise it.
+const referralPreview = () => {
+  const code = referral()?.code;
+  return code ? `${code.slice(0, 2)}…${code.slice(-2)}` : null;
+};
+
+function statusBody(cred) {
+  return {
     apiReady: cred.status === "ok",
     credStatus: cred.status,
     message: cred.message,
     model: getSettings().model,
     hasEnvKey: hasEnvCredentials(),
     keyPreview: keyPreview(),
-  });
+    credMode: referral() ? "referral" : process.env.ANTHROPIC_API_KEY ? "key" : "other",
+    referralPreview: referralPreview(),
+    referralAvailable: Boolean(relayUrl()),
+  };
+}
+
+// ---------------------------------------------------------------- status & settings
+app.get("/api/status", async (req, res) => {
+  res.json(statusBody(await checkCredentials(false)));
 });
 
 app.get("/api/settings", (req, res) => {
@@ -120,8 +132,22 @@ app.post("/api/settings/key", onlyThisComputer, async (req, res) => {
   }
   saveApiKey(key);
   resetCredentialCache();
-  const cred = await checkCredentials(true);
-  res.json({ apiReady: cred.status === "ok", credStatus: cred.status, message: cred.message, keyPreview: keyPreview() });
+  res.json(statusBody(await checkCredentials(true)));
+});
+
+// A referral code lets someone use the author's key through the relay (relay/README.md).
+app.post("/api/settings/referral", onlyThisComputer, async (req, res) => {
+  const code = String(req.body?.code || "").trim();
+  if (code) {
+    const url = relayUrl();
+    if (!url) return res.status(400).json({ error: "目前還沒有開放推薦碼。" });
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(code)) return res.status(400).json({ error: "推薦碼格式不對：只會有英文字母、數字、- 和 _。" });
+    const v = await validateReferral(code, url);
+    if (!v.ok) return res.status(400).json({ error: v.message });
+  }
+  saveReferralCode(code);
+  resetCredentialCache();
+  res.json(statusBody(await checkCredentials(true)));
 });
 
 app.post("/api/settings/test", async (req, res) => {

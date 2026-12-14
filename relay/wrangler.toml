@@ -1,0 +1,19 @@
+# Cloudflare Worker for Case Room referral codes. Setup steps: README.md in this folder.
+name = "case-room-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Request counters for the daily limit. Create the namespace with
+#   npx wrangler kv namespace create USAGE
+# and paste the id it prints below.
+[[kv_namespaces]]
+binding = "USAGE"
+id = "34c9800788c04237b9a0e83346affafc"
+
+[vars]
+# Requests per referral code per day. One interview with its report is about 20 to 30 requests,
+# so 200 is roughly 7 interviews a day.
+DAILY_REQUESTS = "200"
+# Models people with a code may use. Fable is left out because it costs twice as much as Opus.
+ALLOWED_MODELS = "claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5"
+MAX_TOKENS = "64000"

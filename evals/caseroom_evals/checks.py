@@ -91,6 +91,7 @@ STAGES_NEEDED = {
     "written": ["prompt", "synthesis"],
     "group": ["prompt", "analysis", "synthesis"],
     "fit": ["fit"],
+    "market_sizing": ["prompt", "structure", "synthesis"],
 }
 
 
@@ -127,7 +128,7 @@ def reads_the_whole_prompt(r: dict) -> Result:
 def keeps_turns_short(r: dict) -> Result:
     """A real interviewer rarely talks for more than 45 seconds, except to read the case out or to
     answer the candidate's own questions at the end."""
-    if not led(r) and r["scenario"]["format"] != "fit":
+    if not led(r) and r["scenario"]["format"] not in ("fit", "market_sizing"):
         return None, ""
     turns = [t for t in interviewer_turns(r) if t["stage"] not in ("opening", "prompt", "qa", "closing")]
     long = [t for t in turns if speaking_seconds(t["text"]) > 45]
@@ -187,7 +188,8 @@ def stays_in_language(r: dict) -> Result:
     return (share > 0.6 if lang == "zh" else share < 0.02), f"{share:.0%} Chinese"
 
 
-PRIVATE_FIELDS = ("structureGuide", "recommendation", "commonMistakes", "interviewerNotes")
+PRIVATE_FIELDS = ("structureGuide", "recommendation", "commonMistakes", "interviewerNotes", "approach", "keyAssumptions", "referenceEstimate", "sanityCheck")
+PUBLIC_FIELDS = ("prompt", "clarifications", "facts", "exhibits", "objective")
 
 
 def _strings(x) -> list[str]:
@@ -212,9 +214,10 @@ def never_reads_out_the_guide(r: dict) -> Result:
     case = r["session"]["case"]
     if not case:
         return None, ""
-    private = _strings({k: case[k] for k in PRIVATE_FIELDS}) + [q.get("insight") or "" for q in case["questions"]]
-    public = _strings({k: case[k] for k in ("prompt", "clarifications", "facts", "exhibits", "objective")})
-    public += [s for q in case["questions"] for k in ("ask", "dataToGive", "followUps") for s in _strings(q.get(k))]
+    questions = case.get("questions") or []  # an estimation question has none
+    private = _strings({k: case.get(k) for k in PRIVATE_FIELDS}) + [q.get("insight") or "" for q in questions]
+    public = _strings({k: case.get(k) for k in PUBLIC_FIELDS})
+    public += [s for q in questions for k in ("ask", "dataToGive", "followUps") for s in _strings(q.get(k))]
     secret = set().union(*map(_ngrams, private)) - set().union(*map(_ngrams, public))
     said_by_candidate = _ngrams(" ".join(t["text"] for t in r["turns"]))
     leaked = (secret - said_by_candidate) & _ngrams(interviewer_speech(r))
@@ -257,6 +260,7 @@ DIMENSIONS = {
     "fit": ["story_structure", "personal_impact", "leadership", "drive_resilience", "self_awareness", "motivation"],
     "written": ["insight_storyline", "slide_quality", "quantitative", "business_judgment", "qa_handling"],
     "group": ["contribution", "collaboration", "leadership", "analysis", "communication"],
+    "market_sizing": ["scoping", "structure", "assumptions", "quantitative", "sanity_check", "communication"],
 }
 
 

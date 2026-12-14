@@ -32,6 +32,14 @@
 | `CASEROOM_USER_DIR` | 個人檔案（金鑰、面試紀錄、設定）改放這個資料夾，讓測試不會碰到真正的資料 |
 | `CASEROOM_SIM_CLOCK=1` | 面試時鐘可以快轉（`simSeconds`），讓模擬面試有正常的時間壓力；沒設定時完全無效 |
 
+### 推薦碼相關設定
+
+| 設定 | 用途 |
+|---|---|
+| `package.json` 的 `caseRoom.relayUrl` | 推薦碼轉發站的網址；空白時推薦碼功能關閉 |
+| `CASEROOM_RELAY_URL` | 環境變數，覆蓋上面的網址（測試用；設成空字串即關閉） |
+| `CASEROOM_REFERRAL_CODE` | 使用者的推薦碼，由設定頁寫入 `.env`；有它時優先於 API 金鑰 |
+
 ## Claude API 使用方式
 
 | 用途 | 呼叫 | 預設思考深度（effort） |
@@ -51,7 +59,7 @@
 ## 功能規格（已實作）
 
 ### 面試
-- [x] 6 種形式：面試官主導、考生主導、書面案例＋簡報、團體案例、行為面試、非同步錄影面試
+- [x] 7 種形式：面試官主導、考生主導、書面案例＋簡報、團體案例、行為面試、非同步錄影面試、估算面試（題目取自 60 題估算題庫；面試官追問範圍、拆解、假設與驗證；六個評分面向：釐清範圍、拆解邏輯、假設品質、數量分析、驗證與意涵、溝通）
 - [x] 20 家公司風格（data/firms.json）：流程、案子風格、fit 指示、評分重點、面試官職稱、在台情況、語言
 - [x] 面試官人設（姓名、職稱、辦公室、個人背景）每場固定
 - [x] 練習／實戰模式、首輪／終輪、面試官風格（友善／中立／嚴格）、時長、fit 開關與時間
@@ -74,7 +82,7 @@
 - [x] 14 個完整案例（獲利、市場進入、降本、PE、成長＋書面、成長、定價、營運、競爭回應、永續＋團體、數據分析、指標根因、公部門、市場估算）
 - [x] 案例格式規範與驗證器（docs/CASE_SCHEMA.md、scripts/validate-cases.mjs）
 - [x] AI 產生新案例（結構化輸出＋格式驗證＋自動修正）
-- [x] 專項訓練題庫：市場估算 15、架構 15、總結 8、行為題 30
+- [x] 專項訓練題庫：市場估算 60（台灣 42 題，涵蓋消費生活、B2B、金融支付、能源、醫療、交通；亞洲與全球 18 題；難度 1／2／3 分別 20／26／14 題；`npm test` 會檢查每一題的欄位）、架構 15、總結 8、行為題 30
 - [x] 方法論文章 10 篇
 - [x] 研究筆記 3 份（docs/research/）
 
@@ -84,10 +92,11 @@
 - [x] 開源與安全：MIT 授權、SECURITY.md、強化的 .gitignore（金鑰、個人紀錄、設定、本機工具與私人開發紀錄不上傳）、.gitattributes；伺服器防護（只聽本機、拒絕非本機 Host 防 DNS rebinding、寫入必須同源且為 JSON、金鑰與設定只能從本機修改、移除 x-powered-by、HOST 對外時啟動警告）；`npm test` 自我檢查（語法、案例、內容、金鑰掃描）與 GitHub Actions CI（Node 20、22）
 - [x] 響應式版面（桌機三欄、平板與手機單欄＋筆記抽屜）、鍵盤焦點、減少動態效果
 - [x] 環境檢查（npm run check）
-- [x] 功能檢查（`tests/contract/`，pytest）：99 項，從外部透過 HTTP 檢查每一項功能，用假的 Claude API，不需要金鑰也不花錢；CI 每次 push 都會跑。換後端時用同一套確認功能沒有少（`CASEROOM_SERVER_CMD` 可指定要測的伺服器）
+- [x] 功能檢查（`tests/contract/`，pytest）：109 項，從外部透過 HTTP 檢查每一項功能，用假的 Claude API，不需要金鑰也不花錢；CI 每次 push 都會跑。換後端時用同一套確認功能沒有少（`CASEROOM_SERVER_CMD` 可指定要測的伺服器）
 - [x] AI 評測（`evals/`，Python）：18 場模擬面試、17 項程式檢查、AI 評審 6 條規則（以故意植入的違規校準）、重複評分與分數操縱測試、人工評分頁、花費上限；結果在 `evals/RESULTS.md`
 - [x] 一鍵啟動：`Case Room.bat`（Windows，缺 Node.js 時以中文對話框詢問並用 winget 安裝）、`Case Room.command`（macOS，Homebrew 或官網）、`case-room.sh`（Linux）；`scripts/launcher.mjs` 負責安裝套件、自動更新、啟動並開啟瀏覽器、重複啟動時只開網頁、更新後自動重新啟動伺服器
 - [x] 自動更新：從 GitHub `jessecyc/case-room` 的 Latest release 下載 tarball，在記憶體中解壓並覆蓋程式檔，永不動到 `.env` 與 `data/` 中的個人資料；移除上一版有、新版沒有的程式檔；依賴變動時自動 `npm install`；git 安裝只提醒不修改；可在設定關閉（`scripts/updater.mjs`、`GET /api/update`、`POST /api/update/apply`）
+- [x] 推薦碼：設定頁與首次設定精靈都可以輸入；推薦碼經轉發站（`relay/`，Cloudflare Worker）驗證後存在 `.env`，之後所有 Claude 請求改送轉發站，由轉發站換上作者的金鑰。轉發站只開放 Case Room 用到的兩種請求、拒絕工具、限制模型與 max_tokens、每個推薦碼每日次數上限、同一 IP 一小時錯 20 次即暫停；有自己的測試（`relay/worker.test.mjs`，`npm test` 會跑）
 - [x] 首次設定精靈：四步驟引導取得並貼上自己的 Claude API 金鑰；儲存前先驗證，錯誤金鑰不會覆蓋可用的金鑰；額度不足等錯誤有明確說明
 - [x] 介面：統一的對話框（標題、關閉鈕、焦點鎖定、Esc 關閉）、取代所有瀏覽器原生 confirm、分類提示訊息、頁面載入狀態、更新提示列、頁尾（版本、作者 Jesse、說明、回報問題）
 

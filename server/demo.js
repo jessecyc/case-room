@@ -281,11 +281,50 @@ function fitOnly(session, input) {
   }
 }
 
+function sizingInterview(session, input) {
+  const st = session.demoState;
+  const c = session.case;
+  const text = String(input.text || "");
+  const L = langFor(session, "case");
+  const say = (zh, en) => (L === "en" ? en : zh);
+  switch (st.step) {
+    case "start":
+      st.step = "clarify";
+      return `[[STAGE:opening]]\n${T.greet[langFor(session, "fit")](session.persona, session.firm)}\n\n${casePrompt(session)}`;
+    case "clarify":
+      if (input.kind === "timeup" || input.kind === "ready" || (!wantsTime(text) && !isQuestion(text))) {
+        st.step = "assume";
+        return `[[STAGE:structure]]\n${say("好，先不用算，帶我走一遍你的估算邏輯：你會怎麼拆？", "OK. Before any numbers, walk me through your logic. How would you break it down?")}`;
+      }
+      if (wantsTime(text)) return `${say("當然，給你一分鐘。", "Sure, take a minute.")}\n[[TIMER:60]]`;
+      return `${say("好問題，你可以自己做一個合理的假設，告訴我是什麼就好。", "Good question. Make a reasonable assumption and tell me what it is.")}\n\n${T.clarifyMore[L]}`;
+    case "assume":
+      st.step = "challenge";
+      return `[[STAGE:analysis]]\n${say("好，請把數字放進去，一步一步算給我聽。", "OK, now put numbers on each piece and walk me through the math.")}`;
+    case "challenge":
+      st.step = "answer";
+      return say("你最沒把握的是哪一個假設？為什麼這樣抓？", "Which assumption are you least sure about, and why did you pick that number?");
+    case "answer":
+      st.step = "sanity";
+      return `[[STAGE:synthesis]]\n${say("所以你的最終答案是多少？單位是什麼？", "So what's your final answer, and in what unit?")}`;
+    case "sanity":
+      st.step = "qa";
+      return say("你會怎麼驗證這個數字合不合理？", "How would you sanity-check that number?");
+    case "qa":
+      st.step = "close";
+      return `[[STAGE:qa]]\n${T.qa[langFor(session, "fit")]}`;
+    default:
+      st.step = "done";
+      return `[[STAGE:closing]]\n${T.close[langFor(session, "fit")]}\n[[END]]`;
+  }
+}
+
 export function nextReply(session, input) {
   const f = session.config.format;
   if (f === "written") return writtenCase(session, input);
   if (f === "group") return groupCase(session, input);
   if (f === "fit") return fitOnly(session, input);
+  if (f === "market_sizing") return sizingInterview(session, input);
   return liveCase(session, input);
 }
 
@@ -348,7 +387,13 @@ export function evaluate(session) {
     mathCheck: (c?.questions || [])
       .filter((q) => q.type === "math" && q.calculation)
       .map((q) => ({ question: q.ask, candidateAnswer: "（示範模式不自動核對）", correctAnswer: q.calculation, correct: false, unchecked: true, note: "可對照你的筆記自行檢查。" })),
-    modelAnswer: c
+    modelAnswer: c?.kind === "sizing"
+      ? {
+          structure: c.approach.map((s) => `- ${s}`).join("\n"),
+          keyInsights: c.keyAssumptions,
+          synthesis: `${c.referenceEstimate}\n${c.sanityCheck}`,
+        }
+      : c
       ? {
           structure: c.structureGuide.goodStructure.map((s) => `- ${s}`).join("\n"),
           keyInsights: c.questions.map((q) => q.insight).filter(Boolean),

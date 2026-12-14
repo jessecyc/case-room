@@ -85,6 +85,28 @@ export function drillBank(name) {
   }
 }
 
+/**
+ * A market-sizing question from the drill bank, in the shape the interview engine expects of a case:
+ * the question is the prompt, and the reference approach is the interviewer's private guide.
+ */
+export function sizingCase(item) {
+  return {
+    id: item.id,
+    kind: "sizing",
+    title: { zh: item.question.zh, en: item.question.en },
+    caseType: "market_sizing",
+    difficulty: item.difficulty,
+    prompt: item.question.en,
+    promptZh: item.question.zh,
+    approach: item.approach,
+    keyAssumptions: item.keyAssumptions,
+    referenceEstimate: item.referenceEstimate,
+    sanityCheck: item.sanityCheck,
+    exhibits: [],
+    calculatorAllowed: false,
+  };
+}
+
 export function playbookIndex() {
   const file = path.join(PLAYBOOK_DIR, "index.json");
   if (!fs.existsSync(file)) return [];

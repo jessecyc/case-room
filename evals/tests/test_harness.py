@@ -13,7 +13,10 @@ def test_every_scenario_can_really_be_set_up():
     firms = {f["id"] for f in json.loads((ROOT / "data/firms.json").read_text(encoding="utf-8"))}
     for s in scenarios.SCENARIOS:
         assert s.firm in firms, s.id
-        if s.case:
+        if s.format == "market_sizing":
+            bank = json.loads((ROOT / "data/drills/market_sizing.json").read_text(encoding="utf-8"))
+            assert s.case in {q["id"] for q in bank}, s.id
+        elif s.case:
             case = json.loads((ROOT / f"data/cases/{s.case}.json").read_text(encoding="utf-8"))
             assert s.format in case["formats"], s.id
 

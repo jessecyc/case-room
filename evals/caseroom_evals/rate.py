@@ -18,7 +18,7 @@ from .runner import load, save
 RATINGS = ROOT / "evals" / "ratings"
 PAGE = Path(__file__).with_name("rate.html")
 VERDICTS = ("strong_pass", "pass", "borderline", "fail")
-FORMATS = {"candidate_led": "考生主導", "interviewer_led": "面試官主導", "written": "書面個案", "group": "團體面試", "fit": "個人經歷面試"}
+FORMATS = {"candidate_led": "考生主導", "interviewer_led": "面試官主導", "written": "書面個案", "group": "團體面試", "fit": "個人經歷面試", "market_sizing": "估算面試"}
 
 
 def key_of(record: dict) -> str:
@@ -57,8 +57,16 @@ def for_rater(record: dict) -> dict:
         "firm": s["firm"]["name"],
         "turns": turns,
         "slides": s["pad"].get("slides") or [],
-        "answer": {k: case["recommendation"][k] for k in ("answer", "reasons")} if case else None,
+        "answer": answer_of(case),
     }
+
+
+def answer_of(case: dict | None) -> dict | None:
+    if not case:
+        return None
+    if case.get("kind") == "sizing":
+        return {"answer": case["referenceEstimate"], "reasons": case["approach"]}
+    return {k: case["recommendation"][k] for k in ("answer", "reasons")}
 
 
 def valid(body) -> bool:

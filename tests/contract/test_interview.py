@@ -22,7 +22,7 @@ def spoken(events):
 # ------------------------------------------------------------------ setting up
 
 
-@pytest.mark.parametrize("fmt", ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video"])
+@pytest.mark.parametrize("fmt", ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video", "market_sizing"])
 def test_every_format_can_be_set_up(app, fmt):
     s = app.create(firmId="bcg", format=fmt)
     assert s["status"] == "ready" and s["config"]["format"] == fmt
@@ -294,6 +294,31 @@ def test_recorded_video_interview(app):
     assert said[0] == "回答 v1" and said[-1] == "（未作答）"
 
 
+def test_estimation_interview(app, claude):
+    s = app.create(firmId="mastercard", format="market_sizing", caseId="ms-taiwan-umbrellas")
+    assert s["caseInfo"]["id"] == "ms-taiwan-umbrellas" and s["config"]["durationMin"] == 15
+    assert not any(k in json.dumps(s) for k in ("referenceEstimate", "keyAssumptions", "sanityCheck"))
+    claude.queue("[[STAGE:opening]]\n你好。\n[[STAGE:prompt]]\n台灣一年賣出多少把雨傘？")
+    app.turn(s["id"], "start")
+    system = claude.last["system"][0]["text"]
+    assert "MARKET-SIZING" in system and "referenceEstimate" in system
+    app.call("POST", f"/api/sessions/{s['id']}/end", {})
+    done = app.evaluate(s["id"])
+    asked = claude.last["messages"][-1]["content"]
+    assert all(f'key "{k}"' in asked for k in ("scoping", "structure", "assumptions", "quantitative", "sanity_check", "communication"))
+    assert done["review"]["referenceEstimate"]  # the reference answer opens up once the interview is over
+
+
+def test_estimation_questions_come_from_the_sizing_bank(app):
+    bank = {q["id"] for q in app.get("/api/drills/market_sizing")}
+    drawn = app.create(firmId="mastercard", format="market_sizing")
+    assert drawn["caseInfo"]["id"] in bank and drawn["caseInfo"]["title"] is None
+    restarted = app.call("POST", f"/api/sessions/{drawn['id']}/restart")
+    assert restarted["caseInfo"]["id"] in bank - {drawn["caseInfo"]["id"]}
+    with pytest.raises(CaseRoomError, match="400"):
+        app.create(firmId="mastercard", format="market_sizing", caseId="coffee-chain-profitability")
+
+
 # ------------------------------------------------------------------ report and history
 
 
@@ -337,7 +362,7 @@ def test_an_interview_can_be_deleted(app, interview):
 # ------------------------------------------------------------------ demo mode (no API key)
 
 
-@pytest.mark.parametrize("fmt", ["interviewer_led", "candidate_led", "written", "group", "fit"])
+@pytest.mark.parametrize("fmt", ["interviewer_led", "candidate_led", "written", "group", "fit", "market_sizing"])
 def test_demo_mode_plays_a_whole_interview(demo_app, fmt):
     s = demo_app.create(firmId="bcg", format=fmt, language="en", includeFit=True)
     assert s["demo"] is True
