@@ -325,5 +325,1008 @@
     ],
     "referenceEstimate": "≈ 2.2 billion cups a day (≈ 800 billion a year)",
     "sanityCheck": "Supply side: world production ≈ 170M 60-kg bags ≈ 10B kg; at ≈ 10 g per cup that is ≈ 1 trillion cups a year. The gap to 800B is plausibly waste, stronger brews and non-beverage use, so the order of magnitude holds."
+  },
+  {
+    "id": "ms-taiwan-movie-tickets",
+    "question": {
+      "zh": "台灣一年大約賣出多少張電影票？",
+      "en": "How many cinema tickets are sold in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M; ≈ 40% go to the cinema at least once a year → 23.4M × 0.4 ≈ 9.4M moviegoers",
+      "Average moviegoer goes ≈ 3 times a year (blockbusters, holidays, dates; a few fans go monthly, many only once) → 9.4M × 3 ≈ 28M tickets",
+      "Per resident ≈ 28M ÷ 23.4M ≈ 1.2 tickets a year",
+      "Box office ≈ 28M × ≈ NT$280 average ticket (student and matinee discounts offset by premium formats such as IMAX) ≈ NT$7.8B"
+    ],
+    "keyAssumptions": [
+      "≈ 40% of residents see at least one film in a cinema each year",
+      "≈ 3 cinema visits per moviegoer per year",
+      "≈ NT$280 average realized ticket price"
+    ],
+    "referenceEstimate": "≈ 28 million tickets a year (range 22–35M), ≈ NT$7.8 billion in box office",
+    "sanityCheck": "Supply side: ≈ 950 screens × ≈ 5 shows a day × 365 ≈ 1.73M shows; at ≈ 16 tickets a show (≈ 8% of a 200-seat hall, since weekday daytime shows are nearly empty) that is ≈ 28M. Per resident ≈ 1.2 tickets a year is similar to Japan's ≈ 1.2."
+  },
+  {
+    "id": "ms-taiwan-instant-noodles",
+    "question": {
+      "zh": "台灣一年大約吃掉多少份泡麵（包含袋裝泡麵和杯麵、碗麵）？",
+      "en": "How many servings of instant noodles (bags, cups and bowls) are eaten in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M; ≈ 80% eat instant noodles at least occasionally → 23.4M × 0.8 ≈ 18.7M eaters",
+      "Average eater has ≈ 1 serving a week (students, young workers and late-night snacking pull it up; many older people eat far less) → 18.7M × 1 × 52 ≈ 970M servings a year",
+      "Split ≈ 55% bags / 45% cups and bowls → ≈ 535M bags and ≈ 435M cups and bowls",
+      "Per resident ≈ 970M ÷ 23.4M ≈ 41 servings a year (≈ 0.8 a week)"
+    ],
+    "keyAssumptions": [
+      "≈ 80% of residents eat instant noodles",
+      "≈ 1 serving per eater per week on average",
+      "Counts noodles cooked at home, eaten at convenience stores or added to hotpot; fresh and dried noodles excluded"
+    ],
+    "referenceEstimate": "≈ 970 million servings a year (range 0.8–1.2 billion), ≈ 41 per person",
+    "sanityCheck": "Benchmark: industry figures put Japan at roughly 45–47 servings per person a year, China at ≈ 30 and South Korea, among the heaviest eaters, at ≈ 80. Taiwan's ≈ 41 sitting between China and Japan is plausible."
+  },
+  {
+    "id": "ms-taiwan-cvs-tea-eggs",
+    "question": {
+      "zh": "台灣的便利商店一年大約賣出多少顆茶葉蛋？",
+      "en": "How many tea eggs do Taiwan's convenience stores sell in a year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Convenience stores ≈ 13,000; ≈ 90% keep a tea-egg pot by the counter → 13,000 × 0.9 ≈ 11,700 stores",
+      "Average store sells ≈ 15 eggs a day (busy breakfast-hour stores 40+, quiet rural stores ≈ 5)",
+      "Daily sales ≈ 11,700 × 15 ≈ 176k eggs",
+      "Annual ≈ 176k × 365 ≈ 64M eggs",
+      "Revenue ≈ 64M × ≈ NT$13 an egg ≈ NT$0.83B"
+    ],
+    "keyAssumptions": [
+      "≈ 90% of the ≈ 13,000 convenience stores sell tea eggs",
+      "≈ 15 eggs per store per day on average",
+      "≈ NT$13 per egg"
+    ],
+    "referenceEstimate": "≈ 64 million tea eggs a year (range 50–80M), worth ≈ NT$0.8 billion",
+    "sanityCheck": "Demand side: ≈ 30% of residents (23.4M × 0.3 ≈ 7.0M) buy convenience-store tea eggs, averaging ≈ 9 a year (about one every 6 weeks) → 7.0M × 9 ≈ 63M. Consistent with the supply side."
+  },
+  {
+    "id": "ms-taiwan-rice-consumption",
+    "question": {
+      "zh": "台灣人一年大約吃掉多少公噸的米？",
+      "en": "How many tonnes of rice do people in Taiwan eat in a year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M; treat everyone as an eater (children's small portions balance heavy eaters)",
+      "Average person eats ≈ 1.5 bowls of cooked rice a day (rice at many lunches and dinners, but noodles, bread and dumplings often replace it)",
+      "One bowl ≈ 200 g cooked ≈ 80 g raw rice → 1.5 × 80 g ≈ 120 g raw rice a day",
+      "Per person ≈ 120 g × 365 ≈ 43.8 kg a year",
+      "Total ≈ 23.4M × 43.8 kg ≈ 1.02M tonnes"
+    ],
+    "keyAssumptions": [
+      "≈ 1.5 bowls of cooked rice per person per day on average",
+      "≈ 80 g of raw rice per 200 g bowl (rice gains roughly 2.5× its weight when cooked)",
+      "Table rice only; rice noodles, rice cakes and rice wine excluded"
+    ],
+    "referenceEstimate": "≈ 1.0 million tonnes a year (range 0.9–1.2M), ≈ 44 kg per person",
+    "sanityCheck": "Benchmark: Taiwan's official food-balance figures have put rice eating in the mid-40s kg per person a year recently, and Japan's is around 50 kg. Our 43.8 kg per person sits right in that band."
+  },
+  {
+    "id": "ms-taiwan-phone-cases",
+    "question": {
+      "zh": "台灣一年大約賣出多少個手機殼？",
+      "en": "How many phone cases are sold in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Smartphone users ≈ 85% of 23.4M ≈ 20M",
+      "≈ 85% of users keep a case on their phone → 20M × 0.85 ≈ 17M case users",
+      "Purchases per case user per year ≈ 1.0: ≈ 0.33 bought with a new phone (phones replaced every ≈ 3 years) + ≈ 0.67 replacements for cracked, yellowed or out-of-style cases",
+      "Cases sold ≈ 17M × 1.0 ≈ 17M a year",
+      "Value ≈ 17M × ≈ NT$400 average (night-market cases NT$100–200, brand-name protective cases NT$1,000+) ≈ NT$6.8B"
+    ],
+    "keyAssumptions": [
+      "≈ 20M smartphone users, 85% of whom use a case",
+      "≈ 3-year phone replacement cycle",
+      "≈ 0.67 extra case purchases per user per year for wear or style",
+      "≈ NT$400 average price"
+    ],
+    "referenceEstimate": "≈ 17 million phone cases a year (range 12–22M), ≈ NT$6.8 billion",
+    "sanityCheck": "Supply side: ≈ 4,000 phone and accessory shops (including telecom stores and night-market stalls) × ≈ 8 cases a day × 360 days ≈ 11.5M sold offline; if online is about one third of sales, the total is ≈ 11.5M × 1.5 ≈ 17M."
+  },
+  {
+    "id": "ms-taiwan-self-service-laundromats",
+    "question": {
+      "zh": "台灣大約有多少家自助洗衣店？",
+      "en": "How many self-service laundromats are there in Taiwan?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Households ≈ 9.0M; ≈ 10% have no washing machine of their own (students and young workers in small rented studios) → ≈ 900k",
+      "About half of those rely on laundromats (the rest use shared machines in the building or wash at family homes) → 450k × 1 visit a week × 52 ≈ 23.4M visits",
+      "Households with a washer: 8.1M × ≈ 30% use laundromats for duvets, bulky items or drying in the rainy season ≈ 2.43M × ≈ 5 visits a year ≈ 12.2M visits",
+      "Total demand ≈ 23.4M + 12.2M ≈ 35.6M visits a year",
+      "Supply per store ≈ 20 visits a day × 365 ≈ 7,300 a year → 35.6M ÷ 7,300 ≈ 4,900 stores"
+    ],
+    "keyAssumptions": [
+      "≈ 10% of households have no washing machine, half of them using a laundromat weekly",
+      "≈ 30% of households with a washer visit ≈ 5 times a year for bulky items or drying",
+      "≈ 20 customer visits per store per day (stores are numerous and only partly used)"
+    ],
+    "referenceEstimate": "≈ 4,900 self-service laundromats (range 4,000–6,000)",
+    "sanityCheck": "Benchmark: 23.4M ÷ 4,900 ≈ 1 laundromat per 4,800 residents, a little denser than Japan's roughly 20,000–25,000 coin laundries for ≈ 124M people (≈ 1 per 5,000–6,000), plausible given Taiwan's humid climate. Revenue check: 20 visits × ≈ NT$120 ≈ NT$2,400 a day ≈ NT$72k a month, typical for a small unstaffed store."
+  },
+  {
+    "id": "ms-taiwan-sunscreen-market",
+    "question": {
+      "zh": "台灣一年的防曬產品（防曬乳、防曬噴霧等）市場規模大約是多少新台幣？",
+      "en": "How large is Taiwan's sunscreen market (lotions, sprays and similar products) in NT$ per year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Population ≈ 23.4M → women 15–64 ≈ 8.0M, men 15–64 ≈ 8.0M, children and over-65s ≈ 7.4M",
+      "Women: ≈ 60% use sunscreen regularly → 8.0M × 0.6 ≈ 4.8M × 2 bottles × NT$350 ≈ NT$3.36B",
+      "Men: ≈ 20% → 8.0M × 0.2 ≈ 1.6M × 1 bottle × NT$300 ≈ NT$0.48B",
+      "Children and over-65s: ≈ 15% → 7.4M × 0.15 ≈ 1.1M × 1 bottle × NT$300 ≈ NT$0.33B",
+      "Total ≈ 3.36 + 0.48 + 0.33 ≈ NT$4.2B (≈ 9.6M + 1.6M + 1.1M ≈ 12.3M bottles)"
+    ],
+    "keyAssumptions": [
+      "≈ 60% of working-age women use sunscreen regularly, ≈ 2 bottles a year each",
+      "Only ≈ 20% of working-age men and ≈ 15% of children and over-65s use it",
+      "Average price ≈ NT$350 per bottle for women, NT$300 for others (drugstore brands NT$200–400, department-store brands NT$1,000+)",
+      "Make-up with SPF excluded"
+    ],
+    "referenceEstimate": "≈ NT$4.2 billion a year (range NT$3–6B), ≈ 12 million bottles",
+    "sanityCheck": "Supply side: ≈ 2,000 drugstore and cosmetics chain stores × ≈ 8 bottles a day × 365 ≈ 5.8M bottles; if these chains carry about half of volume (the rest via pharmacies, supermarkets, department-store counters and online), the total is ≈ 11.7M bottles, close to the 12.3M from the demand side."
+  },
+  {
+    "id": "ms-taiwan-ktv-market",
+    "question": {
+      "zh": "台灣的KTV（包廂式卡拉OK）一年總營收大約多少新台幣？",
+      "en": "What is the annual revenue, in NT$, of Taiwan's KTV venues (private-room karaoke)?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Segment by age (young children excluded): 15–29 ≈ 3.9M, 30–64 ≈ 12.1M, 65+ ≈ 4.7M",
+      "15–29: ≈ 60% go, ≈ 4 times a year (birthdays, after exams, reunions) → 3.9M × 0.6 × 4 ≈ 9.4M person-visits",
+      "30–64: ≈ 30% go, ≈ 2.5 times a year (company year-end parties, family gatherings) → 12.1M × 0.3 × 2.5 ≈ 9.1M person-visits",
+      "65+: ≈ 5% go, ≈ 4 daytime visits a year → 4.7M × 0.05 × 4 ≈ 0.9M person-visits",
+      "Total ≈ 9.4M + 9.1M + 0.9M ≈ 19.4M person-visits × ≈ NT$550 each (room charge plus food and drinks) ≈ NT$10.7B"
+    ],
+    "keyAssumptions": [
+      "≈ 60% of 15–29s go ≈ 4 times a year; ≈ 30% of 30–64s go ≈ 2.5 times",
+      "≈ NT$550 spend per person per visit",
+      "Private-room KTV only; karaoke bars and home karaoke excluded"
+    ],
+    "referenceEstimate": "≈ NT$10.7 billion a year (range NT$8–14B) from ≈ 19 million person-visits",
+    "sanityCheck": "Supply side: ≈ 200 KTV venues × ≈ 45 rooms ≈ 9,000 rooms × ≈ 1.2 sessions a day (packed on weekend nights, quiet on weekday afternoons) × 365 ≈ 3.9M sessions; at ≈ 5 people a room that is ≈ 19.7M person-visits, or ≈ NT$10.8B at NT$550 each."
+  },
+  {
+    "id": "ms-taiwan-school-uniforms",
+    "question": {
+      "zh": "台灣國小、國中到高中學生的制服（含運動服）一年市場規模大約多少新台幣？",
+      "en": "How large is the annual market, in NT$, for school uniforms (including PE kits) for Taiwan's elementary, junior-high and senior-high students?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Students: elementary ≈ 6 × 190k ≈ 1.14M, junior high ≈ 3 × 200k ≈ 600k, senior high and vocational ≈ 3 × 190k ≈ 570k → ≈ 2.31M",
+      "New entrants buy a full set: elementary ≈ NT$2,500 (mainly PE kits and a jacket), junior high ≈ NT$5,000, senior high ≈ NT$6,000 (formal uniform, PE kit, school jacket)",
+      "Entry-year spend ≈ 190k × 2,500 + 200k × 5,000 + 190k × 6,000 ≈ NT$0.48B + 1.0B + 1.14B ≈ NT$2.6B",
+      "Other grades top up for outgrown, worn or lost items ≈ NT$800 per student: (2.31M − 0.58M entrants) ≈ 1.73M × 800 ≈ NT$1.4B",
+      "Total ≈ 2.6 + 1.4 ≈ NT$4.0B a year"
+    ],
+    "keyAssumptions": [
+      "≈ 190k–200k students per grade (low-birth-rate cohorts)",
+      "Full-set cost ≈ NT$2,500 / 5,000 / 6,000 for elementary / junior high / senior high",
+      "≈ NT$800 a year of top-up purchases in non-entry years",
+      "Nearly every school requires at least a PE uniform"
+    ],
+    "referenceEstimate": "≈ NT$4 billion a year (range NT$3–5B)",
+    "sanityCheck": "Household check: ≈ 2.31M students live in roughly 1.5M households, so uniforms cost ≈ 4.0B ÷ 1.5M ≈ NT$2,700 per household a year. If such families spend ≈ NT$30k a year on clothing, uniforms are ≈ 9% of it, plausible because children wear them most weekdays."
+  },
+  {
+    "id": "ms-taiwan-breakfast-shops",
+    "question": {
+      "zh": "台灣大約有多少家中西式早餐店（賣蛋餅、漢堡、奶茶的那種）？",
+      "en": "How many Chinese-Western breakfast shops (the kind selling egg crepes, burgers and milk tea) are there in Taiwan?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Workers ≈ 11.5M: ≈ 50% buy breakfast out on a weekday, ≈ 50% of those at a breakfast shop (vs convenience stores, soy-milk shops, coffee chains) → 11.5M × 0.5 × 0.5 ≈ 2.88M",
+      "Students ≈ 3.5M: ≈ 40% buy breakfast out, ≈ 60% of those at breakfast shops → 3.5M × 0.4 × 0.6 ≈ 0.84M",
+      "Everyone else (retirees, homemakers, young children) ≈ 23.4M − 11.5M − 3.5M ≈ 8.4M: ≈ 10% buy out, ≈ 50% at breakfast shops → 8.4M × 0.1 × 0.5 ≈ 0.42M",
+      "Breakfast-shop customers ≈ 2.88M + 0.84M + 0.42M ≈ 4.14M a day",
+      "Average shop serves ≈ 150 customers a morning → 4.14M ÷ 150 ≈ 27,600 shops"
+    ],
+    "keyAssumptions": [
+      "≈ 50% of workers and ≈ 40% of students buy breakfast out on a typical weekday",
+      "Breakfast shops win about half of those purchases against convenience stores and other outlets",
+      "≈ 150 customers per shop per morning (≈ NT$12k of sales at ≈ NT$80 a ticket)"
+    ],
+    "referenceEstimate": "≈ 28,000 breakfast shops (range 20,000–35,000)",
+    "sanityCheck": "Supply side by neighbourhood: Taiwan has ≈ 7,700 neighbourhoods (里) averaging ≈ 3,000 residents; if each supports 3–4 breakfast shops, that is ≈ 23,000–31,000 shops. It also implies roughly two breakfast shops per convenience store (≈ 13,000), which matches what most streets look like."
+  },
+  {
+    "id": "ms-taiwan-campsite-revenue",
+    "question": {
+      "zh": "台灣的露營區一年的營地收入（不含裝備）大約多少新台幣？",
+      "en": "What is the annual campsite-fee revenue, in NT$, of Taiwan's campgrounds, excluding gear?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Households ≈ 9.0M; regular campers with their own gear ≈ 5% → 9.0M × 0.05 ≈ 450k households",
+      "Regular campers: 450k × 4 trips × 1.5 nights ≈ 2.7M pitch-nights × NT$900 per pitch ≈ NT$2.43B",
+      "Occasional campers booking glamping (pre-set tents, often with meals) ≈ another 5% → 450k × 1 trip × 1.2 nights ≈ 0.54M tent-nights",
+      "Glamping: 0.54M × ≈ NT$4,000 per tent-night ≈ NT$2.16B",
+      "Total ≈ 2.43 + 2.16 ≈ NT$4.6B from ≈ 2.7M + 0.54M ≈ 3.24M pitch-nights"
+    ],
+    "keyAssumptions": [
+      "≈ 5% of households camp regularly (≈ 4 trips of 1.5 nights a year); another ≈ 5% glamp about once a year",
+      "≈ NT$900 per pitch-night for tent sites, ≈ NT$4,000 per tent-night for glamping",
+      "Gear, food bought outside the campground and transport excluded"
+    ],
+    "referenceEstimate": "≈ NT$4.6 billion a year (range NT$3–7B) from ≈ 3.2 million pitch-nights",
+    "sanityCheck": "Supply side: ≈ 2,000 campgrounds × ≈ 25 pitches ≈ 50,000 pitches × 365 ≈ 18.3M pitch-nights of capacity; at ≈ 18% occupancy (full on weekends and holidays, mostly empty on weekdays) that is ≈ 3.3M, close to the 3.24M from the demand side."
+  },
+  {
+    "id": "ms-taiwan-night-market-spending",
+    "question": {
+      "zh": "台灣的夜市一年總消費金額大約多少新台幣？",
+      "en": "How much money, in NT$, is spent at Taiwan's night markets each year?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Frequent local visitors: ≈ 15% of 23.4M ≈ 3.5M × 24 visits a year ≈ 84M visits × NT$250 ≈ NT$21B",
+      "Occasional local visitors: ≈ 45% of 23.4M ≈ 10.5M × 6 visits ≈ 63M visits × NT$300 ≈ NT$19B",
+      "Domestic travellers: ≈ 150M domestic leisure trips a year × 15% include a night market ≈ 22.5M visits × NT$400 ≈ NT$9B",
+      "Foreign visitors: ≈ 8M arrivals × 80% go × 2 visits ≈ 12.8M visits × NT$500 ≈ NT$6.4B",
+      "Total ≈ 21 + 19 + 9 + 6.4 ≈ NT$55B from ≈ 84M + 63M + 22.5M + 12.8M ≈ 180M visits"
+    ],
+    "keyAssumptions": [
+      "≈ 15% of residents visit about twice a month and ≈ 45% about every two months",
+      "Spend per visit NT$250–500, higher for travellers and foreign visitors",
+      "≈ 150M domestic leisure trips (15% with a night-market stop) and ≈ 8M foreign arrivals (80% visiting twice)",
+      "Counts food, drinks, games and goods bought at stalls; shops and malls around the markets excluded"
+    ],
+    "referenceEstimate": "≈ NT$55 billion a year (range NT$40–75B) from ≈ 180 million visits",
+    "sanityCheck": "Supply side: ≈ 200 night markets open on a typical night × ≈ 150 stalls ≈ 30,000 stalls × ≈ NT$5,000 takings a night (≈ 60 customers at ≈ NT$85) × 365 ≈ NT$55B. Consistent with the demand side."
+  },
+  {
+    "id": "ms-taiwan-hotpot-restaurants",
+    "question": {
+      "zh": "台灣的火鍋店一年總營收大約多少新台幣？",
+      "en": "What is the annual revenue, in NT$, of hotpot restaurants in Taiwan?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Population ≈ 23.4M; ≈ 80% eat hotpot out at least occasionally → 23.4M × 0.8 ≈ 18.7M diners",
+      "Individual-pot shops (≈ NT$250 a head): ≈ 8 visits a year → 18.7M × 8 × 250 ≈ NT$37.4B",
+      "All-you-can-eat (≈ NT$600 a head): ≈ 2 visits a year → 18.7M × 2 × 600 ≈ NT$22.4B",
+      "Sharing-pot and premium restaurants (mala, shabu-shabu, chain hotpot; ≈ NT$800 a head): ≈ 2 visits a year → 18.7M × 2 × 800 ≈ NT$29.9B",
+      "Total ≈ 37.4 + 22.4 + 29.9 ≈ NT$90B from 18.7M × 12 ≈ 224M diner-visits (≈ NT$400 a head on average)"
+    ],
+    "keyAssumptions": [
+      "≈ 80% of residents eat hotpot out, ≈ 12 times a year on average",
+      "Visit mix per diner: 8 individual-pot, 2 all-you-can-eat, 2 sharing or premium",
+      "Spend per head ≈ NT$250 / NT$600 / NT$800 by format, drinks included"
+    ],
+    "referenceEstimate": "≈ NT$90 billion a year (range NT$70–110B) from ≈ 224 million diner-visits",
+    "sanityCheck": "Supply side: ≈ 7,000 hotpot restaurants × ≈ 90 diners a day × 365 ≈ 230M diner-visits, close to 224M, and at ≈ NT$400 a head that is ≈ NT$92B. Top-down, NT$90B is ≈ 9% of Taiwan's roughly NT$1 trillion food-service industry, plausible for one of its biggest cuisine categories."
+  },
+  {
+    "id": "ms-taiwan-hair-salons",
+    "question": {
+      "zh": "台灣大約有多少家美髮店（髮廊）？",
+      "en": "How many hair salons are there in Taiwan?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Men and boys ≈ 11.6M × 8 haircuts a year × 75% done in a salon (the rest at home or in 10-minute quick-cut chains) ≈ 69.6M visits × 0.5 hour ≈ 34.8M stylist-hours",
+      "Women and girls ≈ 11.8M × (5 cuts × 0.75 h + 1.5 perm or colour services × 2 h) ≈ 11.8M × 6.75 h ≈ 79.7M stylist-hours",
+      "Shampoo-and-blow-dry-only visits, a common Taiwanese habit ≈ 15M × 0.5 h ≈ 7.5M stylist-hours → total demand ≈ 34.8 + 79.7 + 7.5 ≈ 122M hours",
+      "Supply per stylist: ≈ 10-hour day with a client ≈ 55% of the time ≈ 5.5 h × 300 days ≈ 1,650 hours a year → 122M ÷ 1,650 ≈ 74k stylists",
+      "≈ 3 stylists per salon on average (many one- or two-person neighbourhood salons, chains with 8–10) → 74k ÷ 3 ≈ 24,600 ≈ 25,000 salons"
+    ],
+    "keyAssumptions": [
+      "Men ≈ 8 haircuts a year (75% in salons); women ≈ 5 cuts plus ≈ 1.5 perm or colour services",
+      "Service time ≈ 0.5 h per men's cut, 0.75 h per women's cut, 2 h per perm or colour",
+      "A stylist is busy ≈ 5.5 hours a day for 300 days (≈ 1,650 hours a year)",
+      "≈ 3 stylists per salon on average"
+    ],
+    "referenceEstimate": "≈ 25,000 hair salons (range 20,000–30,000) employing ≈ 74,000 stylists",
+    "sanityCheck": "Spending route: a man spends ≈ NT$1,800 a year (6 salon cuts × NT$300) and a woman ≈ NT$5,500 (5 cuts × NT$500 + 1.5 perms or colours × NT$2,000), so 11.6M × 1,800 + 11.8M × 5,500 ≈ NT$86B. At ≈ NT$3.5M revenue per salon a year (≈ NT$290k a month for 3 stylists) that supports ≈ 24,500 salons, matching the hours-based estimate."
+  },
+  {
+    "id": "ms-taiwan-claw-machines",
+    "question": {
+      "zh": "台灣的夾娃娃機一年總營收（玩家投入的金額）大約多少新台幣？",
+      "en": "What is the total annual revenue, in NT$, of claw machines in Taiwan (the money players put in)?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Teens and young adults (12–29) ≈ 4.5M: ≈ 30% play regularly, ≈ NT$300 a month (30 plays at NT$10) → 1.35M × NT$3,600 a year ≈ NT$4.9B",
+      "Adults 30–49 ≈ 7.0M: ≈ 12% play, ≈ NT$250 a month → 0.84M × NT$3,000 a year ≈ NT$2.5B",
+      "Everyone else (children with parents, over-50s) ≈ 23.4M − 4.5M − 7.0M ≈ 11.9M: ≈ 5% play, ≈ NT$100 a month → 0.6M × NT$1,200 a year ≈ NT$0.7B",
+      "Total coin-in ≈ 4.9 + 2.5 + 0.7 ≈ NT$8.1B a year (≈ 810M plays at NT$10)",
+      "Where the money goes: prizes ≈ 35% → ≈ NT$2.8B; the remaining ≈ NT$5.3B is split between store owners (slot rent) and machine operators"
+    ],
+    "keyAssumptions": [
+      "≈ 30% of 12–29-year-olds play regularly, spending ≈ NT$300 a month",
+      "≈ 12% of 30–49-year-olds play, spending ≈ NT$250 a month",
+      "NT$10 per play; prizes cost ≈ 35% of coin-in"
+    ],
+    "referenceEstimate": "≈ NT$8 billion a year (range NT$6–11B), ≈ 810 million plays",
+    "sanityCheck": "Supply side: ≈ 8,000 claw-machine stores × ≈ 12 machines ≈ 96,000 machines × ≈ NT$230 a day (23 plays) × 365 ≈ NT$8.1B. That is ≈ NT$6,900 per machine a month, only a little above an assumed slot rent of NT$3,000–4,000 plus ≈ NT$2,400 of prizes, consistent with the thin margins of a crowded, post-boom industry."
+  },
+  {
+    "id": "ms-taiwan-hsr-daily-passengers",
+    "question": {
+      "zh": "台灣高鐵平均每天載運多少名旅客？",
+      "en": "How many passengers does Taiwan High Speed Rail carry on an average day?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Trains ≈ 150 a day (both directions combined, more on Fridays and weekends), each with ≈ 1,000 seats → 150 × 1,000 ≈ 150k seats departing a day",
+      "Average load factor along the line ≈ 65% (full at peaks, emptier mid-day and at the southern end)",
+      "Average trip ≈ 45% of the ≈ 350 km line (≈ 160 km, e.g. Taipei–Taichung), so each seat carries ≈ 0.65 ÷ 0.45 ≈ 1.44 passengers per run",
+      "Passengers ≈ 150k × 1.44 ≈ 216k a day",
+      "Per year ≈ 216k × 365 ≈ 79M"
+    ],
+    "keyAssumptions": [
+      "≈ 150 trains a day with ≈ 1,000 seats each",
+      "≈ 65% average load factor",
+      "Average trip ≈ 45% of the line length, so each seat is reused within a run"
+    ],
+    "referenceEstimate": "≈ 216,000 passengers a day (range 180k–250k), ≈ 79 million a year",
+    "sanityCheck": "Demand side: ≈ 200k frequent riders (weekly commuters and business travellers) × ≈ 150 one-way trips a year ≈ 30M, plus ≈ 6M occasional riders × ≈ 8 trips ≈ 48M → ≈ 78M a year ≈ 214k a day, consistent with the supply-side 216k."
+  },
+  {
+    "id": "ms-taiwan-clinic-visits",
+    "question": {
+      "zh": "台灣一年的西醫門診大約有多少人次？",
+      "en": "How many Western-medicine outpatient visits are made in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 23.4M, almost all covered by National Health Insurance with low co-payments and no referral needed to see a specialist",
+      "Seniors (65+) ≈ 20% ≈ 4.7M; everyone else ≈ 18.7M",
+      "Seniors ≈ 25 visits a year (chronic-disease follow-ups, prescription refills, several specialists) → 4.7M × 25 ≈ 118M",
+      "Everyone else ≈ 10 visits a year (colds, minor ailments, children's illnesses) → 18.7M × 10 ≈ 187M",
+      "Total ≈ 118M + 187M ≈ 305M visits a year (≈ 13 per person)"
+    ],
+    "keyAssumptions": [
+      "Seniors ≈ 20% of the population",
+      "≈ 25 visits a year per senior, ≈ 10 for everyone else",
+      "Western-medicine clinics and hospital outpatient departments only; dental and Chinese-medicine visits excluded"
+    ],
+    "referenceEstimate": "≈ 300 million visits a year (range 260–340M), ≈ 13 per person",
+    "sanityCheck": "Supply side: ≈ 12,000 Western-medicine clinics × ≈ 60 patients a day × ≈ 290 days ≈ 210M, plus hospital outpatient departments at ≈ 330k visits a day × 290 days ≈ 95M → ≈ 305M. About 13 visits per person is roughly double the OECD average, which fits Taiwan's cheap, easy access to doctors."
+  },
+  {
+    "id": "ms-taiwan-atms",
+    "question": {
+      "zh": "台灣大約有多少台 ATM（自動櫃員機）？",
+      "en": "How many ATMs are there in Taiwan?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Adults (18+) ≈ 19.8M; ≈ 85% use ATMs regularly → ≈ 16.8M users",
+      "ATM transactions (cash withdrawals, transfers, bill payments) per user ≈ 4 a month → 16.8M × 4 × 12 ≈ 806M a year",
+      "Per day ≈ 806M ÷ 365 ≈ 2.21M transactions",
+      "An average ATM handles ≈ 70 transactions a day (busy convenience-store and station ATMs 150+, quiet rural branches ≈ 30)",
+      "ATMs ≈ 2.21M ÷ 70 ≈ 31,500"
+    ],
+    "keyAssumptions": [
+      "≈ 85% of adults use ATMs",
+      "≈ 4 ATM transactions per user per month (cash is still common, and ATMs also handle transfers and bill payments)",
+      "≈ 70 transactions per machine per day on average"
+    ],
+    "referenceEstimate": "≈ 31,500 ATMs (range 27,000–36,000)",
+    "sanityCheck": "Supply side: ≈ 13,500 convenience stores, nearly all with an ATM and some with two, ≈ 14,000; plus ≈ 3,400 bank branches × ≈ 4 ATMs ≈ 13,600; plus ≈ 4,000 off-site ATMs in MRT stations, hospitals, malls and campuses → ≈ 31,600."
+  },
+  {
+    "id": "ms-taiwan-e-invoices",
+    "question": {
+      "zh": "台灣一年大約開出多少張電子發票？",
+      "en": "How many electronic uniform invoices (e-invoices) are issued in Taiwan each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "People aged 15+ who shop on their own ≈ 20.5M",
+      "Purchases that come with a uniform invoice ≈ 1.1 per person per day (convenience stores, chain drink and coffee shops, restaurants, supermarkets, online orders; many small stalls are exempt) → 20.5M × 1.1 ≈ 22.6M a day",
+      "Consumer invoices ≈ 22.6M × 365 ≈ 8.2B a year",
+      "Share issued as e-invoices ≈ 95% (almost all chains and online shops) → 8.2B × 0.95 ≈ 7.8B",
+      "Business-to-business e-invoices ≈ 600k invoicing businesses × ≈ 700 a year ≈ 0.4B → total ≈ 7.8B + 0.4B ≈ 8.2B"
+    ],
+    "keyAssumptions": [
+      "≈ 1.1 invoiced purchases per person aged 15+ per day",
+      "≈ 95% of consumer invoices are electronic",
+      "B2B invoices add only ≈ 5% to the count (fewer, larger transactions)"
+    ],
+    "referenceEstimate": "≈ 8.2 billion e-invoices a year (range 6.5–10B), ≈ 22 million a day",
+    "sanityCheck": "Supply side: ≈ 13,500 convenience stores × ≈ 900 transactions a day × 365 ≈ 4.4B, about half the total, which fits convenience stores being the single biggest issuer; supermarkets, chain restaurants and drink shops, e-commerce, fuel stations and utilities plausibly make up the other half."
+  },
+  {
+    "id": "ms-taiwan-insulin-users",
+    "question": {
+      "zh": "台灣大約有多少人需要施打胰島素？",
+      "en": "How many people in Taiwan use insulin?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Adults (20+) ≈ 19.5M",
+      "Diagnosed diabetes ≈ 12.5% of adults (much higher among seniors) → 19.5M × 0.125 ≈ 2.4M",
+      "Type 1 diabetes ≈ 1% of cases → ≈ 24k, all on insulin",
+      "Type 2 ≈ 2.38M; ≈ 15% need insulin as the disease progresses (alone or with oral drugs) → 2.38M × 0.15 ≈ 357k",
+      "Total insulin users ≈ 24k + 357k ≈ 380k"
+    ],
+    "keyAssumptions": [
+      "≈ 12.5% of adults have diagnosed diabetes",
+      "Type 1 ≈ 1% of diabetes cases, all insulin-dependent",
+      "≈ 15% of type 2 patients use insulin"
+    ],
+    "referenceEstimate": "≈ 380,000 insulin users (range 300k–480k), ≈ 1.6% of the population",
+    "sanityCheck": "Comparison: the US has roughly 8M insulin users among ≈ 335M people (≈ 2.4%), with higher obesity and more insulin use among type 2 patients, so Taiwan's ≈ 1.6% being somewhat lower is consistent."
+  },
+  {
+    "id": "ms-taiwan-mobile-payment-transactions",
+    "question": {
+      "zh": "台灣每天大約有多少筆行動支付交易（用手機掃碼或感應付款）？",
+      "en": "How many mobile-payment transactions (paying with a phone by QR code or tap) are made in Taiwan each day?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Smartphone users aged 15–74 ≈ 18M; ≈ 70% have paid by phone in the past month → ≈ 12.6M active users",
+      "Segment active users by frequency: heavy 25% at ≈ 1.5 payments a day, regular 45% at ≈ 0.4 a day (about 3 a week), light 30% at ≈ 0.07 a day (about 2 a month)",
+      "Weighted average ≈ 0.25 × 1.5 + 0.45 × 0.4 + 0.30 × 0.07 ≈ 0.375 + 0.18 + 0.021 ≈ 0.58 a day",
+      "Transactions ≈ 12.6M × 0.58 ≈ 7.3M a day",
+      "Per year ≈ 7.3M × 365 ≈ 2.7B"
+    ],
+    "keyAssumptions": [
+      "≈ 70% of smartphone users aged 15–74 pay by phone at least monthly",
+      "Frequency mix 25% heavy / 45% regular / 30% light",
+      "Counts QR-code wallets and phone tap-to-pay; excludes physical card taps and transit stored-value cards"
+    ],
+    "referenceEstimate": "≈ 7.3 million transactions a day (range 5–10M), ≈ 2.7 billion a year",
+    "sanityCheck": "Supply side by merchant: convenience stores ≈ 12M transactions a day × ≈ 25% paid by phone ≈ 3M; drink shops, restaurants and other retail ≈ 2.5M; online shopping, food delivery and bill payments ≈ 1.5M; transfers between friends ≈ 0.5M → ≈ 7.5M a day, consistent."
+  },
+  {
+    "id": "ms-taiwan-hospital-beds",
+    "question": {
+      "zh": "台灣大約需要多少張醫院病床？",
+      "en": "How many hospital beds does Taiwan need?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Acute admissions ≈ 23.4M × 13% ≈ 3.0M a year (seniors are admitted several times as often as younger people)",
+      "Average acute stay ≈ 8 days → 3.0M × 8 ≈ 24M bed-days ÷ 365 ≈ 66k beds occupied on an average day",
+      "Target occupancy ≈ 75% (headroom for winter and epidemic peaks) → acute beds ≈ 66k ÷ 0.75 ≈ 88k",
+      "Long-stay beds: ≈ 34k long-stay patients at any time (psychiatric ≈ 20k, chronic and respiratory care ≈ 14k) ÷ 90% occupancy ≈ 38k",
+      "Special beds (ICU, emergency observation, hemodialysis, isolation, newborn) ≈ 1.3 per 1,000 people → 23.4M × 1.3 ÷ 1,000 ≈ 30k",
+      "Total ≈ 88k + 38k + 30k ≈ 156k beds (≈ 6.7 per 1,000 people)"
+    ],
+    "keyAssumptions": [
+      "≈ 13 acute admissions per 100 people a year",
+      "≈ 8-day average acute stay and ≈ 75% target occupancy",
+      "≈ 34k long-stay patients; special beds ≈ 1.3 per 1,000 people"
+    ],
+    "referenceEstimate": "≈ 156,000 hospital beds (range 135k–175k), ≈ 6.7 per 1,000 people",
+    "sanityCheck": "Supply side: ≈ 480 hospitals × ≈ 330 beds on average (a few 2,000–3,000-bed medical centers, many 100-bed local hospitals) ≈ 158k. At ≈ 6.7 per 1,000, Taiwan sits between the OECD average (≈ 4–5) and Japan or Korea (≈ 12–13), which fits an ageing population with shorter stays than Japan's."
+  },
+  {
+    "id": "ms-taiwan-battery-swap-stations",
+    "question": {
+      "zh": "要服務目前台灣的電動機車騎士，大約需要多少座換電站？",
+      "en": "How many battery-swap stations does Taiwan need to serve today's electric-scooter riders?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Swap-based electric scooters ≈ 5.5% of ≈ 11M active scooters ≈ 600k",
+      "Riding ≈ 15 km a day; a fresh pair of batteries gives ≈ 70 km of practical range → 15 ÷ 70 ≈ 0.21 swaps a day → 600k × 0.21 ≈ 126k swaps a day",
+      "Cities (≈ 80% of swaps ≈ 101k a day) are demand-driven: a station averages ≈ 60 swaps a day, limited by how fast it recharges batteries → 101k ÷ 60 ≈ 1,700 stations",
+      "Rural towns and main roads (≈ 20% ≈ 25k a day) are coverage-driven: one station every ≈ 5 km on ≈ 4,000 km of main roads → ≈ 800 stations, each with only ≈ 30 swaps a day",
+      "Total ≈ 1,700 + 800 ≈ 2,500 stations"
+    ],
+    "keyAssumptions": [
+      "≈ 600k scooters on battery-swap plans",
+      "≈ 15 km a day and ≈ 70 km per swap",
+      "≈ 60 swaps a day per urban station; one rural station per ≈ 5 km of main road"
+    ],
+    "referenceEstimate": "≈ 2,500 battery-swap stations (range 2,000–3,200)",
+    "sanityCheck": "Benchmark: Taiwan's largest swap network has reported roughly 2,500 stations for around 600k riders. That is ≈ 240 scooters per station × 0.21 ≈ 50 swaps a day, about two an hour, which a two-cabinet station can handle without queues."
+  },
+  {
+    "id": "ms-taiwan-elevators",
+    "question": {
+      "zh": "台灣目前大約有多少部電梯在運轉？",
+      "en": "How many elevators are in operation in Taiwan?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Residential: ≈ 9.0M households × ≈ 40% living in elevator buildings (7+ floor blocks and towers) ≈ 3.6M households",
+      "≈ 30 households per elevator (e.g. a 15-floor tower with 4 flats a floor and 2 elevators) → 3.6M ÷ 30 ≈ 120k residential elevators",
+      "Offices: ≈ 4.5M office-based workers × ≈ 70% in elevator buildings ≈ 3.15M; ≈ 1 elevator per 125 workers → ≈ 25k",
+      "Other buildings: hospitals, hotels, malls, schools, government buildings and MRT stations ≈ 25k; factories and warehouses (freight elevators) ≈ 15k",
+      "Total ≈ 120k + 25k + 25k + 15k ≈ 185k"
+    ],
+    "keyAssumptions": [
+      "≈ 40% of households live in buildings with elevators",
+      "≈ 30 households per residential elevator",
+      "≈ 1 elevator per 125 office workers; ≈ 40k in other public, commercial and industrial buildings"
+    ],
+    "referenceEstimate": "≈ 185,000 elevators (range 150k–220k)",
+    "sanityCheck": "Per capita: 185k ÷ 23.4M ≈ 8 per 1,000 people, between Japan (≈ 6 per 1,000, more low-rise houses) and South Korea (≈ 15 per 1,000, dominated by apartment towers), which fits Taiwan's mix of walk-up apartments, townhouses and towers."
+  },
+  {
+    "id": "ms-taiwan-cleanroom-suits",
+    "question": {
+      "zh": "台灣的半導體廠一年大約需要多少套無塵衣？",
+      "en": "How many cleanroom suits do Taiwan's semiconductor fabs go through each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Semiconductor workforce ≈ 330k; ≈ 45% work inside cleanrooms (fab operators, technicians, process and equipment engineers) → ≈ 150k regular cleanroom staff",
+      "Each shift needs a freshly laundered suit; ≈ 200 shifts per person a year (12-hour rotating shifts ≈ 180, day-shift engineers ≈ 240) → 150k × 200 ≈ 30M suit-uses a year",
+      "A reusable suit lasts ≈ 60 wash-and-sterilize cycles before it sheds too many particles → replacements ≈ 30M ÷ 60 ≈ 500k suits",
+      "New fabs: ≈ 10k new cleanroom staff a year × ≈ 4 suits each in rotation ≈ 40k → reusable total ≈ 540k",
+      "Disposable suits for short-term contractors, visitors and auditors ≈ 3,000 a day × 365 ≈ 1.1M",
+      "Total ≈ 540k reusable + 1.1M disposable ≈ 1.6M suits a year"
+    ],
+    "keyAssumptions": [
+      "≈ 150k people work in cleanrooms",
+      "One laundered suit per shift, ≈ 200 shifts a year",
+      "A reusable suit lasts ≈ 60 washes",
+      "≈ 3,000 disposable suits a day across all fabs"
+    ],
+    "referenceEstimate": "≈ 1.6 million suits a year (≈ 540k reusable + ≈ 1.1M disposable; range 1.2–2.2M)",
+    "sanityCheck": "Issue-based check: if each cleanroom worker is issued ≈ 3–4 suits and the set is replaced about once a year, that is 150k × 3.5 ≈ 525k, plus ≈ 40k for new hires ≈ 565k reusable suits, close to the wash-cycle estimate of 540k."
+  },
+  {
+    "id": "ms-taiwan-rooftop-solar-panels",
+    "question": {
+      "zh": "台灣的屋頂上大約裝了多少片太陽能板？",
+      "en": "How many solar panels are installed on rooftops in Taiwan?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Segment rooftops by owner: factories and warehouses, farm buildings, public buildings, homes and small shops",
+      "Factories and warehouses: ≈ 90k factories × ≈ 18% with rooftop solar ≈ 16k sites × ≈ 300 kW ≈ 4.8 GW",
+      "Farm and livestock buildings (greenhouses, pig and chicken houses, fish-farm sheds): ≈ 25k sites × ≈ 100 kW ≈ 2.5 GW",
+      "Schools and public buildings ≈ 6k sites × ≈ 100 kW ≈ 0.6 GW; homes and small shops ≈ 50k × ≈ 8 kW ≈ 0.4 GW",
+      "Total rooftop capacity ≈ 4.8 + 2.5 + 0.6 + 0.4 ≈ 8.3 GW",
+      "Average panel ≈ 400 W (older 300 W modules, newer 550 W) → 8.3 GW ÷ 0.4 kW ≈ 21M panels"
+    ],
+    "keyAssumptions": [
+      "≈ 18% of ≈ 90k factories have rooftop solar, ≈ 300 kW each",
+      "≈ 25k farm buildings at ≈ 100 kW each",
+      "≈ 400 W average panel rating"
+    ],
+    "referenceEstimate": "≈ 21 million rooftop panels (≈ 8.3 GW; range 16–26M)",
+    "sanityCheck": "Top-down: Taiwan has roughly 14 GW of solar installed, with rooftop systems around 60% ≈ 8.4 GW ÷ 0.4 kW ≈ 21M panels. Those rooftops generate ≈ 8.3 GW × 1,100 kWh per kW ≈ 9 TWh a year, about 3% of Taiwan's ≈ 280 TWh electricity use, a plausible share."
+  },
+  {
+    "id": "ms-taiwan-card-spending",
+    "question": {
+      "zh": "台灣一年的信用卡簽帳總金額大約是多少新台幣？",
+      "en": "What is the total annual credit-card spending in Taiwan, in NT$?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Credit cards in circulation ≈ 57M; active (used in the past month) ≈ 58% → ≈ 33M active cards",
+      "Segment active cards by role: everyday primary cards 25% at ≈ NT$25k a month (groceries, fuel, bills, online shopping), secondary reward cards 40% at ≈ NT$8k (dining, travel, category promotions), occasional cards 35% at ≈ NT$2k",
+      "Weighted ≈ 0.25 × 25k + 0.40 × 8k + 0.35 × 2k ≈ 6.25k + 3.2k + 0.7k ≈ NT$10.2k a month per active card",
+      "Annual spending ≈ 33M × NT$10.2k × 12 ≈ NT$4.0T",
+      "Split by channel: domestic in-store ≈ 55% ≈ NT$2.2T, domestic online ≈ 33% ≈ NT$1.3T, overseas and cross-border ≈ 12% ≈ NT$0.5T"
+    ],
+    "keyAssumptions": [
+      "≈ 33M active cards out of ≈ 57M issued",
+      "Usage mix 25% primary / 40% secondary / 35% occasional",
+      "≈ NT$10k average monthly spend per active card; debit cards excluded"
+    ],
+    "referenceEstimate": "≈ NT$4.0 trillion a year (range NT$3.4–4.6T), ≈ 17% of GDP",
+    "sanityCheck": "Top-down: household consumption ≈ 48% of GDP ≈ NT$11.5T; excluding rent, imputed rent and other rarely-carded spending (≈ 25%) leaves ≈ NT$8.6T, and a ≈ 42% card share gives ≈ NT$3.6T, plus ≈ NT$0.4T of corporate cards, taxes and insurance premiums paid by card ≈ NT$4.0T."
+  },
+  {
+    "id": "ms-taiwan-ev-chargers-2030",
+    "question": {
+      "zh": "到 2030 年，台灣大約需要多少個公共電動車充電樁？",
+      "en": "How many public EV charging points will Taiwan need by 2030?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "EV stock in 2030: ≈ 450k new cars a year × ≈ 14% average EV share over 2025–2030 × 6 years ≈ 378k, plus ≈ 75k EVs on the road today ≈ 450k (≈ 6% of ≈ 7.3M cars)",
+      "Energy per EV ≈ 12,000 km × 0.17 kWh/km ≈ 2,000 kWh a year",
+      "Segment owners: ≈ 50% have a home or workplace charger and buy ≈ 15% of their energy publicly; ≈ 50% (mostly apartment dwellers without a charger at their parking space) buy ≈ 80% publicly → 225k × 2,000 × 15% + 225k × 2,000 × 80% ≈ 68 + 360 ≈ 430 GWh a year",
+      "Half from fast DC chargers: one DC point (≈ 60 kW, busy ≈ 10% of hours) supplies ≈ 60 × 8,760 × 10% ≈ 53 MWh a year → 214 GWh ÷ 53 MWh ≈ 4,000 points",
+      "Half from slow AC chargers: one AC point (≈ 7 kW, busy ≈ 12% of hours) supplies ≈ 7 × 8,760 × 12% ≈ 7.4 MWh a year → 214 GWh ÷ 7.4 MWh ≈ 29,000 points",
+      "Total ≈ 4,000 DC + 29,000 AC ≈ 33,000 public charging points (≈ 14 EVs per point)"
+    ],
+    "keyAssumptions": [
+      "≈ 450k EVs on the road by 2030",
+      "Half of EV owners lack home charging and rely on public chargers for ≈ 80% of their energy",
+      "Utilization ≈ 10% of hours for DC fast chargers and ≈ 12% for AC chargers",
+      "≈ 2,000 kWh per EV per year"
+    ],
+    "referenceEstimate": "≈ 33,000 public charging points by 2030 (≈ 4,000 fast DC + ≈ 29,000 AC; range 25k–45k)",
+    "sanityCheck": "Cross-country ratio: the Netherlands and China run roughly 5–8 EVs per public charging point, the EU average is around 13, and home-charging-heavy markets such as the US and Norway run 20–30; at ≈ 14 EVs per point, Taiwan (many apartment dwellers, but short daily distances) sits sensibly in the middle."
+  },
+  {
+    "id": "ms-taiwan-parcels",
+    "question": {
+      "zh": "台灣一年大約配送多少件包裹？",
+      "en": "How many parcels are delivered in Taiwan each year?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Segment by sender: online retailers (B2C), individuals (C2C), businesses (B2B) and inbound cross-border",
+      "B2C e-commerce: ≈ 15M regular online shoppers × ≈ 3.5 parcels a month × 12 ≈ 630M",
+      "C2C (second-hand sales, gifts, local produce sent to family, mostly store-to-store): ≈ 9M households × ≈ 1.5 a month × 12 ≈ 160M",
+      "B2B (spare parts, samples, office and pharmacy supplies): ≈ 300k regularly shipping businesses × ≈ 3 parcels a working day × 250 days ≈ 225M",
+      "Inbound cross-border small parcels (mainly from mainland Chinese and Japanese online shops) ≈ 85M",
+      "Total ≈ 630M + 160M + 225M + 85M ≈ 1.1B parcels a year (≈ 3M a day)"
+    ],
+    "keyAssumptions": [
+      "≈ 15M online shoppers receiving ≈ 3.5 parcels a month",
+      "≈ 1.5 C2C parcels per household per month",
+      "≈ 300k businesses shipping ≈ 3 parcels per working day",
+      "≈ 85M inbound cross-border parcels"
+    ],
+    "referenceEstimate": "≈ 1.1 billion parcels a year (range 0.9–1.4B), ≈ 3 million a day",
+    "sanityCheck": "Supply side: ≈ 25,000 home-delivery drivers × ≈ 100 parcels a day × ≈ 300 days ≈ 750M, plus ≈ 13,500 convenience stores × ≈ 70 pickups a day × 365 ≈ 345M → ≈ 1.1B. Per person ≈ 47 parcels a year, between Japan (≈ 40) and the US (≈ 65)."
+  },
+  {
+    "id": "ms-taiwan-sme-cloud-spend",
+    "question": {
+      "zh": "台灣中小企業一年花在雲端服務（SaaS 軟體、雲端主機）上的金額大約是多少？",
+      "en": "How much do Taiwan's small and medium-sized enterprises (SMEs) spend on cloud services (SaaS software and cloud hosting) each year?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Taiwan has ≈ 1.67M SMEs; segment by size: micro (under 5 staff) ≈ 1.25M, small (5–49) ≈ 380k, medium (50–199) ≈ 40k",
+      "Micro: ≈ 25% pay for cloud tools (POS, accounting, e-invoicing, email) at ≈ NT$12k a year → 1.25M × 25% × NT$12k ≈ NT$3.8B",
+      "Small: ≈ 55% adopt; ≈ 15 users × NT$400 a month of SaaS ≈ NT$72k + ≈ NT$28k of hosting and storage ≈ NT$100k a year → 380k × 55% × NT$100k ≈ NT$20.9B",
+      "Medium: ≈ 80% adopt; ≈ 100 users × NT$450 a month ≈ NT$540k of SaaS + ≈ NT$360k of cloud infrastructure (ERP, website, backup) ≈ NT$900k a year → 40k × 80% × NT$900k ≈ NT$28.8B",
+      "Total ≈ 3.8 + 20.9 + 28.8 ≈ NT$53.5B ≈ US$1.7B a year",
+      "Insight: medium firms are only ≈ 2.4% of SMEs but ≈ 54% of the spend; SaaS is ≈ two thirds (≈ NT$36B)"
+    ],
+    "keyAssumptions": [
+      "Adoption ≈ 25% / 55% / 80% for micro / small / medium firms",
+      "Annual spend per adopter ≈ NT$12k / NT$100k / NT$900k",
+      "≈ 1.67M SMEs, ≈ 40k of them medium-sized"
+    ],
+    "referenceEstimate": "≈ NT$54 billion a year (≈ US$1.7B; range NT$40–70B)",
+    "sanityCheck": "Top-down: SME sales ≈ NT$27T × IT spending ≈ 1.2% of revenue ≈ NT$324B × cloud ≈ 15% of IT budgets ≈ NT$49B, close to the bottom-up NT$54B. Per SME employee (≈ 9M) that is ≈ NT$6k a year, about one SaaS seat each, which fits firms still early in cloud adoption."
+  },
+  {
+    "id": "ms-japan-vending-machines",
+    "question": {
+      "zh": "日本大約有多少台飲料自動販賣機？",
+      "en": "How many beverage vending machines are there in Japan?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Japan population ≈ 124M; the average resident buys ≈ 1 drink a week from a vending machine (commuters and office workers several, young children and many elderly almost none)",
+      "Annual vending drinks ≈ 124M × 52 ≈ 6.45B",
+      "Per day ≈ 6.45B ÷ 365 ≈ 17.7M drinks",
+      "Average machine sells ≈ 8 drinks a day (busy station machines 50+, quiet roadside or apartment-block machines 2–3)",
+      "Machines ≈ 17.7M ÷ 8 ≈ 2.2M"
+    ],
+    "keyAssumptions": [
+      "≈ 1 vending-machine drink per resident per week on average",
+      "≈ 8 drinks sold per machine per day on average",
+      "Population ≈ 124M, with purchases concentrated among commuters and office workers"
+    ],
+    "referenceEstimate": "≈ 2.2 million beverage vending machines (range 1.8–2.6M)",
+    "sanityCheck": "Location route: ≈ 5M business establishments × ≈ 20% hosting a machine ≈ 1.0M, plus street-side machines outside shops and homes at ≈ 1 per 120 residents ≈ 1.0M, plus stations, schools and hospitals ≈ 0.2M → ≈ 2.2M. That is about one machine per 55–60 residents."
+  },
+  {
+    "id": "ms-korea-convenience-store-lunchboxes",
+    "question": {
+      "zh": "南韓的便利商店一年大約賣出多少個便當？",
+      "en": "How many convenience-store lunchboxes (dosirak) are sold in South Korea each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "South Korea population ≈ 51.7M; core buyers are students and workers aged 15–64 ≈ 36M",
+      "≈ 20% buy convenience-store lunchboxes regularly (budget-minded office workers, students, single-person households) → 36M × 20% ≈ 7.2M buyers",
+      "Average regular buyer ≈ 1 lunchbox a week → 7.2M × 52 ≈ 374M a year",
+      "Per day ≈ 374M ÷ 365 ≈ 1.0M lunchboxes"
+    ],
+    "keyAssumptions": [
+      "≈ 36M people aged 15–64 form the buyer base",
+      "≈ 20% of them are regular buyers",
+      "≈ 1 lunchbox per regular buyer per week; purchases by children and seniors are small"
+    ],
+    "referenceEstimate": "≈ 375 million lunchboxes a year (range 300–450M), ≈ 1 million a day",
+    "sanityCheck": "Supply side: ≈ 55,000 convenience stores × ≈ 19 lunchboxes a day × 365 ≈ 380M, consistent. Per resident that is ≈ 7 a year (375M ÷ 51.7M), roughly one every seven weeks."
+  },
+  {
+    "id": "ms-global-baby-diapers",
+    "question": {
+      "zh": "全世界一年大約用掉多少片拋棄式嬰兒尿布？",
+      "en": "How many disposable baby diapers are used worldwide each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Births ≈ 130M a year; children wear diapers for ≈ 2.5 years → 130M × 2.5 ≈ 325M children in diapers at any time",
+      "Share using disposable diapers ≈ 55% (near 100% in rich countries and urban China, much lower in rural South Asia and Africa) → 325M × 0.55 ≈ 180M",
+      "Average ≈ 5 diapers a day (newborns 8–10, toddlers 3–4) → 180M × 5 ≈ 900M a day",
+      "Annual ≈ 900M × 365 ≈ 330B diapers"
+    ],
+    "keyAssumptions": [
+      "≈ 130M births a year and ≈ 2.5 years in diapers",
+      "≈ 55% of children use disposables rather than cloth or nothing",
+      "≈ 5 diapers a day on average across ages and regions"
+    ],
+    "referenceEstimate": "≈ 330 billion diapers a year (range 250–400B), ≈ 900 million a day",
+    "sanityCheck": "Cohort route: ≈ 20M disposable-using babies born each year in rich markets and urban China × ≈ 6,000 diapers each before potty training ≈ 120B, plus ≈ 50M elsewhere × ≈ 4,000 each ≈ 200B → ≈ 320B, consistent with 330B."
+  },
+  {
+    "id": "ms-philippines-rice-consumption",
+    "question": {
+      "zh": "菲律賓一年大約吃掉多少公噸的白米？",
+      "en": "How many tonnes of rice does the Philippines consume each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Population ≈ 115M; rice is eaten at almost every meal",
+      "Average ≈ 1.5 cups of cooked rice per meal × 3 meals ≈ 4.5 cups a day (adults more, small children less)",
+      "One cup of cooked rice ≈ 70 g of uncooked milled rice → 4.5 × 70 g ≈ 315 g a day × 365 ≈ 115 kg a year per person",
+      "National consumption ≈ 115M × 115 kg ≈ 13.2M tonnes"
+    ],
+    "keyAssumptions": [
+      "≈ 1.5 cups of cooked rice per meal, 3 meals a day, averaged across all ages",
+      "≈ 70 g of uncooked milled rice per cup of cooked rice",
+      "Population ≈ 115M"
+    ],
+    "referenceEstimate": "≈ 13 million tonnes of milled rice a year (range 12–15M), ≈ 115 kg per person",
+    "sanityCheck": "Supply side: a domestic harvest of ≈ 20M tonnes of unmilled rice (palay) × ≈ 65% milling yield ≈ 13M tonnes, plus imports of ≈ 4.5M tonnes ≈ 17.5M tonnes; after ≈ 20–25% for seed, feed, post-harvest losses and stock build-up, ≈ 13–14M tonnes is left to eat, consistent."
+  },
+  {
+    "id": "ms-indonesia-instant-noodles",
+    "question": {
+      "zh": "印尼一年大約吃掉多少份泡麵？",
+      "en": "How many servings of instant noodles are eaten in Indonesia each year?"
+    },
+    "difficulty": 1,
+    "approach": [
+      "Indonesia population ≈ 280M; ≈ 85% eat instant noodles at least occasionally → 280M × 85% ≈ 238M eaters",
+      "Average eater ≈ 1.2 servings a week (students and low-income workers 3+, older and affluent consumers rarely)",
+      "Weekly ≈ 238M × 1.2 ≈ 286M servings",
+      "Annual ≈ 286M × 52 ≈ 14.9B servings"
+    ],
+    "keyAssumptions": [
+      "≈ 85% of the population eats instant noodles",
+      "≈ 1.2 servings per eater per week",
+      "One pack or cup = one serving"
+    ],
+    "referenceEstimate": "≈ 15 billion servings a year (range 12–17B), ≈ 53 per person",
+    "sanityCheck": "Benchmark: industry tallies put Indonesia at roughly 14–15B servings a year, second only to China. Per person ≈ 53 servings a year sits sensibly between China (≈ 30) and South Korea and Vietnam (≈ 80 each, the heaviest per-capita eaters)."
+  },
+  {
+    "id": "ms-jakarta-ride-hailing-trips",
+    "question": {
+      "zh": "雅加達都會區每天大約有多少趟叫車平台的載客行程（包含機車與汽車）？",
+      "en": "How many ride-hailing trips (motorbike and car) are taken in the Jakarta metropolitan area each day?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Jakarta metro (Jabodetabek) ≈ 32M people × ≈ 2.2 trips per person a day ≈ 70M person-trips",
+      "Commute trips ≈ 45% → 70M × 45% ≈ 31.5M × ride-hailing share ≈ 4% (most commuters ride their own motorbikes; some use ride-hailing to reach train stations) ≈ 1.3M",
+      "Other trips (errands, school, leisure) ≈ 55% → 70M × 55% ≈ 38.5M × ride-hailing share ≈ 6% ≈ 2.3M",
+      "Total ≈ 1.3M + 2.3M ≈ 3.6M ride-hailing trips a day",
+      "Split by vehicle: motorbike taxis ≈ 75% ≈ 2.7M; cars ≈ 25% ≈ 0.9M"
+    ],
+    "keyAssumptions": [
+      "≈ 32M residents making ≈ 2.2 trips a day",
+      "Ride-hailing share ≈ 4% of commute trips and ≈ 6% of other trips",
+      "≈ 75% of ride-hailing trips are on motorbikes"
+    ],
+    "referenceEstimate": "≈ 3.6 million trips a day (range 2.5–4.5M), ≈ 2.7M by motorbike and ≈ 0.9M by car",
+    "sanityCheck": "Supply side: ≈ 300k motorbike drivers online on a typical day × ≈ 9 passenger rides ≈ 2.7M, plus ≈ 90k car drivers × ≈ 10 rides ≈ 0.9M → ≈ 3.6M trips a day from ≈ 390k active drivers, consistent with the demand side."
+  },
+  {
+    "id": "ms-singapore-changi-passengers",
+    "question": {
+      "zh": "新加坡樟宜機場一年大約有多少旅客人次進出？",
+      "en": "How many passengers pass through Singapore's Changi Airport each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Count every arrival and every departure as one passenger movement (the usual airport statistic)",
+      "Residents: ≈ 6M people × ≈ 1.7 return air trips a year ≈ 10.2M round trips → ≈ 20M movements",
+      "Visitors: ≈ 16M visitor arrivals × ≈ 75% by air (the rest by road and sea from Malaysia and Indonesia) ≈ 12M round trips → ≈ 24M movements",
+      "Origin-and-destination total ≈ 20M + 24M ≈ 44M",
+      "Transfer passengers (changing planes at Changi) ≈ 30% of all movements → total ≈ 44M ÷ 0.7 ≈ 63M"
+    ],
+    "keyAssumptions": [
+      "Residents (including foreign workers) take ≈ 1.7 return air trips a year",
+      "≈ 16M visitor arrivals, ≈ 75% of them by air",
+      "Transfers make up ≈ 30% of passenger movements"
+    ],
+    "referenceEstimate": "≈ 63 million passengers a year (range 55–70M)",
+    "sanityCheck": "Supply side: ≈ 1,000 aircraft movements a day (arrivals plus departures) × ≈ 175 passengers each (≈ 220 seats × 80% load) ≈ 175k passengers a day × 365 ≈ 64M, consistent."
+  },
+  {
+    "id": "ms-global-contact-lenses",
+    "question": {
+      "zh": "全世界一年大約用掉多少片隱形眼鏡？",
+      "en": "How many contact lenses are used worldwide each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "World population ≈ 8.2B; people who need distance vision correction ≈ 30% → ≈ 2.46B",
+      "Share who wear contact lenses ≈ 6% (most wear glasses; lenses are concentrated among younger urban adults in richer markets) → 2.46B × 6% ≈ 150M wearers",
+      "Daily disposables: ≈ 35% of wearers ≈ 52M × ≈ 200 wearing days × 2 lenses ≈ 21B lenses",
+      "Two-week and monthly lenses: ≈ 60% of wearers ≈ 90M × ≈ 15 pairs a year × 2 ≈ 2.7B lenses",
+      "Rigid and yearly lenses: ≈ 5% ≈ 7.5M × ≈ 2 lenses ≈ 15M, negligible",
+      "Total ≈ 21B + 2.7B ≈ 24B lenses a year"
+    ],
+    "keyAssumptions": [
+      "≈ 150M contact-lens wearers worldwide (≈ 6% of people needing correction)",
+      "≈ 35% of wearers use daily disposables, worn ≈ 200 days a year",
+      "Reusable-lens wearers replace ≈ 15 pairs a year (mix of two-week and monthly lenses)"
+    ],
+    "referenceEstimate": "≈ 24 billion lenses a year (range 15–30B), almost 90% of them daily disposables",
+    "sanityCheck": "Regional route to wearers: high-income countries ≈ 1.3B people × 8% ≈ 104M, China and other upper-middle-income countries ≈ 2.8B × 1.5% ≈ 42M, the remaining ≈ 4.1B × 0.2% ≈ 8M → ≈ 155M wearers, close to the 150M used. For scale, the US alone has ≈ 45M wearers, ≈ 13% of its population."
+  },
+  {
+    "id": "ms-tokyo-hotel-rooms",
+    "question": {
+      "zh": "東京大約有多少間飯店客房？",
+      "en": "How many hotel rooms are there in Tokyo?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Foreign visitors: Japan ≈ 37M a year × ≈ 50% staying in Tokyo × ≈ 2.5 nights ≈ 46M guest-nights",
+      "Domestic visitors (business and leisure): ≈ 124M Japanese × ≈ 0.4 Tokyo hotel nights per person a year ≈ 50M guest-nights",
+      "Total ≈ 96M guest-nights ÷ ≈ 1.5 guests per occupied room ≈ 64M room-nights",
+      "Rooms ≈ 64M ÷ (365 × 80% occupancy ≈ 292 nights) ≈ 220k"
+    ],
+    "keyAssumptions": [
+      "≈ 37M foreign visitors to Japan, half of them staying ≈ 2.5 nights in Tokyo",
+      "≈ 0.4 Tokyo hotel nights per Japanese resident per year",
+      "≈ 1.5 guests per occupied room and ≈ 80% average occupancy"
+    ],
+    "referenceEstimate": "≈ 220,000 hotel rooms (range 180–260k)",
+    "sanityCheck": "Supply side: ≈ 1,800 hotels × ≈ 110 rooms ≈ 200k, plus ≈ 2,000 small ryokan and inns × ≈ 15 rooms ≈ 30k → ≈ 230k rooms, consistent. 220k rooms for ≈ 14M Tokyo residents is ≈ 16 rooms per 1,000 people, plausible for a major business and tourist capital."
+  },
+  {
+    "id": "ms-india-two-wheeler-sales",
+    "question": {
+      "zh": "印度一年大約賣出多少輛新的機車與速克達？",
+      "en": "How many new motorcycles and scooters are sold in India each year?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "Households ≈ 1.45B people ÷ ≈ 4.8 per household ≈ 300M",
+      "≈ 55% own a two-wheeler, ≈ 1.2 per owning household → fleet ≈ 300M × 0.55 × 1.2 ≈ 198M",
+      "Replacement demand: average life ≈ 12 years → 198M ÷ 12 ≈ 16.5M a year",
+      "Fleet growth (first-time owners in small towns and villages, new households) ≈ 2% a year → 198M × 2% ≈ 4M",
+      "Total ≈ 16.5M + 4M ≈ 20.5M new two-wheelers a year"
+    ],
+    "keyAssumptions": [
+      "≈ 300M households, ≈ 55% owning ≈ 1.2 two-wheelers each",
+      "≈ 12-year average life before scrapping",
+      "≈ 2% annual growth of the fleet"
+    ],
+    "referenceEstimate": "≈ 20 million new two-wheelers a year (range 17–23M)",
+    "sanityCheck": "Cross-country check: Indonesia sells roughly 6M motorcycles a year for ≈ 280M people (≈ 21 per 1,000); India at ≈ 14 per 1,000 (20.5M ÷ 1.45B) fits its lower incomes, and Indian industry data have shown roughly 18–20M domestic two-wheeler sales a year recently."
+  },
+  {
+    "id": "ms-thailand-tourist-esim-revenue",
+    "question": {
+      "zh": "針對赴泰國旅遊的外國旅客推出 eSIM 上網方案，一年的營收潛力大約多少美元？",
+      "en": "What is the annual revenue potential, in US$, of eSIM data plans sold to international tourists visiting Thailand?"
+    },
+    "difficulty": 2,
+    "approach": [
+      "International arrivals ≈ 35M a year; exclude ≈ 25% arriving overland or by sea from neighbouring countries (most keep home roaming) → 35M × 75% ≈ 26M air travellers",
+      "Segment by stay: short trips (up to a week) ≈ 60% ≈ 15.6M; longer trips ≈ 40% ≈ 10.4M",
+      "Share buying a travel eSIM ≈ 35% (needs an eSIM-ready phone; others use airport SIM cards, home roaming or Wi-Fi only) → 15.6M × 35% ≈ 5.46M short-trip buyers and 10.4M × 35% ≈ 3.64M long-trip buyers",
+      "Revenue: 5.46M × US$10 ≈ US$55M; 3.64M × US$20 ≈ US$73M",
+      "Total ≈ US$55M + US$73M ≈ US$128M a year; if take-up rises to 50% as eSIM phones spread → ≈ US$180M"
+    ],
+    "keyAssumptions": [
+      "≈ 26M air arrivals (≈ 75% of ≈ 35M international arrivals)",
+      "≈ 35% of air travellers buy a travel eSIM today",
+      "≈ US$10 for a short-stay plan and ≈ US$20 for a longer stay"
+    ],
+    "referenceEstimate": "≈ US$130 million a year at today's take-up (range US$90–180M), with upside to ≈ US$180M at 50% take-up",
+    "sanityCheck": "Top-down: ≈ 26M air travellers × ≈ 80% buying some local data ≈ 20.8M buyers × ≈ US$14 average ≈ US$290M connectivity pool; eSIMs taking a little over 40% of it gives ≈ US$120–130M, consistent. Per air traveller that is only ≈ US$5 (US$128M ÷ 26M), a tiny share of a typical trip budget."
+  },
+  {
+    "id": "ms-southeast-asia-ecommerce-parcels",
+    "question": {
+      "zh": "東南亞六大市場（印尼、泰國、越南、菲律賓、馬來西亞、新加坡）的電商一年大約寄出多少件包裹？",
+      "en": "How many e-commerce parcels are delivered each year across Southeast Asia's six largest markets (Indonesia, Thailand, Vietnam, the Philippines, Malaysia and Singapore)?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Population of the six markets ≈ 605M (Indonesia 280M, Philippines 115M, Vietnam 100M, Thailand 70M, Malaysia 34M, Singapore 6M); assume one order ≈ one parcel",
+      "Indonesia: 280M × 50% online shoppers ≈ 140M × ≈ 40 parcels a year ≈ 5.6B",
+      "Vietnam + Thailand: 170M × 60% ≈ 102M × ≈ 55 parcels ≈ 5.6B",
+      "Philippines: 115M × 45% ≈ 52M × ≈ 35 parcels ≈ 1.8B",
+      "Malaysia + Singapore: 40M × 75% ≈ 30M × ≈ 60 parcels ≈ 1.8B",
+      "Total ≈ 5.6B + 5.6B + 1.8B + 1.8B ≈ 14.8B ≈ 15B parcels a year (≈ 40M a day)"
+    ],
+    "keyAssumptions": [
+      "Online-shopper penetration of 45–75% of the population, lowest in the Philippines and highest in Malaysia and Singapore",
+      "≈ 35–60 parcels per shopper a year (roughly one a week in the most active markets), driven by cheap marketplace orders",
+      "One order ≈ one parcel (split shipments roughly offset by multi-item orders)"
+    ],
+    "referenceEstimate": "≈ 15 billion parcels a year (range 12–18B), ≈ 40 million a day",
+    "sanityCheck": "Value check: industry reports put e-commerce GMV in these six markets at roughly US$150–160B a year; ÷ ≈ 15B parcels ≈ US$10–11 per parcel, which matches the small baskets (cheap fashion, beauty and household goods) typical of mobile marketplace shopping."
+  },
+  {
+    "id": "ms-china-ev-battery-demand",
+    "question": {
+      "zh": "中國一年在國內售出的電動乘用車（含純電與插電式混合動力）總共需要多少 GWh 的電池，價值大約多少美元？",
+      "en": "How many GWh of batteries go into the electric passenger cars (battery-electric and plug-in hybrid) sold in China in a year, and what are they worth in US$?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Domestic passenger-car sales ≈ 24M a year (excluding exports); electric share (battery-electric plus plug-in hybrid) ≈ 50% → ≈ 12M",
+      "Split: battery-electric (BEV) ≈ 60% ≈ 7.2M; plug-in hybrids and range-extenders (PHEV) ≈ 40% ≈ 4.8M",
+      "BEV packs ≈ 55 kWh on average (small city cars ≈ 30 kWh, premium SUVs 80–100 kWh) → 7.2M × 55 kWh ≈ 396 GWh",
+      "PHEV packs ≈ 25 kWh → 4.8M × 25 kWh ≈ 120 GWh",
+      "Total ≈ 396 + 120 ≈ 516 GWh ≈ 520 GWh",
+      "Value at ≈ US$90 per kWh at pack level (cheap LFP chemistry dominates) → 516M kWh × US$90 ≈ US$46B"
+    ],
+    "keyAssumptions": [
+      "≈ 24M domestic passenger-car sales, ≈ 50% electric",
+      "≈ 60/40 split between battery-electric cars and plug-in hybrids",
+      "Average packs ≈ 55 kWh (BEV) and ≈ 25 kWh (PHEV)",
+      "≈ US$90 per kWh average pack price"
+    ],
+    "referenceEstimate": "≈ 520 GWh a year, worth ≈ US$46 billion at pack prices (range 450–600 GWh, US$40–55B)",
+    "sanityCheck": "Industry check: China's battery industry body reported roughly 550 GWh of EV battery installations in 2024, which also covers buses, trucks and export-bound cars (≈ 10–15% extra), so domestic electric cars took roughly 480–500 GWh; with sales still growing, ≈ 520 GWh is consistent. Per car that is ≈ 43 kWh (516 GWh ÷ 12M), between a typical PHEV and a typical BEV."
+  },
+  {
+    "id": "ms-vietnam-english-app-revenue",
+    "question": {
+      "zh": "一款英語學習 App 若在越南推出付費訂閱，每年的營收潛力大約多少美元？",
+      "en": "What is the annual revenue potential, in US$, of a new paid English-learning app launched in Vietnam?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Students aged 15–22 ≈ 12M × 90% with smartphones × ≈ 8% paying for an English app ≈ 0.86M payers",
+      "Urban working adults aged 23–40 ≈ 10M × ≈ 50% needing English for work × ≈ 10% paying ≈ 0.5M payers",
+      "Parents paying for children aged 6–14: ≈ 14M children × ≈ 30% in urban middle-class families × ≈ 10% ≈ 0.42M payers",
+      "Category payers ≈ 0.86M + 0.5M + 0.42M ≈ 1.78M × ≈ US$40 a year (local pricing ≈ VND 1M) ≈ US$71M",
+      "A new entrant that wins ≈ 15% of paying users within 3–5 years → 1.78M × 15% ≈ 0.27M subscribers × US$40 ≈ US$11M a year"
+    ],
+    "keyAssumptions": [
+      "≈ 8–10% of target learners pay for an English app",
+      "≈ US$40 average annual price (local pricing, frequent discounts)",
+      "A new entrant wins ≈ 15% of paying users within 3–5 years"
+    ],
+    "referenceEstimate": "≈ US$11 million a year for a successful new app (range US$5–15M), within a paid-app category of ≈ US$70M",
+    "sanityCheck": "Top-down: if ≈ 5% of Vietnam's ≈ 101M people (≈ 5M) actively study English outside school and ≈ 35% of them pay for an app, that is ≈ 1.75M payers, matching the bottom-up 1.78M. US$40 a year is a fraction of a language-centre course (often US$200+ a term), so the price point is credible."
+  },
+  {
+    "id": "ms-hong-kong-premium-pet-insurance",
+    "question": {
+      "zh": "若在香港推出一款高端寵物保險，每年的保費收入潛力大約多少港幣？",
+      "en": "What is the annual premium-revenue potential, in HK$, of a new premium pet-insurance product in Hong Kong?"
+    },
+    "difficulty": 3,
+    "approach": [
+      "Hong Kong households ≈ 2.7M; ≈ 9% keep dogs (≈ 1.1 each) → ≈ 270k dogs; ≈ 7% keep cats (≈ 1.3 each) → ≈ 250k cats",
+      "Insurable pets (young enough at sign-up, roughly under 8) ≈ 70% → ≈ 189k dogs and ≈ 175k cats",
+      "Owned by affluent households that would consider premium cover (top ≈ 30% by income) → ≈ 57k dogs and ≈ 52.5k cats",
+      "Premium take-up ≈ 15% → dogs ≈ 8.5k policies × HK$6,000 a year ≈ HK$51M; cats ≈ 7.9k × HK$4,200 ≈ HK$33M",
+      "Premium-segment pool ≈ HK$51M + HK$33M ≈ HK$84M a year (≈ 16.4k policies)",
+      "A new product capturing ≈ 30% of that pool within 3–5 years → HK$84M × 30% ≈ HK$25M a year (≈ 4,900 policies)"
+    ],
+    "keyAssumptions": [
+      "≈ 270k dogs and ≈ 250k cats, ≈ 70% young enough to insure",
+      "≈ 30% owned by affluent households, ≈ 15% of whom buy premium cover",
+      "Premiums ≈ HK$6,000 a year for dogs and ≈ HK$4,200 for cats",
+      "The new product wins ≈ 30% of the premium segment"
+    ],
+    "referenceEstimate": "≈ HK$25 million a year in premiums for the new product (range HK$15–35M), from a premium-segment pool of ≈ HK$85M",
+    "sanityCheck": "Benchmark: ≈ 16.4k premium policies is ≈ 3% of Hong Kong's ≈ 520k dogs and cats, versus roughly a quarter of pets insured in the UK, a sensible gap for a market where pet insurance is still young. Vet-spend route: ≈ 520k pets × ≈ HK$3,000 of vet bills a year ≈ HK$1.6B, so an HK$84M premium tier is ≈ 5% of vet spending, a plausible slice."
   }
 ]

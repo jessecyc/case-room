@@ -160,6 +160,7 @@ export const FORMAT = {
   group: { name: "團體案例", en: "Group case", desc: "與 AI 隊友一起討論並報告，AI 評審在旁觀察。四大、Accenture、台灣群面。" },
   fit: { name: "行為面試", en: "Fit / PEI", desc: "只有行為題：深挖一個故事、動機、為什麼是這家公司。" },
   async_video: { name: "非同步錄影面試", en: "One-way video", desc: "螢幕出題、限時準備與作答、沒有追問。KPMG、Mastercard、HireVue。" },
+  market_sizing: { name: "估算面試", en: "Market sizing", desc: "15 分鐘左右估一個市場：釐清範圍、拆解、假設、計算、驗證，面試官會追問你的假設。Mastercard、Accenture、BizOps 常見。" },
 };
 
 export const CASE_TYPE = {
@@ -186,6 +187,7 @@ export function stagesFor(format, includeFit) {
 export function stageLabel(stage, format) {
   if (format === "written") return { prompt: "閱讀與準備", synthesis: "簡報與 Q&A" }[stage] || STAGE[stage];
   if (format === "group") return { prompt: "閱讀資料", analysis: "小組討論", synthesis: "小組報告", qa: "評審提問" }[stage] || STAGE[stage];
+  if (format === "market_sizing") return { structure: "估算邏輯", analysis: "假設與計算", synthesis: "答案與驗證" }[stage] || STAGE[stage];
   return STAGE[stage] || stage;
 }
 

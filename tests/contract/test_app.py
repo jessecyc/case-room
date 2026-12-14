@@ -5,7 +5,7 @@ import os
 
 import pytest
 from caseroom_evals.client import ROOT, CaseRoomError
-from fake_claude import GOOD_KEY, OTHER_KEY, REVOKED_KEY, ApiError
+from fake_claude import GOOD_KEY, OTHER_KEY, REFERRAL_CODE, REVOKED_KEY, ApiError
 
 # ------------------------------------------------------------------ pages
 
@@ -99,6 +99,64 @@ def test_the_connection_can_be_tested(app):
     assert app.call("POST", "/api/settings/test")["apiReady"] is True
 
 
+# ------------------------------------------------------------------ referral codes
+
+
+@pytest.fixture
+def no_key_app(claude, tmp_path):
+    """Someone who has no key of their own."""
+    from caseroom_evals.client import running_server
+    from conftest import server_env
+
+    with running_server(tmp_path, server_env(claude, key="")) as client:
+        client.user_dir = tmp_path
+        yield client
+
+
+def test_a_referral_code_replaces_the_need_for_a_key(no_key_app, claude):
+    assert no_key_app.get("/api/status")["apiReady"] is False
+    r = no_key_app.call("POST", "/api/settings/referral", {"code": REFERRAL_CODE})
+    assert (r["apiReady"], r["credMode"]) == (True, "referral")
+    assert REFERRAL_CODE not in json.dumps(no_key_app.get("/api/status"))
+    assert f"CASEROOM_REFERRAL_CODE={REFERRAL_CODE}" in (no_key_app.user_dir / ".env").read_text()
+    sid = no_key_app.create(firmId="bcg", format="candidate_led")["id"]
+    claude.queue("[[STAGE:opening]]\n你好。")
+    no_key_app.turn(sid, "start")
+    assert claude.requests[-1]["key"] == REFERRAL_CODE  # the relay gets the code, never a key
+
+
+def test_a_wrong_referral_code_is_refused(no_key_app):
+    with pytest.raises(CaseRoomError, match="推薦碼不正確"):
+        no_key_app.call("POST", "/api/settings/referral", {"code": "wrong-code"})
+    with pytest.raises(CaseRoomError, match="格式"):
+        no_key_app.call("POST", "/api/settings/referral", {"code": "has spaces!"})
+    assert not (no_key_app.user_dir / ".env").exists()
+
+
+def test_stopping_a_referral_code_goes_back_to_your_own_key(private_app, claude):
+    private_app.call("POST", "/api/settings/referral", {"code": REFERRAL_CODE})
+    r = private_app.call("POST", "/api/settings/referral", {"code": ""})
+    assert (r["apiReady"], r["credMode"]) == (True, "key")
+    assert "CASEROOM_REFERRAL_CODE" not in (private_app.user_dir / ".env").read_text()
+
+
+def test_the_relays_own_refusals_are_shown(no_key_app, claude):
+    no_key_app.call("POST", "/api/settings/referral", {"code": REFERRAL_CODE})
+    claude.queue(ApiError(429, "rate_limit_error", "這個推薦碼今天的額度用完了，明天再試。", retry=False))
+    with pytest.raises(CaseRoomError, match="今天的額度用完了"):
+        no_key_app.call("POST", "/api/drills/grade", {"kind": "frameworks", "answer": "x"})
+
+
+def test_referral_codes_are_off_until_there_is_a_relay(claude, tmp_path):
+    from caseroom_evals.client import running_server
+    from conftest import server_env
+
+    with running_server(tmp_path, server_env(claude) | {"CASEROOM_RELAY_URL": ""}) as client:
+        assert client.get("/api/status")["referralAvailable"] is False
+        with pytest.raises(CaseRoomError, match="還沒有開放"):
+            client.call("POST", "/api/settings/referral", {"code": REFERRAL_CODE})
+
+
 # ------------------------------------------------------------------ settings and updates
 
 
@@ -146,6 +204,10 @@ def test_library_covers_every_case_format(app):
     cases = app.get("/api/cases")
     assert len(cases) >= 14
     assert {f for c in cases for f in c["formats"]} >= {"interviewer_led", "candidate_led", "written", "group"}
+
+
+def test_the_sizing_bank_is_not_part_of_the_case_library(app):
+    assert not any(c["id"].startswith("ms-") for c in app.get("/api/cases"))
 
 
 def test_the_case_list_contains_no_answers(app):

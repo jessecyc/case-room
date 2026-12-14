@@ -55,7 +55,31 @@ const index = JSON.parse(fs.readFileSync(path.join(root, "data", "playbook", "in
 for (const a of index) if (!fs.existsSync(path.join(root, "data", "playbook", `${a.slug}.md`))) fail(`playbook article missing: ${a.slug}.md`);
 console.log(`  ✔ JSON content and ${index.length} playbook articles`);
 
-// 3. secrets in files that would be published (respects .gitignore when git is available)
+// The market-sizing bank feeds both the written drill and the estimation interview.
+const sizing = JSON.parse(fs.readFileSync(path.join(root, "data", "drills", "market_sizing.json"), "utf8"));
+const sizingIds = new Set();
+for (const q of sizing) {
+  const where = `market_sizing ${q.id || "(no id)"}`;
+  if (!/^ms-[a-z0-9-]+$/.test(q.id || "")) fail(`${where}: id must be kebab-case starting with ms-`);
+  if (sizingIds.has(q.id)) fail(`${where}: duplicate id`);
+  sizingIds.add(q.id);
+  if (!q.question?.zh || !q.question?.en) fail(`${where}: question needs zh and en`);
+  if (![1, 2, 3].includes(q.difficulty)) fail(`${where}: difficulty must be 1, 2 or 3`);
+  if (!Array.isArray(q.approach) || q.approach.length < 3 || !q.approach.every((x) => typeof x === "string" && x)) fail(`${where}: approach needs 3+ steps`);
+  if (!Array.isArray(q.keyAssumptions) || !q.keyAssumptions.length) fail(`${where}: keyAssumptions missing`);
+  for (const k of ["referenceEstimate", "sanityCheck"]) if (typeof q[k] !== "string" || !q[k]) fail(`${where}: ${k} missing`);
+}
+console.log(`  ✔ ${sizing.length} market-sizing questions`);
+
+// 3. the referral relay (relay/worker.js) has its own tests
+try {
+  execFileSync(process.execPath, ["--test", path.join(root, "relay", "worker.test.mjs")], { stdio: "pipe" });
+  console.log("  ✔ referral relay tests");
+} catch (e) {
+  fail(`referral relay tests\n${String(e.stdout || e.message).split("\n").filter((l) => /✖|not ok|Error/.test(l)).slice(0, 8).join("\n")}`);
+}
+
+// 4. secrets in files that would be published (respects .gitignore when git is available)
 let publishable = files.map((f) => path.relative(root, f).replace(/\\/g, "/"));
 try {
   const out = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString();

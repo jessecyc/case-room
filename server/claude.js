@@ -4,19 +4,39 @@
 // - Server-side refusal fallbacks (beta "server-side-fallback-2026-07-01", fallbacks: "default").
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { getSettings, hasEnvCredentials } from "./config.js";
+import { getSettings, hasEnvCredentials, referral } from "./config.js";
 
 let client = null;
 let clientKey = null;
 
 export function getClient() {
-  const key = process.env.ANTHROPIC_API_KEY || "";
-  if (!client || clientKey !== key) {
-    // Zero-arg constructor resolves ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
-    client = new Anthropic({ maxRetries: 2 });
-    clientKey = key;
+  const ref = referral();
+  const id = ref ? `referral:${ref.url}:${ref.code}` : `key:${process.env.ANTHROPIC_API_KEY || ""}`;
+  if (!client || clientKey !== id) {
+    // With a referral code, the relay stands in for the API and the code for the key.
+    // Otherwise the zero-arg constructor resolves ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+    client = ref ? new Anthropic({ apiKey: ref.code, baseURL: ref.url, maxRetries: 2 }) : new Anthropic({ maxRetries: 2 });
+    clientKey = id;
   }
   return client;
+}
+
+/** The relay's own explanation of a refusal (daily limit, model not allowed), already in Chinese. */
+function relayMessage(e) {
+  const m = e?.error?.error?.message;
+  return typeof m === "string" && /推薦碼/.test(m) ? m : null;
+}
+
+/** Check a referral code with the relay before saving it. Returns { ok: true } or { ok: false, message }. */
+export async function validateReferral(code, url) {
+  try {
+    await new Anthropic({ apiKey: code, baseURL: url, maxRetries: 1 }).models.retrieve(getSettings().model);
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError) return { ok: false, message: "推薦碼不正確或已停用，請向給你推薦碼的人確認。" };
+    if (e instanceof Anthropic.APIConnectionError) return { ok: false, message: "連不上推薦碼服務，請檢查網路後再試一次。" };
+    return { ok: false, message: relayMessage(e) || friendlyError(e) };
+  }
 }
 
 let credState = { status: "unknown", checkedAt: 0, message: "" };
@@ -29,7 +49,7 @@ export async function checkCredentials(force = false) {
   try {
     const c = getClient();
     await c.models.retrieve(model);
-    credState = { status: "ok", checkedAt: Date.now(), message: `已連線，模型 ${model} 可用` };
+    credState = { status: "ok", checkedAt: Date.now(), message: referral() ? `已連線（使用推薦碼），模型 ${model} 可用` : `已連線，模型 ${model} 可用` };
   } catch (e) {
     credState = { status: hasEnvCredentials() ? "error" : "missing", checkedAt: Date.now(), message: friendlyError(e) };
   }
@@ -63,6 +83,11 @@ export function isApiReady() {
 }
 
 export function friendlyError(e) {
+  if (referral()) {
+    if (e instanceof Anthropic.AuthenticationError) return "推薦碼不正確或已停用。請到「設定」確認推薦碼，或改用你自己的 API 金鑰。";
+    const fromRelay = relayMessage(e);
+    if (fromRelay) return fromRelay;
+  }
   if (e instanceof Anthropic.AuthenticationError) return "API 金鑰無效或已失效，請到「設定」重新輸入。";
   if (e instanceof Anthropic.PermissionDeniedError) return "這把 API 金鑰沒有使用此模型的權限，請到「設定」換一個模型。";
   if (e instanceof Anthropic.NotFoundError) return "找不到指定的模型，請到「設定」重新選擇模型。";

@@ -538,6 +538,7 @@ function renderLive(root, session0, restarted = null) {
       written: "面試官會先給你資料包與準備時間，你在右側「投影片」寫好結論後繳交，再接受 partner 挑戰。",
       group: "你會和 AI 隊友一起討論。評審看的是你如何推進討論、拉進其他人、讓小組做出決定。",
       fit: "準備好 2–3 個具體的個人故事，面試官會針對細節一層層追問。",
+      market_sizing: "先釐清範圍和單位，講完拆解邏輯再放數字；每個假設都說出理由，最後用另一種方法驗證答案。",
     };
     const close = modal([
       restarted ? h("p.note", "這場面試上次沒有完成，已視為沒開始過，從頭重新開始。", restarted.newCase ? "為了不重複，已幫你換了一個新的隨機案例。" : "") : null,
@@ -549,7 +550,7 @@ function renderLive(root, session0, restarted = null) {
         h("dt", "時長"), h("dd", `約 ${session.config.durationMin} 分鐘${session.config.includeFit ? `（含 ${session.config.fitMinutes} 分鐘 fit）` : ""}`),
         h("dt", "語言"), h("dd", LANG[session.config.language]),
         h("dt", "模式"), h("dd", session.config.mode === "practice" ? "練習（可按提示）" : "實戰（沒有提示）"),
-        c ? h("dt", "案例") : null, c ? h("dd", c.title ? c.title.zh : "隨機（開始後才知道）") : null,
+        c ? h("dt", fmt === "market_sizing" ? "題目" : "案例") : null, c ? h("dd", c.title ? c.title.zh : "隨機（開始後才知道）") : null,
         h("dt", "計算機"), h("dd", c?.calculatorAllowed ? "允許（數據型案例）" : "不允許，請用右側筆記紙心算"),
       ),
       session.demo ? h("p.note", { style: { marginTop: "14px" } }, "示範模式：面試官照固定腳本進行，用來熟悉介面。設定 Claude API 金鑰後才會有真正會追問、會評分的 AI 面試官。") : null,

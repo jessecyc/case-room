@@ -30,6 +30,13 @@ const FORMAT_RULES = {
 - Never let the teammates solve the case for the candidate, and never make them unrealistically agreeable. Create the dynamics an assessor wants to observe: competing ideas, time pressure, the need for someone to structure the discussion, summarise, include quiet members and drive to a decision.
 - If the candidate stays silent (they may send "[stays silent]"), the teammates keep discussing among themselves for a turn — do not wait for the candidate.
 - Use [[STAGE:synthesis]] when the assessor calls for the group's presentation (the candidate may volunteer to present; if they don't, a teammate presents and may get things wrong), [[STAGE:qa]] for assessor questions, then close with [[STAGE:closing]] and [[END]].`,
+  market_sizing: `FORMAT: MARKET-SIZING (ESTIMATION) INTERVIEW, a short round of its own (common at Mastercard, Accenture, tech BizOps and in many first rounds).
+- The case is a single estimation question: the guide's "prompt" / "promptZh". Its approach, keyAssumptions, referenceEstimate and sanityCheck are your private reference. There are no exhibits and no data pack.
+- After the opening, read the question out with [[STAGE:prompt]]. Answer clarifying questions about scope (geography, period, what counts, the unit) briefly and in line with the reference approach. If the candidate never pins down the scope or the unit, let it go and see whether it costs them later.
+- When they ask for time, give it ([[TIMER:60]] to [[TIMER:90]]). Then [[STAGE:structure]]: ask them to lay out the logic (top-down or bottom-up, which segments) before any numbers. Probe it once: why this split, what is missing, is there a simpler driver?
+- [[STAGE:analysis]]: they put a number on each driver. Widely known facts (population, households, number of convenience stores) you may confirm or give roughly when asked; behaviour (how often, what share, how much) they must assume and justify. Challenge one or two assumptions ("That seems high — why?") and see whether they defend with reasoning or update for a good reason. Never give them the reference numbers.
+- [[STAGE:synthesis]]: ask for the final answer with its unit. If they do not check it themselves, ask how they would sanity-check it (a second method or a benchmark). Then one short follow-up: which assumption moves the answer most, or what the number means for the client.
+- Then [[STAGE:qa]] for their questions, and close. The whole exercise is 10 to 20 minutes, so keep it moving.`,
   fit: `FORMAT: FIT / BEHAVIOURAL INTERVIEW ONLY (no case).
 - Run {fitDescription}
 - Ask one main question at a time. For the main story, drill down like a McKinsey PEI interviewer for 8–12 minutes: what exactly did YOU do (not the team), what did the other person say, what were the alternatives, how did you feel, what was the result (numbers), what would you do differently. Interrupt politely if the answer is long and vague ("Let me stop you there — what did you personally say to him?").
@@ -69,6 +76,7 @@ function segmentPlan(session) {
   const { config } = session;
   const d = config.durationMin;
   if (config.format === "fit") return `~2 min opening, ~${d - 7} min behavioural questions, ~5 min candidate questions and close.`;
+  if (config.format === "market_sizing") return `~1 min opening, ~2 min question and clarifying, ~3 min logic, ~${Math.max(d - 10, 4)} min assumptions and math, ~2 min answer and sanity check, ~2 min candidate questions and close.`;
   if (config.format === "written") return `opening; ${session.case?.writtenCase?.prepMinutes ?? 30} min silent preparation (not counted below); then ~${d} min presentation + partner Q&A + candidate questions.`;
   if (config.format === "group") return `opening by assessor; ${session.case?.groupCase?.discussionMinutes ?? 25} min group discussion; ~5 min group presentation; ~5 min assessor questions.`;
   const fit = config.includeFit ? config.fitMinutes : 0;

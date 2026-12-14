@@ -307,7 +307,8 @@ async function textDrill(area, kind, status, cleanup) {
       h("div.btn-row", { style: { margin: "10px 0 6px" } }, h("span.small.muted", "計時："), timer),
       ta,
       h("div.btn-row", { style: { marginTop: "10px" } }, micBtn, submit),
-      out);
+      out,
+      kind === "market_sizing" ? h("p.small.muted", { style: { marginTop: "14px" } }, h("a", { href: `#/new?firm=mastercard&format=market_sizing&case=${item.id}` }, "用這一題做一場估算面試"), "：面試官會追問你的假設，最後給報告。") : null);
   }
 
   async function drawSide() {

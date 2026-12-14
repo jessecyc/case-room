@@ -49,11 +49,14 @@ for (const f of ["data/firms.json", "data/drills/market_sizing.json", "data/dril
 if (fs.existsSync(path.join(root, ".env"))) process.loadEnvFile(path.join(root, ".env"));
 try {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
-  const client = new Anthropic();
+  // A referral code goes through the relay named in package.json, the same way the app does it.
+  const relay = process.env.CASEROOM_RELAY_URL ?? JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).caseRoom?.relayUrl;
+  const code = process.env.CASEROOM_REFERRAL_CODE;
+  const client = code && relay ? new Anthropic({ apiKey: code, baseURL: relay }) : new Anthropic();
   const settingsFile = path.join(root, "data", "settings.json");
   const model = (fs.existsSync(settingsFile) && JSON.parse(fs.readFileSync(settingsFile, "utf8")).model) || process.env.CLAUDE_MODEL || "claude-opus-5-5";
   await client.models.retrieve(model);
-  ok(`Claude API 已連線，模型 ${model} 可用`);
+  ok(`Claude API 已連線${code && relay ? "（使用推薦碼）" : ""}，模型 ${model} 可用`);
 } catch (e) {
   console.log(`  • Claude API 尚未連線（${e.message.split("\n")[0]}）— 網站會以「示範模式」運作。`);
   console.log("    設定方式：網頁「設定」貼上金鑰，或在 .env 寫入 ANTHROPIC_API_KEY=…，或執行 ant auth login。");

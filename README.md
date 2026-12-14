@@ -9,65 +9,109 @@
 
 — Jesse
 
-> **English** — Case Room is a local web app for practising consulting and strategy case interviews with an AI interviewer (Claude). It runs on your own computer with your own Claude API key; nothing is hosted or shared. The interface is in Traditional Chinese, and interviews can run in Chinese, English or both. Download the latest release, double-click `Case Room.bat` (Windows) or `Case Room.command` (macOS), and the setup screen walks you through adding your key.
+> **English** — Case Room is a local web app for practising consulting and strategy case interviews with an AI interviewer (Claude). It runs on your own computer; nothing is hosted or shared. The interface is in Traditional Chinese, and interviews can run in Chinese, English or both. Download the latest release, unzip it, double-click `Case Room.bat` (Windows) or `Case Room.command` (macOS), then either enter a referral code you were given or add your own Claude API key.
 
 ---
 
 ## 可以練什麼
 
-- **完整的模擬面試**，六種形式：面試官主導（McKinsey 那種一題一題問）、考生主導（BCG、Bain 那種你自己推進）、書面案例加簡報、團體面試（你和三個 AI 隊友，旁邊有 AI 評審）、行為面試（PEI 深挖一個故事）、非同步錄影面試。
+- **完整的模擬面試**，七種形式：面試官主導（McKinsey 那種一題一題問）、考生主導（BCG、Bain 那種你自己推進）、書面案例加簡報、團體面試（你和三個 AI 隊友，旁邊有 AI 評審）、行為面試（PEI 深挖一個故事）、非同步錄影面試，還有 15 分鐘的估算面試（面試官會一路追問你的假設）。
 - **20 家公司的風格**：MBB、一線策略顧問、四大、Accenture、Mastercard、外商策略職，流程、題型、評分重點都照各家實際的做法設定。可以選首輪或 partner 終輪、中文英文或中英混合。
 - **評分報告**：各項分數和理由、你當時說的原話、「你這樣說 vs 更好的說法」、數學逐題核對、時間分配、示範解答，還有面試官的內部回饋表。
-- **題庫**：14 個完整案例，也可以叫 AI 照你指定的產業和題型出新題。
+- **題庫**：14 個完整案例和 60 題市場估算，也可以叫 AI 照你指定的產業和題型出新題。
 - **專項訓練**：心算、市場估算、架構、讀圖、一分鐘總結、行為題故事。
 - **紀錄**：每一場的完整對話和報告都會留著，可以回頭看自己怎麼答的，也看得到哪一項一直進步、哪一項一直卡住。
 
 ---
 
-## 下載與啟動
+## 第一次使用：跟著做就好
 
-### Windows
+不用會寫程式，也不需要 GitHub 帳號，更不用知道 git 是什麼。你只要下載一個壓縮檔、解壓縮、點兩下。第一次大約 5 到 10 分鐘。
 
-1. 到 [Releases 頁面](https://github.com/jessecyc/case-room/releases/latest) 下載最新版的 **Source code (zip)**，解壓縮到一個好找的地方，例如桌面或文件。
-2. 打開資料夾，雙擊 **`Case Room.bat`**。
-   - 如果電腦還沒有 Node.js（Case Room 需要它才能跑），會跳出一個視窗問你要不要自動安裝。按「是」，等一兩分鐘裝好，再雙擊一次 `Case Room.bat`。
-   - 第一次執行時 Windows 可能會跳出「Windows 已保護您的電腦」，按「其他資訊」再按「仍要執行」就好。
-3. 會出現一個黑色視窗，第一次會花大約一分鐘安裝需要的套件。準備好之後，瀏覽器會自動打開 Case Room。
+### 第 1 步：下載
 
-用的時候黑色視窗要開著；關掉它，Case Room 就結束了。下次要用，一樣雙擊 `Case Room.bat`。
+1. 打開這個網址：**<https://github.com/jessecyc/case-room/releases/latest>**
+2. 頁面往下捲，找到 **Assets** 這一區，點 **Source code (zip)**。不要點 tar.gz 那個。
+3. 檔案會存到「下載」資料夾，名稱像 `case-room-1.1.0.zip`。
 
-### macOS
+### 第 2 步：解壓縮
 
-1. 一樣從 [Releases](https://github.com/jessecyc/case-room/releases/latest) 下載解壓縮。
-2. 第一次請在 **`Case Room.command`** 上按右鍵，選「打開」，再按一次「打開」（因為是網路上下載的檔案，macOS 只會問這一次）。之後直接雙擊就可以。
-3. 如果還沒有 Node.js：有裝 Homebrew 的話它會問你要不要直接安裝；沒有的話會幫你打開 Node.js 官網，下載 LTS 版本裝好後再開一次。
+- **Windows：** 在剛下載的檔案上按右鍵，選「**解壓縮全部**」，位置選桌面，再按「解壓縮」。桌面上會出現一個資料夾，名稱像 `case-room-1.1.0`。
+  一定要先解壓縮。直接在壓縮檔裡面點兩下的話，Case Room 不會動。
+- **Mac：** 下載完通常會自動變成資料夾。沒有的話，在檔案上點兩下就會解開。
 
-### Linux
+### 第 3 步：打開 Case Room
 
-```bash
-./case-room.sh
-```
+**Windows**
 
-需要 Node.js 20.12 以上。
+1. 打開剛解壓縮的資料夾，雙擊 **`Case Room`**（類型是「Windows 批次檔案」的那個）。
+2. 第一次可能會遇到兩個視窗，照著按就好：
+   - 「Windows 已保護您的電腦」：按「**其他資訊**」，再按「**仍要執行**」。
+   - 問你要不要安裝 Node.js（Case Room 需要它才能跑）：按「**是**」，等一兩分鐘裝好，**再雙擊一次 `Case Room`**。
+3. 會出現一個黑色視窗，第一次要等大約一分鐘準備。好了之後，瀏覽器會自己打開 Case Room。
+   瀏覽器沒有自己打開的話，手動打開 Chrome 或 Edge，在網址列輸入 `localhost:3210`。
 
----
+**Mac**
 
-## 第一次使用：設定你的 Claude API 金鑰
+1. 第一次請在 **`Case Room.command`** 上按右鍵，選「打開」，再按一次「打開」。網路上下載的檔案 macOS 只會這樣問一次，之後直接雙擊就可以。
+2. 還沒有 Node.js 的話：有裝 Homebrew 會問你要不要直接安裝；沒有的話會幫你打開 Node.js 官網，下載 LTS 版本裝好後再打開一次。
 
-Case Room 不經手任何費用，也沒有共用的伺服器。AI 面試官用的是**你自己的** Claude API 金鑰，費用從你自己的 Claude 帳戶扣。
+**Linux：** 執行 `./case-room.sh`，需要 Node.js 20.12 以上。
 
-第一次打開時會出現設定畫面，照著做大概三分鐘：
+### 第 4 步：讓 AI 面試官上線（三選一）
+
+第一次打開時會跳出「設定 AI 面試官」視窗。
+
+**A. 有推薦碼的話（最簡單）**
+
+1. 在視窗裡按「**輸入推薦碼**」。
+2. 輸入別人給你的推薦碼，按「**使用推薦碼**」。
+3. 看到「AI 面試官已經上線」就完成了，不需要自己的金鑰，也不用付錢。
+
+不小心關掉視窗也沒關係：點右上角的「**設定**」，往下找到「**推薦碼**」再輸入就好。推薦碼只要輸入一次，之後每次打開都會自動使用。每個推薦碼每天有使用上限，用完了隔天再試，或改用自己的金鑰。
+
+**B. 用你自己的 Claude API 金鑰**
+
+AI 的費用會從你自己的 Claude 帳戶扣，Case Room 不經手任何費用。照著視窗做大概三分鐘：
 
 1. 到 [Claude Console](https://platform.claude.com/settings/keys) 登入或註冊。這和平常聊天用的 claude.ai 是不同的帳號，費用也分開。
 2. 在 Billing 頁面儲值。練習用的話 US$5 可以練很多場。
 3. 在 API Keys 頁面按「Create Key」，把金鑰（`sk-ant-` 開頭）複製下來。
-4. 貼到 Case Room 的設定畫面，按「驗證並儲存」。Case Room 會先確認這把金鑰能用才存起來，貼錯了會直接告訴你。
+4. 貼到 Case Room 的設定視窗，按「驗證並儲存」。Case Room 會先確認這把金鑰能用才存起來，貼錯了會直接告訴你。
 
-只要設定這一次。金鑰會存在你電腦上 Case Room 資料夾裡的 `.env` 檔，之後每次開啟、更新到新版本都會沿用。想換金鑰或換模型，到網站的「設定」頁就可以。
+金鑰會存在你電腦上 Case Room 資料夾裡的 `.env` 檔，之後每次開啟、更新到新版本都會沿用。
 
 **大概會花多少？** 用預設的 Claude Opus 5.5，一場 40 分鐘左右的面試大約 US$0.3，評分報告再加一點，一場合計多半在 US$0.3–0.6 之間。在設定裡改用 Claude Sonnet 5.5 大約便宜一半。
 
-**還不想設定也可以。** 沒有金鑰時 Case Room 會用「示範模式」跑：面試官照固定腳本走完整個流程，讓你先看看長什麼樣子，只是不會真的追問，評分也只是簡單估計。
+**C. 先看看就好**
+
+按「先用示範模式看看」。面試官會照固定腳本走完整個流程，讓你先熟悉畫面，只是不會真的追問，評分也只是簡單估計。之後隨時可以到「設定」輸入推薦碼或金鑰。
+
+### 之後每次要用
+
+雙擊 `Case Room`（Mac 是 `Case Room.command`）。用的時候黑色視窗要開著，關掉它 Case Room 就結束了。有新版本時，打開時會自動更新，你的紀錄和設定都會保留。
+
+### 卡住了？
+
+| 狀況 | 怎麼辦 |
+|---|---|
+| 雙擊之後什麼都沒發生，或黑色視窗一閃就不見 | 多半是還沒解壓縮。回第 2 步，從解壓縮出來的資料夾裡打開。 |
+| 裝完 Node.js 之後沒有反應 | 再雙擊一次 `Case Room`。 |
+| 瀏覽器沒有自己打開 | 在 Chrome 或 Edge 的網址列輸入 `localhost:3210`。 |
+| 黑色視窗說連接埠 3210 被占用 | Case Room 可能已經開著了，直接打開 `localhost:3210` 就好。 |
+| 推薦碼說「不正確或已停用」 | 確認大小寫和有沒有多打空白，或問給你推薦碼的人。 |
+
+其他問題看下面的「常見問題」和 [INSTALL.md](INSTALL.md)。
+
+### 會用 git 的人
+
+```bash
+git clone https://github.com/jessecyc/case-room.git
+cd case-room
+npm start
+```
+
+之後用 `git pull` 更新（git 下載的版本不會自動更新，只會提醒你）。
 
 ---
 
@@ -102,18 +146,18 @@ Case Room 不經手任何費用，也沒有共用的伺服器。AI 面試官用�
 
 全部都在你電腦上的 Case Room 資料夾裡，沒有資料庫，也不會上傳到任何雲端：
 
-- `.env`：你的 API 金鑰
+- `.env`：你的 API 金鑰或推薦碼
 - `data/sessions/`：每一場面試的對話、筆記、評分
 - `data/settings.json`、`data/drill-log.jsonl`：設定和訓練紀錄
 
-面試內容只會送到 Claude API，用來產生面試官的回覆和評分。要備份或換電腦，把 `data` 資料夾和 `.env` 一起複製過去就好。安全相關的細節寫在 [SECURITY.md](SECURITY.md)。
+面試內容只會送到 Claude API，用來產生面試官的回覆和評分；用推薦碼的話，會先經過推薦碼提供者的轉發站。要備份或換電腦，把 `data` 資料夾和 `.env` 一起複製過去就好。安全相關的細節寫在 [SECURITY.md](SECURITY.md)。
 
 ---
 
 ## 常見問題
 
 **一定要付費嗎？**
-Case Room 本身免費、開源。用到 AI 的部分要用你自己的 Claude API 額度；不設定金鑰也可以用示範模式和心算訓練。
+Case Room 本身免費、開源。用到 AI 的部分要用你自己的 Claude API 額度，或別人給你的推薦碼；什麼都沒有也可以用示範模式和心算訓練。
 
 **可以用英文面試嗎？**
 可以。開始面試前選「English」或「中英混合」。中英混合是模仿台北辦公室常見的狀況：行為題用中文、案子用英文。
@@ -149,10 +193,11 @@ npm install
 npm start        # 和啟動檔一樣（會檢查更新）
 npm run serve    # 直接啟動伺服器，不檢查更新
 npm test         # 語法、案例格式、內容檔、金鑰外洩掃描
-pytest           # 99 項功能檢查，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
+pytest           # 109 項功能檢查，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
 ```
 
 - 後端是 Node.js + Express（`server/`），前端是不需要打包的原生 JavaScript（`public/`），AI 的部分用官方的 Anthropic SDK。
+- 推薦碼轉發站在 `relay/`（Cloudflare Worker），架設方式見 [relay/README.md](relay/README.md)。
 - 新增案例：照 [docs/CASE_SCHEMA.md](docs/CASE_SCHEMA.md) 寫一個 `data/cases/<id>.json`，用 `npm run validate` 檢查，數字前後要對得起來。
 - 送 Pull Request 前請跑 `npm test` 和 `pytest`，也確認沒有把 `.env` 或 `data/sessions/` 加進去。
 - 發布新版本的流程寫在 [RELEASING.md](RELEASING.md)，每版的變動記在 [CHANGELOG.md](CHANGELOG.md)。

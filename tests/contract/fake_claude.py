@@ -13,7 +13,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Assembled at run time, so the repository's secret scan does not mistake them for real keys.
 GOOD_KEY, OTHER_KEY, REVOKED_KEY = (f"sk-ant-test-{name}-" + "0" * 24 for name in ("good", "other", "revoked"))
-KEYS = {GOOD_KEY, OTHER_KEY}
+# The same stand-in also plays the referral relay, which speaks the same API with a code as the key.
+REFERRAL_CODE = "test-referral-code"
+KEYS = {GOOD_KEY, OTHER_KEY, REFERRAL_CODE}
 
 
 @dataclass
@@ -23,6 +25,7 @@ class ApiError:
     status: int = 400
     kind: str = "invalid_request_error"
     message: str = "something went wrong"
+    retry: bool = True  # False sends x-should-retry: false, as the referral relay does
 
 
 @dataclass
@@ -70,16 +73,18 @@ class FakeClaude:
             def log_message(self, *a):
                 pass
 
-            def send_json(self, status, body):
+            def send_json(self, status, body, headers=()):
                 raw = json.dumps(body).encode()
                 self.send_response(status)
+                for name, value in headers:
+                    self.send_header(name, value)
                 self.send_header("content-type", "application/json")
                 self.send_header("content-length", str(len(raw)))
                 self.end_headers()
                 self.wfile.write(raw)
 
-            def api_error(self, status, kind, message):
-                self.send_json(status, {"type": "error", "error": {"type": kind, "message": message}})
+            def api_error(self, status, kind, message, retry=True):
+                self.send_json(status, {"type": "error", "error": {"type": kind, "message": message}}, () if retry else [("x-should-retry", "false")])
 
             def authorised(self):
                 # SDK versions differ in which header carries the key.
@@ -103,7 +108,8 @@ class FakeClaude:
                 body = json.loads(self.rfile.read(int(self.headers["content-length"])))
                 if not self.authorised():
                     return
-                fake.requests.append({"path": self.path, "beta": self.headers.get("anthropic-beta", ""), "body": body})
+                sent = self.headers.get("x-api-key") or self.headers.get("authorization", "").removeprefix("Bearer ")
+                fake.requests.append({"path": self.path, "beta": self.headers.get("anthropic-beta", ""), "key": sent, "body": body})
                 if fake.gate:
                     fake.gate.wait(20)
                 if fake.replies:
@@ -113,7 +119,7 @@ class FakeClaude:
                 else:
                     reply = "好，請繼續。"
                 if isinstance(reply, ApiError):
-                    return self.api_error(reply.status, reply.kind, reply.message)
+                    return self.api_error(reply.status, reply.kind, reply.message, reply.retry)
                 self.stream(reply, body["model"])
 
             def event(self, type_, **data):
