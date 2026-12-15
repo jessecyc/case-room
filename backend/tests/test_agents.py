@@ -436,7 +436,8 @@ def test_in_the_questions_only_the_assessor_answers_the_candidate(clock_app, cla
         asked = json.dumps(body["messages"][-1]["content"], ensure_ascii=False)
         if body.get("output_config", {}).get("format"):
             return json.dumps({"speakers": [s["persona"]["name"]] if "我們的建議是 B" in asked else names[:2]})
-        if body["system"][0]["text"].startswith("You are " + names[0]) or body["system"][0]["text"].startswith("You are " + names[1]):
+        # The comma matters: the assessor may be called Jason Hsu, and one teammate is Jason.
+        if body["system"][0]["text"].startswith((f"You are {names[0]},", f"You are {names[1]},")):
             return "我補充一下。"
         if "[[STAGE:closing]]" in asked:  # told to close
             return "[[STAGE:closing]]\n謝謝大家。\n[[END]]"
