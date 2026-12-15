@@ -193,10 +193,14 @@ npm install
 npm start        # 和啟動檔一樣（會檢查更新）
 npm run serve    # 直接啟動伺服器，不檢查更新
 npm test         # 語法、案例格式、內容檔、金鑰外洩掃描
-pytest           # 109 項功能檢查，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
+pytest           # 功能檢查、後端與評測的測試，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
+python -m caseroom   # 改用 Python 後端啟動（FastAPI + LangGraph）
 ```
 
-- 後端是 Node.js + Express（`server/`），前端是不需要打包的原生 JavaScript（`public/`），AI 的部分用官方的 Anthropic SDK。
+- 前端是不需要打包的原生 JavaScript（`public/`）。後端有兩套，API 完全相同：
+  - **Python**（`backend/caseroom/`）：FastAPI，每一輪面試由 LangGraph 的圖執行。
+  - **Node.js + Express**（`server/`）：目前啟動檔預設用這一套。
+  - 兩套都用官方的 Anthropic SDK，也都要通過同一組 109 項功能檢查。
 - 推薦碼轉發站在 `relay/`（Cloudflare Worker），架設方式見 [relay/README.md](relay/README.md)。
 - 新增案例：照 [docs/CASE_SCHEMA.md](docs/CASE_SCHEMA.md) 寫一個 `data/cases/<id>.json`，用 `npm run validate` 檢查，數字前後要對得起來。
 - 送 Pull Request 前請跑 `npm test` 和 `pytest`，也確認沒有把 `.env` 或 `data/sessions/` 加進去。

@@ -6,7 +6,8 @@ backend. No API key is used and nothing is spent: "Claude" is tests/contract/fak
 
 import pytest
 from caseroom_evals.client import running_server
-from fake_claude import GOOD_KEY, FakeClaude
+from fake_claude import FakeClaude
+from servers import server_env
 
 
 @pytest.fixture(scope="session")
@@ -20,11 +21,6 @@ def _fake():
 def claude(_fake):
     _fake.reset()
     return _fake
-
-
-def server_env(fake, key=GOOD_KEY):
-    # An empty key still has to be set: it stops the app from finding a key anywhere else.
-    return {"ANTHROPIC_BASE_URL": fake.url, "ANTHROPIC_API_KEY": key, "CASEROOM_UPDATE_FEED": f"{fake.url}/release", "CASEROOM_RELAY_URL": fake.url}
 
 
 @pytest.fixture(scope="session")

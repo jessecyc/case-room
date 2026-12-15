@@ -106,7 +106,7 @@ def test_the_connection_can_be_tested(app):
 def no_key_app(claude, tmp_path):
     """Someone who has no key of their own."""
     from caseroom_evals.client import running_server
-    from conftest import server_env
+    from servers import server_env
 
     with running_server(tmp_path, server_env(claude, key="")) as client:
         client.user_dir = tmp_path
@@ -149,7 +149,7 @@ def test_the_relays_own_refusals_are_shown(no_key_app, claude):
 
 def test_referral_codes_are_off_until_there_is_a_relay(claude, tmp_path):
     from caseroom_evals.client import running_server
-    from conftest import server_env
+    from servers import server_env
 
     with running_server(tmp_path, server_env(claude) | {"CASEROOM_RELAY_URL": ""}) as client:
         assert client.get("/api/status")["referralAvailable"] is False

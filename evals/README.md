@@ -69,13 +69,15 @@ python -m venv evals/.venv
 evals/.venv/Scripts/python -m pip install -e ".[dev]"     # macOS and Linux: evals/.venv/bin/python
 ```
 
-The free part, which also runs on every push (109 feature tests of the app against a stand-in for the Claude API, plus the tests of the eval code):
+The free part, which also runs on every push: the 109 feature tests of the app against a stand-in for the Claude API, plus the tests of the eval code and of the Python backend.
 
 ```bash
 evals/.venv/Scripts/python -m pytest
 ```
 
 ## Running the evals
+
+By default the evals start the Node backend. To evaluate the Python backend, set `CASEROOM_SERVER_CMD` to `["python","-m","caseroom"]`, pointing at your environment's Python.
 
 These use your API credit: about US$0.65 per interview, roughly US$15 for everything below. Nothing new starts once total spending reaches the cap (US$20 unless you pass `--cap`).
 

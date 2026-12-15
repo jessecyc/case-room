@@ -17,9 +17,10 @@ const UA = { "User-Agent": "case-room-updater", Accept: "application/vnd.github+
 const PROTECTED = [
   /^\.env($|\.)/, /^data\/sessions\//, /^data\/generated\//, /^data\/settings\.json$/, /^data\/drill-log\.jsonl$/,
   /^node_modules\//, /^\.git\//, /^\.claude\//, /^\.caseroom-install\.json$/,
+  /^\.venv\//, /^\.wrangler\//, // the Python environment and the relay's deploy cache are built locally
 ];
 // Only files in these folders are ever deleted, and only if a previous update installed them.
-const REMOVABLE = /^(server|public|scripts|docs|data\/(cases|drills|playbook))\//;
+const REMOVABLE = /^(server|backend|public|scripts|docs|relay|data\/(cases|drills|playbook))\//;
 
 export function readPackage() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
@@ -186,4 +187,28 @@ export async function applyUpdate(info, { onProgress } = {}) {
   const depsChanged = JSON.stringify(readPackage().dependencies || {}) !== oldDeps;
   onProgress?.("done");
   return { version: info.latest, changed, depsChanged };
+}
+
+// Command line, used by the Python backend so updates keep working the same way:
+//   node scripts/updater.mjs check   prints what checkForUpdate() returns, as JSON
+//   node scripts/updater.mjs apply   installs the latest release and prints { updated, version } or { error }
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const command = process.argv[2];
+  const info = await checkForUpdate({ timeoutMs: command === "apply" ? 10000 : 8000 });
+  let out = info;
+  if (command === "apply") {
+    if (!info.ok) out = { error: "連不上更新伺服器，請檢查網路後再試。" };
+    else if (!info.available) out = { updated: false, message: "已經是最新版本。" };
+    else {
+      try {
+        const r = await applyUpdate(info);
+        out = { updated: true, version: r.version };
+      } catch (e) {
+        out = { error: e.message };
+      }
+    }
+  } else if (command !== "check") {
+    out = { error: "usage: node scripts/updater.mjs check|apply" };
+  }
+  process.stdout.write(`${JSON.stringify(out)}\n`);
 }

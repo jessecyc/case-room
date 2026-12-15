@@ -23,10 +23,14 @@ jobs:
       # syntax, case files, content JSON and a secret scan — no API key needed
       - run: npm test
 
-  # Every feature of the app, checked over HTTP against a stand-in for the Claude API, plus the
-  # eval code's own tests. No API key and no cost.
+  # Every feature of the app, checked over HTTP against a stand-in for the Claude API, once per
+  # backend (Node in server/, Python in backend/), plus the unit tests of the Python backend and
+  # the eval code. No API key and no cost.
   features:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        backend: [node, python]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,5 +43,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: npm ci
-      - run: pip install "anthropic>=1,<2" "httpx2>=2,<3" "pydantic>=2,<3" "pytest>=9,<10"
+      - run: pip install -e ".[dev]"
       - run: pytest
+        env:
+          CASEROOM_SERVER_CMD: ${{ matrix.backend == 'python' && '["python","-m","caseroom"]' || '' }}

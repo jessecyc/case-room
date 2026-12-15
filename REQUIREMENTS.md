@@ -23,13 +23,30 @@
 
 前端為原生 ES modules，不需要建置工具。
 
-開發用（一般使用者不需要）：Python 3.11 以上，套件 `anthropic`、`httpx2`、`pydantic`、`pytest`，見 `pyproject.toml`。
+### Python 後端（`backend/caseroom/`，見 `pyproject.toml`）
+
+Python 3.11 以上。目前啟動檔預設仍是 Node 後端；Python 後端用 `python -m caseroom` 啟動。
+
+| 套件 | 用途 |
+|---|---|
+| `fastapi`、`uvicorn` | 本機網站伺服器：與 Node 版相同的路由、JSON 格式、SSE 串流、本機安全防護 |
+| `langgraph` | 每一輪面試是一張圖：`prepare` → `demo_reply` 或 `claude_reply` → `finish`；任何一步失敗就整輪復原 |
+| `anthropic` | 官方 Python SDK（串流、Pydantic 結構化輸出、拒答備援 beta、prompt caching、推薦碼轉發） |
+| `pydantic` | 評分報告與訓練評分的 schema |
+| `pytest`（開發用） | 測試 |
+
+與 Node 版的對等由測試保證：
+- 109 項功能檢查兩個後端都要通過（CI 各跑一次）。
+- `backend/tests/test_prompt_parity.py` 確認兩邊送給 Claude 的提示詞逐字相同。
+- 面試紀錄的 JSON 格式相同，同一場面試可以由任一後端打開。
+- 自動更新沿用 Node 的 `scripts/updater.mjs`，Python 後端以 `node scripts/updater.mjs check|apply` 呼叫。
 
 ### 測試與評測用的環境變數
 
 | 變數 | 用途 |
 |---|---|
 | `CASEROOM_USER_DIR` | 個人檔案（金鑰、面試紀錄、設定）改放這個資料夾，讓測試不會碰到真正的資料 |
+| `CASEROOM_SERVER_CMD` | 功能檢查與評測要啟動哪個後端，例如 `["python","-m","caseroom"]`；沒設定時用 Node 後端 |
 | `CASEROOM_SIM_CLOCK=1` | 面試時鐘可以快轉（`simSeconds`），讓模擬面試有正常的時間壓力；沒設定時完全無效 |
 
 ### 推薦碼相關設定

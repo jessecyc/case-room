@@ -11,6 +11,8 @@
    pytest
    ```
 
+   `pytest` 預設檢查 Node 後端。發布前也要對 Python 後端跑一次：先設定環境變數 `CASEROOM_SERVER_CMD=["python","-m","caseroom"]` 再跑 `pytest`。CI 會兩個都跑。
+
    如果改了面試官或評分的 prompt，也重跑幾場評測比較前後差異（會用到 API 額度，做法在 [evals/README.md](evals/README.md)）。
 
 2. 在 `package.json` 把 `version` 改成新的版本號，例如 `1.0.0` 改成 `1.1.0`。
