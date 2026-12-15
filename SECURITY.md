@@ -10,6 +10,8 @@ Case Room runs entirely on your own computer. There is no shared server, no acco
 
 ## Built-in protections
 
+Both backends, the Node one in `server/` and the Python one in `backend/`, apply the same protections. The same contract tests check them.
+
 - The server listens on `127.0.0.1` only by default.
 - Requests whose `Host` header is not `localhost` / `127.0.0.1` / `[::1]` (or a name you list in `ALLOWED_HOSTS`) are rejected — this blocks DNS-rebinding attacks.
 - Every write request must be same-origin and `Content-Type: application/json`; the server never sends CORS headers. Other websites open in your browser therefore cannot make your local Case Room spend your API credits, read your data or change your key.

@@ -1,27 +1,38 @@
-# Python side of the repository: the contract tests (tests/) and the AI evals (evals/).
-# The app itself does not need Python.
+# Python side of the repository: the backend (backend/caseroom), the contract tests (tests/)
+# and the AI evals (evals/).
 [project]
-name = "case-room-evals"
-version = "0.1.0"
-description = "Contract tests and AI evals for Case Room"
+name = "case-room"
+version = "1.1.0"
+description = "Case Room backend (FastAPI + LangGraph), contract tests and AI evals"
 requires-python = ">=3.11"
-dependencies = ["anthropic>=1,<2", "httpx2>=2,<3", "pydantic>=2,<3"]
+dependencies = [
+  "anthropic>=1.17,<2",
+  "httpx2>=2,<3",
+  "pydantic>=2.7,<3",
+  "fastapi>=0.168,<1",
+  "uvicorn>=0.57,<1",
+  "langgraph>=1.3,<2",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
 
 [project.scripts]
 caseroom-evals = "caseroom_evals.cli:main"
+caseroom = "caseroom.__main__:main"
 
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["caseroom_evals"]
-package-dir = { "" = "evals" }
+packages = ["caseroom", "caseroom.prompts", "caseroom_evals"]
+package-dir = { "caseroom" = "backend/caseroom", "caseroom_evals" = "evals/caseroom_evals" }
+
+[tool.setuptools.package-data]
+caseroom_evals = ["rate.html"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/contract", "evals/tests"]
-pythonpath = ["evals", "tests/contract"]
+testpaths = ["tests/contract", "evals/tests", "backend/tests"]
+pythonpath = ["evals", "backend", "tests/contract"]
 addopts = "-q"

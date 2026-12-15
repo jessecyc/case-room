@@ -33,6 +33,16 @@ npm run serve      # 只啟動伺服器，不檢查更新
 
 然後打開 <http://localhost:3210>。用 git 下載的版本不會自動改檔案，有新版本時請用 `git pull` 和 `npm install`。
 
+想改用 Python 後端（FastAPI + LangGraph，功能完全相同）：
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"     # macOS／Linux：.venv/bin/python
+.venv/Scripts/python -m caseroom
+```
+
+`npm install` 還是要先做，因為網頁用到的兩個套件（marked、dompurify）和自動更新程式在 Node 那邊。
+
 ## 連上 Claude
 
 最簡單的方式：打開 Case Room 會跳出設定畫面，照著貼上金鑰。之後想換，到「設定 → Claude API 連線 → 更換金鑰」。

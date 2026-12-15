@@ -388,7 +388,7 @@ def system_notes(claude):
 
 def test_the_interviewer_is_told_when_time_is_running_out(claude, tmp_path):
     from caseroom_evals.client import running_server
-    from conftest import server_env
+    from servers import server_env
 
     with running_server(tmp_path, server_env(claude) | {"CASEROOM_SIM_CLOCK": "1"}) as app:
         sid = app.create(firmId="bcg", format="candidate_led", durationMin=30)["id"]
