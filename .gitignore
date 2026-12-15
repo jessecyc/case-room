@@ -20,6 +20,8 @@ data/drill-log.jsonl
 .claude/
 PROJECT_LOG.md
 .caseroom-install.json
+.caseroom-backend.json
+.python-env/
 
 # ── OS / editor / logs ──────────────────────────────────────
 .DS_Store

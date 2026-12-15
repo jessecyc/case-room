@@ -6,6 +6,11 @@ import json
 import os
 from pathlib import Path
 
+# LangGraph brings LangSmith along, which uploads every step, interviews included, if one of these is
+# switched on in the environment. Case Room talks to Claude and nobody else, so it is always off here.
+for _name in ("LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING", "LANGCHAIN_TRACING"):
+    os.environ[_name] = "false"
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 

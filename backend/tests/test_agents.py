@@ -176,6 +176,33 @@ def test_a_referral_code_interview_uses_markers_because_the_relay_refuses_tools(
         assert claude.last["tools"]
 
 
+def test_an_interview_moves_between_the_backends(fake, claude, tmp_path, monkeypatch):
+    """The launcher may fall back to Node on any day, so an unfinished interview has to survive it, and the way back."""
+    python = server_env(fake)
+    monkeypatch.setenv("CASEROOM_SERVER_CMD", PYTHON_SERVER)
+    with running_server(tmp_path, python) as app:
+        assert app.get("/api/version")["backend"] == "python"
+        sid = start_case(app, claude)
+
+    monkeypatch.delenv("CASEROOM_SERVER_CMD")
+    with running_server(tmp_path, python) as app:
+        assert app.get("/api/version")["backend"] == "node"
+        claude.queue("[[STAGE:analysis]]\n給你看一張圖。\n[[EXHIBIT:ex1]]")
+        assert "exhibit" in types(app.turn(sid, text="可以看成本資料嗎？"))
+        sent = json.dumps(claude.last["messages"], ensure_ascii=False)
+        assert "tool_use" not in sent and "tool_result" not in sent and "[[STAGE:prompt]]\\n你好，這是今天的題目。" in sent
+
+    monkeypatch.setenv("CASEROOM_SERVER_CMD", PYTHON_SERVER)
+    with running_server(tmp_path, python) as app:
+        claude.queue(ToolCalls([("say", {"text": "好，請繼續。"})]))
+        assert spoken(app.turn(sid, text="成本上升了")) == "好，請繼續。"
+        messages = claude.last["messages"]
+        calls = [b["id"] for m in messages if m["role"] == "assistant" and isinstance(m["content"], list) for b in m["content"] if b["type"] == "tool_use"]
+        results = [b["tool_use_id"] for m in messages if m["role"] == "user" and isinstance(m["content"], list) for b in m["content"] if b["type"] == "tool_result"]
+        assert calls == results == ["toolu_0", "toolu_1"]  # the API refuses a tool call without its result
+        assert app.session(sid)["transcript"][-1]["text"] == "好，請繼續。"
+
+
 # ------------------------------------------------------------------ the group room
 
 

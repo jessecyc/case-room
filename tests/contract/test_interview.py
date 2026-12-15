@@ -172,6 +172,9 @@ def test_the_interviewer_gets_the_guide_and_the_rules(app, claude, interview):
 def test_refusal_fallback_is_on(app, claude, interview):
     interview()
     assert "server-side-fallback" in claude.requests[-1]["beta"] and claude.last["fallbacks"] == "default"
+    # An interview that outlives its prompt (an update, another backend) goes on without its old thinking.
+    assert "thinking-binding-controls" in claude.requests[-1]["beta"]
+    assert claude.last["thinking"] == {"type": "adaptive", "block_binding": {"prefix_mismatch_behavior": "drop_block"}}
 
 
 # ------------------------------------------------------------------ failures

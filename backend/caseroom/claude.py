@@ -145,6 +145,23 @@ def _base_params(effort: str, max_tokens: int, model: str | None = None) -> dict
     return params
 
 
+# The models whose thinking blocks are tied to the conversation that produced them.
+_BOUND_THINKING = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5")
+
+
+def for_long_conversation(params: dict) -> dict:
+    """An interview can outlive the prompt it began with: Case Room gets updated, the launcher falls back
+    to the other backend, or a referral code is entered halfway. The API then refuses the old thinking
+    blocks with a 400. Ask it to leave them out instead; everything that was said stays."""
+    if not params["model"].startswith(_BOUND_THINKING):
+        return params
+    return {
+        **params,
+        "thinking": {"type": "adaptive", "block_binding": {"prefix_mismatch_behavior": "drop_block"}},
+        "betas": [*params.get("betas", []), "thinking-binding-controls-2026-08-01"],
+    }
+
+
 def with_cache_breakpoint(messages: list[dict]) -> list[dict]:
     """Put a cache breakpoint on the last user turn (computed per request, never stored in history),
     so each turn reads the previous turns from the prompt cache."""
@@ -203,7 +220,7 @@ async def stream_turn(system: str, messages: list[dict], on_text: Callable[[str]
 async def stream_events(system: str, messages: list[dict], tools: list[dict] | None = None, effort: str | None = None, max_tokens: int = 16000, model: str | None = None):
     """Stream a turn as raw SDK events (text, tool calls), then yield ("final", message) last."""
     params = {
-        **_base_params(effort or get_settings()["interviewerEffort"], max_tokens, model),
+        **for_long_conversation(_base_params(effort or get_settings()["interviewerEffort"], max_tokens, model)),
         "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         "messages": with_cache_breakpoint(messages),
     }

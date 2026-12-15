@@ -7,6 +7,7 @@
 | 作業系統 | Windows 10／11、macOS、Linux |
 | Node.js | 20.12 以上（使用 `process.loadEnvFile`）；建議 22 LTS 以上；已在 26.13 測試 |
 | npm | 隨 Node.js 安裝 |
+| uv | 選用，0.9 以上；啟動檔用它安裝 Python 3.13 和套件。沒有時改用 Node 後端 |
 | 瀏覽器 | Chrome／Edge（完整支援，含語音）；Firefox／Safari（除語音輸入外皆可） |
 | 網路 | 呼叫 Claude API、載入 Google Fonts（離線時退回系統字型） |
 | Claude API | 選用。`ANTHROPIC_API_KEY`、`ANTHROPIC_AUTH_TOKEN` 或 `ant auth login` 登入皆可 |
@@ -25,7 +26,13 @@
 
 ### Python 後端（`backend/caseroom/`，見 `pyproject.toml`）
 
-Python 3.11 以上。目前啟動檔預設仍是 Node 後端；Python 後端用 `python -m caseroom` 啟動。
+Python 3.11 以上（啟動檔會裝 3.13）。**啟動檔預設用這個後端**；套件的確切版本鎖在 `uv.lock`。
+
+啟動流程（`scripts/launcher.mjs`、`scripts/python-env.mjs`）：
+- 用 `uv sync --frozen` 裝進 `.python-env/`，只有 `uv.lock` 的套件有變動時才重裝。
+- 以下任何一種情況都會改用 Node 後端並說明原因：沒有 uv、使用者選擇不裝、套件安裝失敗、Python 後端啟動失敗、90 秒內沒有準備好。
+- 後端以結束代碼和啟動檔溝通：75 是更新後請重新啟動，76 是連接埠被占用。
+- `GET /api/version` 的 `backend` 欄位是 `python` 或 `node`。
 
 | 套件 | 用途 |
 |---|---|
@@ -33,7 +40,9 @@ Python 3.11 以上。目前啟動檔預設仍是 Node 後端；Python 後端用 
 | `langgraph` | 兩張圖。① 每一輪面試：`prepare` → `demo_reply`、`claude_reply` 或團體面試的 `direct` → `speak`（每個人輪流，直到這一輪的人都說完）→ `finish`；任何一步失敗就整輪復原。② 評分報告：`write` → `check` →（有問題時）`revise` → `check` |
 | `anthropic` | 官方 Python SDK（串流、Pydantic 結構化輸出、拒答備援 beta、prompt caching、推薦碼轉發） |
 | `pydantic` | 評分報告與訓練評分的 schema |
-| `pytest`（開發用） | 測試 |
+| `pytest`、`uv`（開發用） | 測試、更新 `uv.lock` |
+
+`langgraph` 會帶進 `langsmith`（LangChain 公司的追蹤服務）。後端啟動時一律關閉它的追蹤，面試內容不會送過去。
 
 Python 後端比 Node 版多做的三件事：
 
@@ -51,8 +60,17 @@ Python 後端比 Node 版多做的三件事：
 與 Node 版的對等由測試保證：
 - 109 項功能檢查兩個後端都要通過（CI 各跑一次）。
 - `backend/tests/test_prompt_parity.py` 確認兩邊送給 Claude 的提示詞逐字相同。
-- 面試紀錄的 JSON 格式相同，同一場面試可以由任一後端打開。
+- 面試紀錄的 JSON 格式相同，同一場面試可以由任一後端打開，做到一半也能換後端接著做（`server/history.js`、`backend/caseroom/text_tools.py`）。
+- 面試途中如果提示詞變了（Case Room 更新、換後端），Claude API 會拒絕先前的思考區塊。兩個後端都設定 `prefix_mismatch_behavior: "drop_block"`，讓 API 略過那些區塊繼續；對話內容不受影響。
 - 自動更新沿用 Node 的 `scripts/updater.mjs`，Python 後端以 `node scripts/updater.mjs check|apply` 呼叫。
+
+### 選擇後端的設定
+
+| 設定 | 用途 |
+|---|---|
+| `CASEROOM_BACKEND=node` | 一律用 Node 後端 |
+| `CASEROOM_UV` | 指定 uv 的完整路徑 |
+| `.caseroom-backend.json` | 使用者選擇不安裝 uv 時由啟動檔寫入；刪掉就會重新詢問 |
 
 ### 測試與評測用的環境變數
 

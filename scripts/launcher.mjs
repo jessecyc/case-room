@@ -1,7 +1,8 @@
 // Case Room launcher — what the double-click files run.
 //   1. checks Node.js and installs/refreshes packages when needed
 //   2. checks GitHub for a new release and installs it (unless turned off)
-//   3. starts the server, opens the browser, and restarts the server after an in-app update
+//   3. gets the Python backend ready (python-env.mjs); if that fails, the Node backend is used instead
+//   4. starts the server, opens the browser, and restarts the server after an in-app update
 // Flags: --no-update  --no-open
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +13,18 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
-const RESTART_CODE = 75;
+const RESTART_CODE = 75; // the server's way of saying "I was updated, start me again"
+const PORT_BUSY_CODE = 76;
+
+let child = null; // the running server
+let stopping = false;
+for (const sig of ["SIGINT", "SIGTERM"]) {
+  process.on(sig, () => {
+    stopping = true;
+    if (child) child.kill(sig);
+    else process.exit(130);
+  });
+}
 
 const dim = (s) => (process.stdout.isTTY ? `\x1b[2m${s}\x1b[0m` : s);
 const bold = (s) => (process.stdout.isTTY ? `\x1b[1m${s}\x1b[0m` : s);
@@ -158,54 +170,95 @@ async function updateIfNeeded() {
 }
 
 // ------------------------------------------------------------------ server
-async function waitUntilReady(ms = 30000) {
-  const until = Date.now() + ms;
-  while (Date.now() < until) {
-    if (await ping(800)) return true;
-    await new Promise((r) => setTimeout(r, 300));
-  }
-  return false;
+async function ask(question) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await new Promise((r) => {
+    rl.question(`  ${question}`, r);
+    rl.on("close", () => r(null));
+  });
+  if (answer === null) process.exit(0); // Ctrl+C: leave, without taking it as an answer
+  rl.close();
+  return !/^\s*n/i.test(answer);
 }
 
-function startServer(openAfter) {
-  const child = spawn(process.execPath, [path.join(ROOT, "server", "index.js")], {
-    cwd: ROOT,
-    stdio: "inherit",
-    env: { ...process.env, CASEROOM_SUPERVISED: "1" },
-  });
-  const forward = (sig) => () => child.kill(sig);
-  process.on("SIGINT", forward("SIGINT"));
-  process.on("SIGTERM", forward("SIGTERM"));
-  child.on("exit", async (code) => {
-    if (code === RESTART_CODE) {
-      say(yellow("正在套用更新並重新啟動⋯"));
-      await ensurePackages();
-      startServer(false);
-      return;
+/** The Python backend if it can be made ready, otherwise the Node one. Both serve the same site. */
+async function pickBackend() {
+  const { preparePython, pythonServerEnv } = await import(pathToFileURL(path.join(ROOT, "scripts", "python-env.mjs")).href);
+  const { python, reason } = await preparePython({ say, ask: process.stdin.isTTY ? ask : undefined });
+  if (python) return { name: "python", command: python, args: ["-m", "caseroom"], env: pythonServerEnv(), patience: 90000 };
+  if (reason) say(yellow(`${reason}。這次先用原本的版本，功能一樣可以用。`));
+  return nodeBackend();
+}
+
+function nodeBackend() {
+  return { name: "node", command: process.execPath, args: [path.join(ROOT, "server", "index.js")], env: process.env, patience: 30000 };
+}
+
+/** "ready", "exited" or "slow" */
+async function watchStart(server, ms) {
+  const started = Date.now();
+  let told = false;
+  while (Date.now() - started < ms) {
+    if (server.exitCode !== null || server.signalCode !== null || server.failed) return "exited";
+    if (await ping(800)) return "ready";
+    if (!told && Date.now() - started > 12000) {
+      told = true;
+      say(dim("第一次啟動會久一點，請稍等⋯"));
     }
-    if (code && code !== 130) {
-      say(red("Case Room 意外停止了。"));
-      await waitForEnter();
-    }
-    process.exit(code ?? 0);
-  });
-  if (openAfter) {
-    waitUntilReady().then((ok) => {
-      if (!ok) {
-        say(yellow(`網站啟動得比較慢，等一下請自己打開 ${URL_}`));
-        return;
-      }
-      openBrowser(URL_);
-      say(green(args.has("--no-open") ? `網站已啟動：${URL_}` : `已在瀏覽器開啟 ${URL_}`));
-      say(dim("使用期間請保持這個視窗開著；關閉視窗就會結束 Case Room。"));
-      console.log();
-    });
+    await new Promise((r) => setTimeout(r, 300));
   }
+  return "slow";
+}
+
+async function startServer(backend, openAfter) {
+  const server = spawn(backend.command, backend.args, { cwd: ROOT, stdio: "inherit", env: { ...backend.env, CASEROOM_SUPERVISED: "1" } });
+  child = server;
+  let ready = false;
+  const exited = new Promise((resolve) => {
+    server.on("exit", (code) => resolve(code));
+    server.on("error", () => {
+      server.failed = true; // blocked or missing: it never ran
+      resolve(1);
+    });
+  });
+
+  watchStart(server, backend.patience).then((state) => {
+    ready = state === "ready";
+    if (state === "slow" && backend.name === "python") return server.kill(); // handled below, like a failed start
+    if (!openAfter || state === "exited") return;
+    if (!ready) return say(yellow(`網站啟動得比較慢，等一下請自己打開 ${URL_}`));
+    openBrowser(URL_);
+    say(green(args.has("--no-open") ? `網站已啟動：${URL_}` : `已在瀏覽器開啟 ${URL_}`));
+    say(dim("使用期間請保持這個視窗開著；關閉視窗就會結束 Case Room。"));
+    console.log();
+  });
+
+  const code = await exited;
+  if (stopping) process.exit(0);
+  if (code === RESTART_CODE) {
+    say(yellow("正在套用更新並重新啟動⋯"));
+    await ensurePackages();
+    return startServer(await pickBackend(), false);
+  }
+  if (code === PORT_BUSY_CODE) {
+    await waitForEnter(); // the server has already said what to do
+    process.exit(1);
+  }
+  if (code !== 0 && !ready && backend.name === "python") {
+    say(yellow("新版沒有啟動成功。這次先用原本的版本，功能一樣可以用。"));
+    return startServer(nodeBackend(), openAfter);
+  }
+  if (code && code !== 130) {
+    say(red("Case Room 意外停止了。"));
+    await waitForEnter();
+  }
+  process.exit(code ?? 0);
 }
 
 async function main() {
   await ensurePackages();
   await updateIfNeeded();
+  const backend = await pickBackend();
   say("啟動中⋯");
-  startServer(true);
+  await startServer(backend, true);
 }

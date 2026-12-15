@@ -18,7 +18,7 @@ def main() -> None:
             probe.bind((HOST, PORT))
         except OSError:
             print(f"\n  連接埠 {PORT} 已經被其他程式使用。可能 Case Room 已經在執行中，或在 .env 加一行 PORT=3300 換一個連接埠。\n", flush=True)
-            sys.exit(1)
+            sys.exit(76)  # the launcher knows this one
     uvicorn.run("caseroom.app:app", host=HOST, port=PORT, log_level="warning")
 
 

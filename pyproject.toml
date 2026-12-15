@@ -2,7 +2,7 @@
 # and the AI evals (evals/).
 [project]
 name = "case-room"
-version = "1.1.0"
+version = "1.2.0"
 description = "Case Room backend (FastAPI + LangGraph), contract tests and AI evals"
 requires-python = ">=3.11"
 dependencies = [
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9,<10"]
+dev = ["pytest>=9,<10", "uv>=0.9,<1"]
 
 [project.scripts]
 caseroom-evals = "caseroom_evals.cli:main"

@@ -119,6 +119,21 @@ function baseParams({ effort, maxTokens }) {
   return params;
 }
 
+// The models whose thinking blocks are tied to the conversation that produced them.
+const BOUND_THINKING = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5"];
+
+// An interview can outlive the prompt it began with: Case Room gets updated, or the launcher switches
+// to the other backend. The API then refuses the old thinking blocks with a 400. Ask it to leave them
+// out instead; everything that was said stays.
+function forLongConversation(params) {
+  if (!BOUND_THINKING.some((m) => params.model.startsWith(m))) return params;
+  return {
+    ...params,
+    thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } },
+    betas: [...(params.betas || []), "thinking-binding-controls-2026-08-01"],
+  };
+}
+
 // Put a cache breakpoint on the last user turn (computed per request, never stored in history),
 // so each turn reads the previous turns from the prompt cache.
 function withCacheBreakpoint(messages) {
@@ -161,7 +176,7 @@ export function textOf(message) {
 export async function streamTurn({ system, messages, onText, effort, maxTokens = 16000, signal }) {
   const c = getClient();
   const params = {
-    ...baseParams({ effort: effort || getSettings().interviewerEffort, maxTokens }),
+    ...forLongConversation(baseParams({ effort: effort || getSettings().interviewerEffort, maxTokens })),
     system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
     messages: withCacheBreakpoint(messages),
   };

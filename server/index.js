@@ -158,7 +158,7 @@ app.post("/api/settings/test", async (req, res) => {
 // ---------------------------------------------------------------- version & updates
 app.get("/api/version", (req, res) => {
   const pkg = readPackage();
-  res.json({ name: pkg.name, version: pkg.version, author: pkg.author, homepage: pkg.homepage, installType: installType(), supervised: SUPERVISED });
+  res.json({ name: pkg.name, version: pkg.version, author: pkg.author, homepage: pkg.homepage, installType: installType(), supervised: SUPERVISED, backend: "node" });
 });
 
 let updateCache = { at: 0, info: null };
@@ -359,7 +359,7 @@ app.listen(PORT, HOST, async () => {
 }).on("error", (e) => {
   if (e.code === "EADDRINUSE") {
     console.log(`\n  連接埠 ${PORT} 已經被其他程式使用。可能 Case Room 已經在執行中，或在 .env 加一行 PORT=3300 換一個連接埠。\n`);
-    process.exit(1);
+    process.exit(76); // the launcher knows this one
   }
   throw e;
 });
