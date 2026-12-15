@@ -13,6 +13,7 @@ import os
 import shutil
 import socket
 import subprocess
+import sys
 import tarfile
 import threading
 import time
@@ -80,7 +81,7 @@ def launch(home: Path, *args, **env):
         proc = subprocess.Popen(["node", "scripts/launcher.mjs", "--no-open", *args], cwd=home, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                                 env=clean | {"PORT": str(port), "ANTHROPIC_API_KEY": "", "CASEROOM_RELAY_URL": ""} | env, start_new_session=os.name != "nt")
         try:
-            yield Launched(proc, port, log, "[::1]" if env.get("HOST") == "::1" else "127.0.0.1")
+            yield Launched(proc, port, log, {"::1": "[::1]", "::": "[::1]", None: "127.0.0.1"}.get(env.get("HOST"), env.get("HOST")))
         finally:
             if os.name == "nt":
                 subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
@@ -191,6 +192,27 @@ def test_a_port_in_use_is_explained_once(copy):
         with launch(copy, "--no-update", PORT=str(other.getsockname()[1])) as app:
             assert app.proc.wait(60) == 1
             assert app.said.count("已經被其他程式使用") == 1 and "這次先用原本的版本" not in app.said
+            assert "網站已啟動" not in app.said  # or the browser would open the other program
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="macOS has no 127.0.0.2")
+def test_on_another_address_it_opens_that_address(copy):
+    with launch(copy, "--no-update", HOST="127.0.0.2", ALLOWED_HOSTS="127.0.0.2") as app:
+        assert app.wait(ready)["backend"] == "python", app.said
+        until = time.monotonic() + 20
+        while f"網站已啟動：http://127.0.0.2:{app.port}" not in app.said:
+            assert time.monotonic() < until, app.said
+            time.sleep(0.3)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="listening on every address makes the Windows firewall ask")
+def test_an_ipv4_program_does_not_block_ipv6(copy):
+    with socket.socket() as other:
+        other.bind(("0.0.0.0", 0))
+        other.listen()
+        with launch(copy, "--no-update", HOST="::", PORT=str(other.getsockname()[1])) as app:
+            app.port = other.getsockname()[1]
+            assert app.wait(ready)["backend"] == "python", app.said
 
 
 def test_a_failed_package_install_falls_back(copy):

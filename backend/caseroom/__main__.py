@@ -15,6 +15,8 @@ def main() -> None:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     with socket.socket(socket.AF_INET6 if ":" in HOST else socket.AF_INET) as probe:
+        if probe.family == socket.AF_INET6:
+            probe.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)  # as uvicorn does: IPv4 is another port
         if sys.platform != "win32":
             # After an in-app update, connections from the old server linger for a minute. They do not
             # block uvicorn, so they must not look like a port in use here. (On Windows this option

@@ -5,7 +5,7 @@
 //   4. starts the server, opens the browser, and restarts the server after an in-app update
 // Flags: --no-update  --no-open
 import fs from "node:fs";
-import net from "node:net";
+import http from "node:http";
 import path from "node:path";
 import crypto from "node:crypto";
 import readline from "node:readline";
@@ -63,9 +63,10 @@ if (fs.existsSync(envFile)) {
   }
 }
 const PORT = Number(process.env.PORT || 3210);
-const URL_ = `http://localhost:${PORT}`;
 // Where this computer reaches the server: HOST, unless HOST means "every address".
 const CHECK_HOST = { "0.0.0.0": "127.0.0.1", "::": "::1" }[process.env.HOST] || process.env.HOST || "127.0.0.1";
+const LOOPBACK = ["127.0.0.1", "::1", "localhost"].includes(CHECK_HOST);
+const URL_ = `http://${LOOPBACK ? "localhost" : CHECK_HOST.includes(":") ? `[${CHECK_HOST}]` : CHECK_HOST}:${PORT}`;
 let pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 
 console.log();
@@ -73,18 +74,27 @@ say(`${bold("Case Room 個案面試練習室")}  ${dim(`v${pkg.version}`)}`);
 say(dim("─".repeat(40)));
 
 // Already running (e.g. double-clicked twice)? Just open it.
-async function ping(timeout = 1200) {
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), timeout);
-    const res = await fetch(`http://${CHECK_HOST.includes(":") ? `[${CHECK_HOST}]` : CHECK_HOST}:${PORT}/api/version`, { signal: ctrl.signal });
-    clearTimeout(t);
-    if (!res.ok) return null;
-    const j = await res.json();
-    return j.name === "case-room" ? j : null;
-  } catch {
-    return null;
-  }
+// Asks under the name localhost, which the server always answers to, whatever address it listens on.
+function ping(timeout = 1200) {
+  return new Promise((resolve) => {
+    const req = http.get({ host: CHECK_HOST, port: PORT, path: "/api/version", headers: { host: `localhost:${PORT}` }, agent: false, timeout }, (res) => {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (d) => (body += d));
+      res.on("error", () => resolve(null));
+      res.on("end", () => {
+        try {
+          const j = JSON.parse(body);
+          resolve(j.name === "case-room" ? j : null); // some other program may be using the port
+        } catch {
+          resolve(null);
+        }
+      });
+    });
+    const giveUp = setTimeout(() => req.destroy(new Error("timeout")), timeout);
+    req.on("close", () => clearTimeout(giveUp));
+    req.on("error", () => resolve(null));
+  });
 }
 
 function openBrowser(url) {
@@ -197,27 +207,13 @@ function nodeBackend() {
   return { name: "node", command: process.execPath, args: [path.join(ROOT, "server", "index.js")], env: process.env, patience: 30000 };
 }
 
-/** Does anything accept connections yet? Unlike ping(), this also works for a HOST the server does not answer by name. */
-function listening(timeout = 800) {
-  return new Promise((resolve) => {
-    const socket = net.connect({ host: CHECK_HOST, port: PORT });
-    const done = (yes) => {
-      socket.destroy();
-      resolve(yes);
-    };
-    socket.setTimeout(timeout, () => done(false));
-    socket.on("connect", () => done(true));
-    socket.on("error", () => done(false));
-  });
-}
-
 /** "ready", "exited" or "slow" */
 async function watchStart(server, ms) {
   const started = Date.now();
   let told = false;
   while (Date.now() - started < ms) {
     if (server.exitCode !== null || server.signalCode !== null || server.failed) return "exited";
-    if (await listening()) return "ready";
+    if (await ping(800)) return "ready";
     if (!told && Date.now() - started > 12000) {
       told = true;
       say(dim("第一次啟動會久一點，請稍等⋯"));
