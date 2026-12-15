@@ -30,10 +30,23 @@ Python 3.11 以上。目前啟動檔預設仍是 Node 後端；Python 後端用 
 | 套件 | 用途 |
 |---|---|
 | `fastapi`、`uvicorn` | 本機網站伺服器：與 Node 版相同的路由、JSON 格式、SSE 串流、本機安全防護 |
-| `langgraph` | 每一輪面試是一張圖：`prepare` → `demo_reply` 或 `claude_reply` → `finish`；任何一步失敗就整輪復原 |
+| `langgraph` | 兩張圖。① 每一輪面試：`prepare` → `demo_reply`、`claude_reply` 或團體面試的 `direct` → `speak`（每個人輪流，直到這一輪的人都說完）→ `finish`；任何一步失敗就整輪復原。② 評分報告：`write` → `check` →（有問題時）`revise` → `check` |
 | `anthropic` | 官方 Python SDK（串流、Pydantic 結構化輸出、拒答備援 beta、prompt caching、推薦碼轉發） |
 | `pydantic` | 評分報告與訓練評分的 schema |
 | `pytest`（開發用） | 測試 |
+
+Python 後端比 Node 版多做的三件事：
+
+- **面試官用工具呼叫行動**：`say`、`set_stage`、`show_exhibit`（只能選這個案例真的有的圖表）、`start_timer`、`end_interview`。說的話放在 `say` 裡，並用 `eager_input_streaming` 邊產生邊顯示。模型寫在工具呼叫旁的純文字是它的自言自語（例如「再追問一題風險就進 Q&A」），不會念給考生聽；只有完全沒有 `say` 時，純文字才當成回覆，文字標記也照樣解析。設環境變數 `CASEROOM_ACTIONS=markers` 可以改回文字標記。
+- **團體面試是真的多個 AI**：
+  - 由導演（Haiku 5.5）決定誰發言。
+  - 評審和每位隊友都是各自獨立的呼叫。評審用你選的模型；隊友用 Sonnet 5.5（如果你選的是更便宜的模型就用你選的），省下約一半的費用。
+  - 評審說再見就結束這場面試。
+  - 時間由評審掌控：討論時間到，評審會喊停並請大家報告；問答階段只有評審和考生對話，隊友不會搶答；超時就由評審收尾。
+  - 每位隊友只看得到共同資料、討論內容和**自己的**私人資訊；評審看得到完整解答，但看不到任何隊友的私人資訊。
+  - 只有評審能切換階段或結束面試。
+  - 設 `CASEROOM_AGENTS=single` 可以改回由一個模型扮演全部角色。
+- **評分報告會自我檢查**：寫完後由程式核對引用的原話是否真的出現過、評分面向是否完整、總分和各項是否一致、判定是否符合通過規則。有問題就退回重寫一次，結果記在報告的 `selfCheck` 欄位。
 
 與 Node 版的對等由測試保證：
 - 109 項功能檢查兩個後端都要通過（CI 各跑一次）。

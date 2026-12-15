@@ -30,7 +30,7 @@ export async function render(root, [id]) {
     ctrl = new AbortController();
     try {
       await stream(`/api/sessions/${id}/evaluate`, {}, (evt) => {
-        if (evt.type === "progress") progress.textContent = `面試官正在寫回饋表⋯（已寫約 ${evt.chars || 0} 字元）`;
+        if (evt.type === "progress") progress.textContent = evt.stage === "revising" ? "面試官正在核對並修正回饋表⋯" : `面試官正在寫回饋表⋯（已寫約 ${evt.chars || 0} 字元）`;
         if (evt.type === "done") session = evt.session;
         if (evt.type === "error") throw new Error(evt.message);
       }, ctrl.signal);

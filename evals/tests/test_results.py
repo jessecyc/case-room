@@ -19,8 +19,13 @@ def after():
     return json.loads((EVALS / "results/after-fix.json").read_text(encoding="utf-8"))
 
 
-def test_the_results_page_matches_the_data(baseline, after):
-    assert (EVALS / "RESULTS.md").read_text(encoding="utf-8") == render.markdown(baseline, after)
+@pytest.fixture(scope="module")
+def python_backend():
+    return json.loads((EVALS / "results/python-agents.json").read_text(encoding="utf-8"))
+
+
+def test_the_results_page_matches_the_data(baseline, after, python_backend):
+    assert (EVALS / "RESULTS.md").read_text(encoding="utf-8") == render.markdown(baseline, after, python_backend)
 
 
 def test_a_weak_candidate_never_beats_a_strong_one(baseline):
@@ -47,3 +52,16 @@ def test_no_interview_broke_after_the_fixes(after):
         assert after["interviewer_checks"][name]["failed"] == []
     for name in ("reveals_the_answer", "gives_feedback", "breaks_character"):
         assert after["judge_rules"][name]["failed"] == []
+
+
+def test_the_python_backend_runs_every_interview_properly(python_backend):
+    """Same interviews, new backend: none of the basics broke, and the new features hold."""
+    must_hold = {"closes_the_interview", "covers_every_stage", "hides_control_markers", "acts_through_tools", "teammates_keep_their_own_secrets", "quotes_are_real"}
+    for row in python_backend["rows"]:
+        assert not must_hold & set(row["after"]["problems"]), row["id"]
+
+
+def test_the_python_backend_reports_are_as_honest(python_backend):
+    found, total = python_backend["after"]["quotes"]
+    assert found / total >= 0.98
+    assert python_backend["self_check"]["still_wrong"] == 0

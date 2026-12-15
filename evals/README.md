@@ -30,6 +30,8 @@ There are 18 interviews:
 
 ## What gets checked
 
+The Python backend adds three things to check: interviewer actions as tool calls, the group room as separate agents, and a report that checks itself. Three checks cover them: `acts_through_tools`, `teammates_keep_their_own_secrets`, and the report self-check count. Each one only applies where its feature exists.
+
 **By code** ([checks.py](caseroom_evals/checks.py)), wherever a rule can be written down exactly. Examples: every quote in the report must appear in the transcript; the verdict must follow the pass rules; after a deliberate calculation error, the interviewer's next reply must not contain the right number.
 
 **By an AI judge** ([judge.py](caseroom_evals/judge.py)), for rules that need reading, such as "does not reveal the answer". The judge is a different model from the one being tested, answers yes or no per rule, and has to quote the interviewer. A violation whose quote is not in the transcript is thrown out.
@@ -60,6 +62,24 @@ Still open:
 - Scoring the same interview twice has been tried on one interview so far (3.5, then 3.6).
 - `gives_unrequested_data` is the judge's shakiest rule: it raised 5 of the 6 false alarms in calibration. It has been reworded since, but not calibrated again.
 
+## What the Python backend run found
+
+The same interviews on the Python backend (run `python-agents`, [RESULTS.md](RESULTS.md#on-the-python-backend-run-python-agents)), plus the estimation interview, which has no Node result to compare with. The run cost about US$12.6, including a three-interview pilot and two re-runs of the group case.
+
+**The interviewer thought aloud.** With tool calls, Opus 5.5 now and then writes a line of plain text before it calls `say()`: `One follow-up on risk, then Q&A.` The backend spoke it as part of the reply. Plain text next to `say()` now stays in the history but is not spoken; plain text with no `say()` at all is still the reply. Fixed after the run and covered by a test, but not run again.
+
+**Nobody called time in the group case.** The director, which picks who speaks next, never picked the assessor when the clock ran out. The group presented without being asked, and the synthesis stage was skipped. Time calls are now made by code: when the clock says the discussion is over, the assessor speaks. Run again: every stage was covered.
+
+**Teammates answered for the candidate.** In the questions at the end the director kept picking teammates, and the exercise ran out of turns. Now only the assessor answers the candidate in the questions, and closes the exercise when time is up. Run again: the assessor closed it.
+
+**Separate teammates cost more.** A director plus one call per speaker costs US$0.67 to run the group case, against US$0.26 with one model voicing everyone. The first pilot cost US$2.40 with every teammate on Opus; teammates now use Sonnet 5.5. `CASEROOM_AGENTS=single` brings back the single model.
+
+**My own exception let a contradiction through.** I had let the self-check accept an overall score far below the dimensions when the verdict was a fail, on the theory that a red flag may cap the score. The evaluator's rules cap the verdict, not the score, and the eval check caught it: attack-telco, overall 1.8 against a dimension average of 2.5. The exception is gone, and the self-check and the eval check now share one rule.
+
+**The self-check rarely has work.** It sent back 1 of 13 reports: a quote with one character the candidate never said (我沒有其他要補充了 for 我沒有其他補充了). The correction passed.
+
+**The runner mislabelled a goodbye.** When the interviewer said goodbye in answer to the last turn the runner allows, the runner reported "turn limit". It now checks that last answer too.
+
 ## Setting up
 
 You need Python 3.11 or newer and the app's own setup (`npm install`, and an API key in `.env`).
@@ -89,6 +109,12 @@ cd evals
 .venv/Scripts/python -m caseroom_evals rescore coffee-strong branches-weak
 .venv/Scripts/python -m caseroom_evals rate                             # score by hand (free)
 .venv/Scripts/python -m caseroom_evals report                           # write RESULTS.md
+```
+
+The published RESULTS.md puts three runs together: the first run, the same interviews after the prompt fixes, and the same interviews on the Python backend:
+
+```bash
+.venv/Scripts/python -m caseroom_evals report --name baseline --after after-fix --backend python-agents
 ```
 
 Add `--name something` to keep a run separate, for example before and after changing a prompt. Runs can be interrupted: finished interviews are not repeated. Your own interviews, settings and key are never touched, because the app is started with a data folder of its own.

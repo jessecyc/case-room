@@ -198,7 +198,7 @@ python -m caseroom   # 改用 Python 後端啟動（FastAPI + LangGraph）
 ```
 
 - 前端是不需要打包的原生 JavaScript（`public/`）。後端有兩套，API 完全相同：
-  - **Python**（`backend/caseroom/`）：FastAPI，每一輪面試由 LangGraph 的圖執行。
+  - **Python**（`backend/caseroom/`）：FastAPI，每一輪面試由 LangGraph 的圖執行。面試官用工具呼叫行動，團體面試的每位隊友是各自獨立的 AI，評分報告寫完會先自我檢查。
   - **Node.js + Express**（`server/`）：目前啟動檔預設用這一套。
   - 兩套都用官方的 Anthropic SDK，也都要通過同一組 109 項功能檢查。
 - 推薦碼轉發站在 `relay/`（Cloudflare Worker），架設方式見 [relay/README.md](relay/README.md)。

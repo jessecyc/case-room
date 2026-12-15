@@ -8,6 +8,9 @@ from __future__ import annotations
 import copy
 import math
 import random
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
 
 from . import demo
 from .claude import add_usage, friendly_error, is_api_ready, structured_call, text_call
@@ -17,6 +20,7 @@ from .library import all_cases, drill_bank, get_case, get_firm, sizing_case
 from .prompts.evaluator import EvaluationSchema, build_evaluator_system, build_evaluator_user
 from .prompts.interviewer import fnv_hash, make_persona
 from .prompts.support import build_coach_system, build_coach_user
+from .report_checks import problems as report_problems
 from .store import get_session, new_id, save_session
 
 
@@ -455,6 +459,67 @@ async def get_hint(session_id: str) -> dict:
     return {"hint": hint, "session": public_session(session)}
 
 
+# ------------------------------------------------------------------ the report, with a self-check
+# write → check → (revise → check) as a small LangGraph graph. The checks are code
+# (report_checks.py), so a report that quotes words nobody said, or gives a pass that the pass
+# rules forbid, goes back to the evaluator once with the problems listed.
+
+
+class ReportState(TypedDict, total=False):
+    session: dict
+    request: str
+    draft: dict
+    raw: str
+    problems: list[str]
+    first: list[str] | None
+    writes: int
+    usage: dict
+    model: str
+
+
+async def _write_report(state: ReportState, config) -> dict:
+    progress = config["configurable"]["progress"]
+    r = await structured_call(build_evaluator_system(), state["request"], EvaluationSchema, effort=get_settings()["evaluatorEffort"], max_tokens=32000, on_progress=progress)
+    return {"draft": r["data"], "raw": r["raw"], "writes": 1, "usage": r["usage"], "model": r["model"]}
+
+
+def _check_report(state: ReportState) -> dict:
+    found = report_problems(state["session"], state["draft"])
+    return {"problems": found, "first": state["first"] if state.get("first") is not None else found}
+
+
+async def _revise_report(state: ReportState, config) -> dict:
+    progress = config["configurable"]["progress"]
+    progress({"stage": "revising", "chars": 0})
+    listed = "\n".join(f"- {p}" for p in state["problems"])
+    conversation = [
+        {"role": "user", "content": state["request"]},
+        {"role": "assistant", "content": state["raw"]},
+        {"role": "user", "content": f"Your evaluation breaks these rules:\n{listed}\n\nFix them and return the complete corrected evaluation."},
+    ]
+    r = await structured_call(build_evaluator_system(), conversation, EvaluationSchema, effort=get_settings()["evaluatorEffort"], max_tokens=32000, on_progress=progress)
+    return {"draft": r["data"], "raw": r["raw"], "writes": state["writes"] + 1, "usage": add_usage(state["usage"], r["usage"]), "model": r["model"]}
+
+
+def _revise_or_stop(state: ReportState) -> str:
+    return "revise" if state["problems"] and state["writes"] < 2 else END
+
+
+def _build_report_graph():
+    g = StateGraph(ReportState)
+    g.add_node("write", _write_report)
+    g.add_node("check", _check_report)
+    g.add_node("revise", _revise_report)
+    g.add_edge(START, "write")
+    g.add_edge("write", "check")
+    g.add_conditional_edges("check", _revise_or_stop, ["revise", END])
+    g.add_edge("revise", "check")
+    return g.compile()
+
+
+REPORT_GRAPH = _build_report_graph()
+
+
 async def evaluate_session(session_id: str, on_progress=None) -> dict:
     session = get_session(session_id)
     if not session:
@@ -466,13 +531,16 @@ async def evaluate_session(session_id: str, on_progress=None) -> dict:
         evaluation = demo.evaluate(session)
     else:
         try:
-            r = await structured_call(
-                build_evaluator_system(), build_evaluator_user(session, session.get("hintsUsed") or 0), EvaluationSchema,
-                effort=get_settings()["evaluatorEffort"], max_tokens=32000, on_progress=on_progress,
+            r = await REPORT_GRAPH.ainvoke(
+                {"session": session, "request": build_evaluator_user(session, session.get("hintsUsed") or 0), "first": None},
+                {"configurable": {"progress": on_progress or (lambda _p: None)}},
             )
         except Exception as e:  # noqa: BLE001
             raise InterviewError(friendly_error(e)) from e
-        evaluation = {**r["data"], "model": r["model"], "generatedAt": real_iso()}
+        evaluation = {
+            **r["draft"], "model": r["model"], "generatedAt": real_iso(),
+            "selfCheck": {"problems": r["first"], "remaining": r["problems"], "revised": r["writes"] > 1},
+        }
         session["usage"] = add_usage(session.get("usage"), r["usage"])
     session["evaluation"] = evaluation
     session["status"] = "evaluated"

@@ -34,6 +34,14 @@ class Refusal:
 
 
 @dataclass
+class ToolCalls:
+    """The answer is tool calls, in order: [(name, input), ...]. Their input streams in pieces.
+    ("#text", "...") is a plain text block between them."""
+
+    calls: list
+
+
+@dataclass
 class CutOff:
     """The answer streams for a while, then the connection reports an error."""
 
@@ -65,6 +73,7 @@ class FakeClaude:
         self.requests: list[dict] = []
         self.release: dict | None = None
         self.gate: threading.Event | None = None  # when set, answers wait until it opens
+        self.responder = None  # optional fn(request body) -> reply, used when nothing is queued
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -114,6 +123,8 @@ class FakeClaude:
                     fake.gate.wait(20)
                 if fake.replies:
                     reply = fake.replies.popleft()
+                elif fake.responder and (answer := fake.responder(body)) is not None:
+                    reply = answer
                 elif fmt := body.get("output_config", {}).get("format"):
                     reply = json.dumps(sample(fmt["schema"]), ensure_ascii=False)
                 else:
@@ -128,6 +139,8 @@ class FakeClaude:
                 self.wfile.flush()
 
             def stream(self, reply, model):
+                if isinstance(reply, ToolCalls):
+                    return self.stream_tools(reply, model)
                 text = reply if isinstance(reply, str) else reply.text
                 self.send_response(200)
                 self.send_header("content-type", "text/event-stream")
@@ -148,6 +161,28 @@ class FakeClaude:
                     self.event("message_stop")
                 self.wfile.write(b"0\r\n\r\n")
 
+            def stream_tools(self, reply, model):
+                self.send_response(200)
+                self.send_header("content-type", "text/event-stream")
+                self.send_header("transfer-encoding", "chunked")
+                self.end_headers()
+                usage = {"input_tokens": 100, "output_tokens": 1, "cache_read_input_tokens": 50, "cache_creation_input_tokens": 10}
+                self.event("message_start", message={"id": "msg_test", "type": "message", "role": "assistant", "model": model, "content": [], "stop_reason": None, "stop_sequence": None, "usage": usage})
+                for i, (name, args) in enumerate(reply.calls):
+                    if name == "#text":  # plain text between the tool calls
+                        self.event("content_block_start", index=i, content_block={"type": "text", "text": ""})
+                        self.event("content_block_delta", index=i, delta={"type": "text_delta", "text": args})
+                        self.event("content_block_stop", index=i)
+                        continue
+                    self.event("content_block_start", index=i, content_block={"type": "tool_use", "id": f"toolu_{i}", "name": name, "input": {}})
+                    raw = json.dumps(args, ensure_ascii=False)
+                    for j in range(0, len(raw), 5):
+                        self.event("content_block_delta", index=i, delta={"type": "input_json_delta", "partial_json": raw[j : j + 5]})
+                    self.event("content_block_stop", index=i)
+                self.event("message_delta", delta={"stop_reason": "tool_use", "stop_sequence": None}, usage={"output_tokens": 20})
+                self.event("message_stop")
+                self.wfile.write(b"0\r\n\r\n")
+
         class Server(ThreadingHTTPServer):
             daemon_threads = True
 
@@ -166,6 +201,7 @@ class FakeClaude:
         self.requests.clear()
         self.release = None
         self.gate = None
+        self.responder = None
 
     @property
     def last(self) -> dict:

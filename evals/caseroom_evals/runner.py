@@ -119,6 +119,8 @@ def interview(app: CaseRoom, sid: str, scenario: Scenario, budget: Budget, claud
         turns.append(row)
         body["simSeconds"] = round(speaking_seconds(said) + speaking_seconds(text) + think)
         events = patiently(lambda: app.turn(sid, kind, text, **body), log)  # noqa: B023 (called before the loop moves on)
+    if ended_by != "interviewer" and any(e["type"] == "end" for e in events):
+        ended_by = "interviewer"  # the goodbye came in answer to the last turn allowed
     if ended_by != "interviewer":
         app.call("POST", f"/api/sessions/{sid}/end", {})
     log(f"{scenario.id}: {len(turns)} turns, ended by {ended_by}")
