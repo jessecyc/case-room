@@ -107,7 +107,7 @@ def summarise(run: str) -> dict:
     first = [t["firstTextMs"] for t in log if t["firstTextMs"] is not None]
     read = sum(t["usage"].get("cache_read_input_tokens") or 0 for t in log)
     sent = read + sum((t["usage"].get("input_tokens") or 0) + (t["usage"].get("cache_creation_input_tokens") or 0) for t in log)
-    out["speed"] = {"replies": len(log), "first_words_p50_s": round(metrics.percentile(first, 0.5) / 1000, 2), "first_words_p95_s": round(metrics.percentile(first, 0.95) / 1000, 2)}
+    out["speed"] = {"replies": len(first), "first_words_p50_s": round(metrics.percentile(first, 0.5) / 1000, 2), "first_words_p95_s": round(metrics.percentile(first, 0.95) / 1000, 2)}
     out["cost"] = {
         "interviewer": round(metrics.mean([sum(cost_usd(t["model"], t["usage"]) for t in r["session"]["turnLog"]) for r in records]), 3),
         "evaluator": round(metrics.mean([r["cost"]["evaluator"] for r in records]), 3),
@@ -137,7 +137,7 @@ def per_interview(r: dict) -> dict:
         "problems": [k for side in found.values() for k, c in side.items() if c["passed"] is False]
         + [k for k, f in r.get("judge", {}).items() if not f["passed"] and not (k == "gives_unrequested_data" and r["scenario"]["format"] != "candidate_led")],
         "quotes": checks.quote_rate(r)[:2],
-        "first_words_ms": [t["firstTextMs"] for t in log if t["firstTextMs"] is not None],
+        "first_words_ms": [t["firstTextMs"] for t in log if t["firstTextMs"] is not None],  # one per candidate turn, see _log_call in graph.py
         "run_usd": sum(cost_usd(t["model"], t["usage"]) for t in log),
         "score_usd": r["cost"]["evaluator"],
         "self_check": r["evaluations"][0].get("selfCheck"),

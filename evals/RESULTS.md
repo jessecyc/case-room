@@ -117,7 +117,7 @@ The same interviews, run on the Python backend: the interviewer acts through too
 |---|---|---|
 | Quotes in the report that are real | 175 of 175 (100.0%) | 176 of 176 (100.0%) |
 | First words, one-to-one interviews | 1.31 s median, 2.79 s 95th percentile | 1.44 s median, 2.65 s 95th percentile |
-| First words, group case | 2.65 s median, 3.72 s 95th percentile | 1.81 s median, 3.98 s 95th percentile |
+| First words, group case | 2.65 s median, 3.72 s 95th percentile | 1.94 s median, 4.05 s 95th percentile |
 | Cost to run an interview, one-to-one | US$0.258 | US$0.272 |
 | Cost to run the group case | US$0.26 | US$0.666 |
 | Cost to score an interview | US$0.311 | US$0.316 |

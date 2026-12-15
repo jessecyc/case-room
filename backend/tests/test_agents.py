@@ -5,8 +5,9 @@ import json
 import sys
 
 import pytest
+from caseroom.report_checks import missing_quotes, verdict_problems
 from caseroom_evals.client import running_server
-from fake_claude import FakeClaude, ToolCalls
+from fake_claude import REFERRAL_CODE, FakeClaude, ToolCalls
 from servers import server_env
 
 PYTHON_SERVER = json.dumps([sys.executable, "-m", "caseroom"])
@@ -29,7 +30,9 @@ def claude(fake):
 def app(fake, tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setenv("CASEROOM_SERVER_CMD", PYTHON_SERVER)
-    with running_server(tmp_path_factory.mktemp("agents"), server_env(fake)) as client:
+    user_dir = tmp_path_factory.mktemp("agents")
+    with running_server(user_dir, server_env(fake)) as client:
+        client.user_dir = user_dir
         yield client
     mp.undo()
 
@@ -117,7 +120,124 @@ def test_a_written_case_panel_speaks_in_turn(app, claude):
     assert [e["name"] for e in events if e["type"] == "speaker"] == ["Rachel (Finance)"]
 
 
+def written_panel(app, claude):
+    """A written case in front of a panel of three, up to the moment the panel starts asking."""
+    s = app.create(firmId="inhouse_tech", format="written", caseId="convenience-store-new-services")
+    claude.queue(ToolCalls([("set_stage", {"stage": "prompt"}), ("say", {"speaker": s["persona"]["name"], "text": "資料包在這裡。"})]))
+    app.turn(s["id"], "start")
+    return s["id"], s["persona"]["name"]
+
+
+def segments(app, sid):
+    return [(x["speaker"], x["text"]) for x in app.session(sid)["transcript"][-1]["segments"]]
+
+
+def test_the_panel_is_a_closed_list_of_names(app, claude):
+    _, me = written_panel(app, claude)
+    say = next(t for t in claude.last["tools"] if t["name"] == "say")["input_schema"]
+    assert say["properties"]["speaker"]["enum"] == [me, "Rachel (Finance)", "Marcus (Product Ops)"] and "speaker" in say["required"]
+
+
+def test_a_call_that_names_nobody_is_the_main_interviewer(app, claude):
+    sid, me = written_panel(app, claude)
+    claude.queue(ToolCalls([("say", {"speaker": "Rachel (Finance)", "text": "數字怎麼來的？"}), ("say", {"text": "謝謝，換我問。"})]))
+    events = app.turn(sid, "slides", text="簡報", slides=[{"title": "T", "bullets": "B"}])
+    assert [e["name"] for e in events if e["type"] == "speaker"] == ["Rachel (Finance)", me]
+    assert segments(app, sid) == [("Rachel (Finance)", "數字怎麼來的？"), (me, "謝謝，換我問。")]
+
+
+def test_a_panelist_is_named_even_when_the_text_arrives_first(app, claude):
+    sid, _ = written_panel(app, claude)
+    claude.queue(ToolCalls([("say", {"text": "營運端做得到嗎？需要多少人？", "speaker": "Marcus (Product Ops)"})]))
+    events = app.turn(sid, "slides", text="簡報", slides=[{"title": "T", "bullets": "B"}])
+    assert {e["speaker"] for e in events if e["type"] == "text"} == {"Marcus (Product Ops)"}
+    assert segments(app, sid) == [("Marcus (Product Ops)", "營運端做得到嗎？需要多少人？")]
+
+
+def test_a_referral_code_interview_uses_markers_because_the_relay_refuses_tools(fake, claude, tmp_path, monkeypatch):
+    monkeypatch.setenv("CASEROOM_SERVER_CMD", PYTHON_SERVER)
+    with running_server(tmp_path, server_env(fake)) as app:
+        sid = start_case(app, claude)  # starts on the person's own key, with tools
+        app.call("POST", "/api/settings/referral", {"code": REFERRAL_CODE})
+        claude.queue("[[STAGE:analysis]]\n給你看一張圖。\n[[EXHIBIT:ex1]]")
+        events = app.turn(sid, text="可以看成本資料嗎？")
+        assert claude.requests[-1]["key"] == REFERRAL_CODE
+        assert spoken(events).strip() == "給你看一張圖。"
+        assert next(e for e in events if e["type"] == "exhibit")["exhibit"]["id"] == "ex1"
+        body = claude.last
+        assert "tools" not in body and "Control markers (parsed by the app" in body["system"][0]["text"]
+        sent = json.dumps(body["messages"], ensure_ascii=False)
+        assert "tool_use" not in sent and "tool_result" not in sent  # the turn played with tools is retold in markers
+        assert "[[STAGE:prompt]]\\n你好，這是今天的題目。" in sent
+
+        app.call("POST", "/api/settings/referral", {"code": ""})
+        claude.queue(ToolCalls([("say", {"text": "好。"})]))
+        assert spoken(app.turn(sid, text="成本上升了")) == "好。"  # and back to tools on their own key
+        assert claude.last["tools"]
+
+
 # ------------------------------------------------------------------ the group room
+
+
+def saved_log(app, sid):
+    return json.loads((app.user_dir / "sessions" / f"{sid}.json").read_text(encoding="utf-8"))["turnLog"]
+
+
+def group_case(app):
+    s = app.create(firmId="deloitte", format="group", caseId="beverage-sustainable-packaging")
+    names = [t["name"] for t in app.get("/api/cases/beverage-sustainable-packaging/guide")["groupCase"]["teammates"]]
+    return s["id"], s["persona"]["name"], names
+
+
+@pytest.mark.parametrize("marker, status", [("[[STAGE:qa]]", "active"), ("[[STAGE:closing]]", "completed")])
+def test_nobody_follows_the_assessor_into_the_questions_or_the_goodbye(app, claude, marker, status):
+    sid, assessor, names = group_case(app)
+
+    def room(body):
+        if body.get("output_config", {}).get("format"):
+            return json.dumps({"speakers": [assessor, *names[:2]]})
+        mine = body["system"][0]["text"].startswith(f"You are {assessor},")
+        return f"{marker}\n換我說。" if mine and "我們的建議是 B" in json.dumps(body["messages"], ensure_ascii=False) else "好。"
+
+    claude.responder = room
+    app.turn(sid, "start")
+    app.turn(sid, "reading_done")
+    events = app.turn(sid, text="我們的建議是 B。")
+    assert [e["name"] for e in events if e["type"] == "speaker"] == [assessor]
+    assert app.session(sid)["status"] == status
+
+
+def test_everyone_in_the_room_can_read_the_notes_being_shown(app, claude):
+    sid, assessor, names = group_case(app)
+    claude.responder = lambda body: json.dumps({"speakers": [assessor, names[0]]}) if body.get("output_config", {}).get("format") else "好。"
+    app.turn(sid, "start")
+    app.turn(sid, "reading_done")
+    before = len(claude.requests)
+    app.turn(sid, "notes", notes="400M × 16g × 50% = 3,200 t")
+    asked = [json.dumps(r["body"]["messages"], ensure_ascii=False) for r in claude.requests[before:]]
+    assert len(asked) == 3 and all("3,200 t" in a for a in asked)  # the director, the assessor and the teammate
+
+
+def test_only_the_first_voice_of_a_turn_counts_as_the_wait(app, claude):
+    sid, _, names = group_case(app)
+    claude.responder = lambda body: json.dumps({"speakers": names[:2]}) if body.get("output_config", {}).get("format") else "好。"
+    app.turn(sid, "start")
+    app.turn(sid, "reading_done")
+    app.turn(sid, text="我們先訂標準。")
+    people = [t for t in saved_log(app, sid) if t["agent"] != "director"]
+    assert len(people) == 1 + len(names) + 2 + 2
+    assert sum(t["firstTextMs"] is not None for t in people) == 3  # three turns, three waits
+    assert all(t["gapMs"] is not None for t in people if t["firstTextMs"] is None)
+
+
+def test_one_model_for_the_whole_room_still_says_who_is_talking(fake, claude, tmp_path, monkeypatch):
+    monkeypatch.setenv("CASEROOM_SERVER_CMD", PYTHON_SERVER)
+    with running_server(tmp_path, server_env(fake) | {"CASEROOM_AGENTS": "single"}) as app:
+        sid, assessor, names = group_case(app)
+        claude.queue(f"[[STAGE:prompt]]\n歡迎。\n[[AS:{names[0]}]]\n大家好。")
+        app.turn(sid, "start")
+        assert "tools" not in claude.last and "[[AS:" in claude.last["system"][0]["text"]
+        assert segments(app, sid) == [(assessor, "歡迎。"), (names[0], "大家好。")]
 
 
 def test_each_teammate_knows_only_their_own_secret(app, claude):
@@ -304,3 +424,21 @@ def test_in_the_questions_only_the_assessor_answers_the_candidate(clock_app, cla
     assert [e["name"] for e in events if e["type"] == "speaker"] == [s["persona"]["name"]]
     events = app.turn(s["id"], text="就這樣。", simSeconds=60 * 60)
     assert "end" in types(events)
+
+
+def test_a_short_invented_quote_is_caught():
+    session = {"config": {"format": "candidate_led"}, "pad": {}, "transcript": [{"role": "candidate", "text": "我估大約三億元，所以值得做。"}]}
+    ev = lambda q: {"dimensions": [{"evidence": [{"quote": q}]}], "keyMoments": []}  # noqa: E731
+    assert missing_quotes(session, ev("三億元")) == (1, [])
+    assert missing_quotes(session, ev("四億元")) == (1, ["四億元"])
+    assert missing_quotes(session, ev("我估大約…四億元")) == (1, ["我估大約…四億元"])
+    assert missing_quotes(session, ev("")) == (0, [])
+
+
+def test_a_pass_needs_a_fit_score_of_three():
+    def ev(fit, verdict="pass"):
+        dims = [{"key": k, "score": 4.5} for k in ("structuring", "problem_solving", "quantitative", "business_judgment", "communication")]
+        return {"overall": {"score": 4.2, "verdict": verdict}, "dimensions": [*dims, {"key": "fit", "score": fit}]}
+
+    assert verdict_problems(ev(2.5)) == ["fit scored 2.5, below 3"]
+    assert verdict_problems(ev(3)) == [] and verdict_problems(ev(2.5, "borderline")) == []

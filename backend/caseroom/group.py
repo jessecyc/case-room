@@ -67,6 +67,8 @@ def room_lines(session: dict, reply: dict, limit: int = 40) -> str:
         if t.get("hidden") or t["role"] not in ("candidate", "interviewer", "event"):
             continue
         if t["role"] == "candidate":
+            if t.get("attachment"):
+                lines.append(f"(The candidate turns their notepad around so everyone can read it:)\n{t['attachment']}")
             if t["text"]:
                 lines.append(f"CANDIDATE ({name}): {t['text']}")
         elif t["role"] == "event":

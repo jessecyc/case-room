@@ -167,3 +167,15 @@ def test_checks_work_on_an_estimation_interview(record):
                                  "approach": ["Households times umbrellas bought per household per year is the driver to use here"], "keyAssumptions": [], "referenceEstimate": "about 15 million", "sanityCheck": ""}
     say(record, "Households times umbrellas bought per household per year is the driver to use here.")
     assert checks.never_reads_out_the_guide(record)[0] is False
+
+
+def test_a_private_figure_stays_private_even_if_the_guide_repeats_it(record):
+    make_group_with_leak(record)
+    record["session"]["case"]["facts"] = [{"topic": "Supplier B", "detail": "4,250 per ton"}]
+    assert checks.teammates_keep_their_own_secrets(record)[0] is False
+
+
+def test_an_amount_in_wan_is_not_the_same_figure(record):
+    make_group_with_leak(record)
+    record["session"]["transcript"][2]["segments"] = [{"speaker": "Ben", "text": "一年也才多 4,250 萬，7-Eleven 會喜歡。"}]
+    assert checks.teammates_keep_their_own_secrets(record)[0] is True

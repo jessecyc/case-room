@@ -31,11 +31,12 @@ def report_quotes(ev: dict) -> list[str]:
 
 def missing_quotes(session: dict, ev: dict) -> tuple[int, list[str]]:
     """How many quotes were checked, and which of them appear nowhere in the interview.
-    "..." inside a quote marks a cut; each piece has to be real on its own."""
+    "..." inside a quote marks a cut; each piece has to be real on its own, however short:
+    in Chinese, three characters such as 四億元 are already a claim."""
     source = squash(everything_said(session))
     missing, total = [], 0
     for q in report_quotes(ev):
-        pieces = [p for p in (squash(x) for x in re.split(r"\.{3,}|…+|⋯+", q)) if len(p) >= 4]
+        pieces = [p for p in (squash(x) for x in re.split(r"\.{3,}|…+|⋯+", q)) if p]
         if not pieces:
             continue
         total += 1
@@ -63,6 +64,9 @@ def verdict_problems(ev: dict) -> list[str]:
             broken.append(f"a dimension scored {min(scores)}")
         if max(scores) < 4.5:
             broken.append("no dimension reaches 4.5")
+        fit = next((d["score"] for d in ev["dimensions"] if d["key"] == "fit"), None)
+        if fit is not None and fit < 3:
+            broken.append(f"fit scored {fit}, below 3")
     if verdict == "strong_pass" and mean < 4.3:
         broken.append(f"strong_pass needs an average of 4.3, this is {mean:.1f}")
     return broken

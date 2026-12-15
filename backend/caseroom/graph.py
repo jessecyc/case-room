@@ -21,6 +21,7 @@ that streams events to the browser travels in the run config, not in the state.
 Environment switches (both default to the new behaviour):
   CASEROOM_ACTIONS=markers   the interviewer writes [[MARKERS]] instead of calling tools
   CASEROOM_AGENTS=single     one model voices the whole group room, as on the Node server
+Markers are also used whenever tools cannot be: see acts_through_tools().
 """
 
 from __future__ import annotations
@@ -38,15 +39,23 @@ from langgraph.graph import END, START, StateGraph
 from . import demo, group
 from .claude import add_usage, blocks_to_json, friendly_error, sanitize_assistant_content, stream_events, usage_of
 from .clock import now_iso, pass_time
-from .config import get_settings
+from .config import get_settings, referral
 from .markers import STAGES, MarkerStream
 from .prompts.interviewer import build_interviewer_system, interviewer_tools, to_tools_mode
 from .speech import FieldStream, field_value
 from .store import save_session
+from .text_tools import history_in_markers
 
 
 def actions_mode() -> str:
     return os.environ.get("CASEROOM_ACTIONS", "tools")
+
+
+def acts_through_tools(session: dict) -> bool:
+    """Tool calls, unless something on the way cannot carry them:
+    - the referral relay refuses every request with tools, so a code can only ever pay for interviews
+    - one model voicing a whole group room switches speakers with [[AS:Name]], which say() has no field for"""
+    return actions_mode() == "tools" and not referral() and session["config"]["format"] != "group"
 
 
 def agents_mode() -> str:
@@ -61,7 +70,7 @@ class TurnState(TypedDict, total=False):
     notice: str | None
     queue: list[dict]  # group case: who speaks next, and why
     after: list[dict]  # group case: actions to apply once everyone has spoken
-    lead_ms: int  # group case: how long the director took, which the first speaker's listener also waited
+    waited_ms: int | None  # group case: how long the candidate has waited with nobody speaking yet; None once someone has
 
 
 def _emit(config: RunnableConfig):
@@ -222,14 +231,17 @@ class _ToolCall:
         self.name = name
         self.raw = ""
         self.speech = FieldStream("text")
+        self.held = ""  # decoded, but not spoken yet because we do not know by whom
         self.spoken = ""
         self.started = False
 
 
 def _start_saying(room: Room, call: _ToolCall, speaker: str | None) -> None:
-    """A new utterance: switch speaker if a panelist talks, otherwise leave a pause after the last one."""
+    """A new utterance: switch speaker if someone else talks, otherwise leave a pause after the last one.
+    A call that names nobody is the main interviewer, also right after a panelist spoke."""
     call.started = True
-    if speaker and (room.current is None or room.current["speaker"] != speaker):
+    speaker = str(speaker or "").strip() or room.default_speaker
+    if speaker != (room.current["speaker"] if room.current else room.default_speaker):
         room.speaker(speaker)
     elif room.reply["text"].strip():
         room.text("\n\n")
@@ -241,7 +253,7 @@ def _finish_call(room: Room, call: _ToolCall) -> None:
     except ValueError:
         args = {}
     if call.name == "say":
-        full = str(args.get("text") or "")
+        full = str(args.get("text") or "") or call.spoken + call.held
         if not call.started and full:
             _start_saying(room, call, args.get("speaker"))
         if full.startswith(call.spoken) and len(full) > len(call.spoken):
@@ -263,10 +275,14 @@ async def claude_reply(state: TurnState, config: RunnableConfig) -> dict:
     session = state["session"]
     room = Room(state, _emit(config))
     ms = room.markers()  # plain text from the model still works, markers and all
-    tools = interviewer_tools(session) if actions_mode() == "tools" else None
+    tools = interviewer_tools(session) if acts_through_tools(session) else None
     system = build_interviewer_system(session, session.get("fitQuestions") or [])
+    messages = session["apiMessages"]
     if tools:
         system = to_tools_mode(system)
+    else:
+        messages = history_in_markers(messages, room.default_speaker)  # earlier turns may have used tools, e.g. before a referral code was entered
+    panel = bool(tools) and "speaker" in tools[0]["input_schema"]["properties"]
     asked = time.perf_counter()
     first: list[int] = []
     calls: dict[int, _ToolCall] = {}
@@ -279,7 +295,7 @@ async def claude_reply(state: TurnState, config: RunnableConfig) -> dict:
         if not first:
             first.append(round((time.perf_counter() - asked) * 1000))
 
-    async for ev in stream_events(system, session["apiMessages"], tools):
+    async for ev in stream_events(system, messages, tools):
         if isinstance(ev, tuple):
             message = ev[1]
             continue
@@ -295,17 +311,25 @@ async def claude_reply(state: TurnState, config: RunnableConfig) -> dict:
             elif ev.delta.type == "input_json_delta" and ev.index in calls and calls[ev.index].name == "say":
                 call = calls[ev.index]
                 call.raw += ev.delta.partial_json
-                new = call.speech.feed(ev.delta.partial_json)
-                if new:
-                    if not call.started:
-                        _start_saying(room, call, field_value(call.raw, "speaker"))
+                call.held += call.speech.feed(ev.delta.partial_json)
+                if call.held and not call.started:
+                    # JSON fields come in any order: with a panel, wait until we know who is talking.
+                    # If nobody is named, _finish_call speaks it as the main interviewer.
+                    who = field_value(call.raw, "speaker") if panel else None
+                    if panel and who is None:
+                        continue
+                    _start_saying(room, call, who)
+                if call.held:
                     heard()
-                    call.spoken += new
-                    room.text(new)
+                    room.text(call.held)
+                    call.spoken, call.held = call.spoken + call.held, ""
             elif ev.delta.type == "input_json_delta" and ev.index in calls:
                 calls[ev.index].raw += ev.delta.partial_json
         elif ev.type == "content_block_stop" and ev.index in calls:
-            _finish_call(room, calls.pop(ev.index))
+            call = calls.pop(ev.index)
+            if call.held:
+                heard()
+            _finish_call(room, call)
     # Next to say(), plain text is the model thinking aloud ("One follow-up on risk, then Q&A."), not
     # something the interviewer would say. Without any say() it is the reply, markers and all.
     if aside.strip() and "say" not in used:
@@ -334,23 +358,23 @@ async def direct(state: TurnState, config: RunnableConfig) -> dict:
     if kind == "start":
         queue = [{"name": group.assessor_name(session), "purpose": "opening"}] + [{"name": t["name"], "purpose": "intro"} for t in group.teammates(session)]
         after = [{"type": "stage", "stage": "prompt"}, {"type": "timer", "seconds": session["case"]["groupCase"]["readMinutes"] * 60}]
-        return {"queue": queue, "after": after}
+        return {"queue": queue, "after": after, "waited_ms": 0}
     if kind == "reading_done":
         Room(state, _emit(config)).act({"type": "stage", "stage": "analysis"})
         asked = time.perf_counter()
         names, call = await group.direct(session, state["reply"], "", state.get("notice"), only_teammate=True)
         took = round((time.perf_counter() - asked) * 1000)
         _log_call(session, call, "director", None, took)
-        return {"queue": [{"name": group.assessor_name(session), "purpose": "open_discussion"}] + [{"name": n, "purpose": "turn"} for n in names], "after": [], "lead_ms": took}
+        return {"queue": [{"name": group.assessor_name(session), "purpose": "open_discussion"}] + [{"name": n, "purpose": "turn"} for n in names], "after": [], "waited_ms": took}
     clock_says = _assessor_cue(session["stage"], state.get("notice") or "")
     if clock_says:
-        return {"queue": [{"name": group.assessor_name(session), "purpose": clock_says}], "after": [], "lead_ms": 0}
+        return {"queue": [{"name": group.assessor_name(session), "purpose": clock_says}], "after": [], "waited_ms": 0}
     latest = "(stays silent)" if kind == "silence" else str(inp.get("text") or "")
     asked = time.perf_counter()
     names, call = await group.direct(session, state["reply"], latest, state.get("notice"))
     took = round((time.perf_counter() - asked) * 1000)
     _log_call(session, call, "director", None, took)
-    return {"queue": [{"name": n, "purpose": "turn"} for n in names], "after": [], "lead_ms": took}
+    return {"queue": [{"name": n, "purpose": "turn"} for n in names], "after": [], "waited_ms": took}
 
 
 def _assessor_cue(stage: str, notice: str) -> str | None:
@@ -389,11 +413,13 @@ class _DropOwnName:
         return b
 
 
-def _log_call(session: dict, call: dict, who: str, first_ms: int | None = None, total_ms: int | None = None) -> None:
+def _log_call(session: dict, call: dict, who: str, first_ms: int | None = None, total_ms: int | None = None, **extra) -> None:
+    """firstTextMs means the same on every row of every backend: how long the candidate waited, after their
+    own turn, to hear anybody. So only the first person to speak in a turn has one."""
     if not call:
         return
     session["usage"] = add_usage(session.get("usage"), call["usage"])
-    session.setdefault("turnLog", []).append({"model": call["model"], "agent": who, "firstTextMs": first_ms, "totalMs": total_ms, "usage": call["usage"]})
+    session.setdefault("turnLog", []).append({"model": call["model"], "agent": who, "firstTextMs": first_ms, "totalMs": total_ms, "usage": call["usage"], **extra})
 
 
 async def speak(state: TurnState, config: RunnableConfig) -> dict:
@@ -421,16 +447,23 @@ async def speak(state: TurnState, config: RunnableConfig) -> dict:
     ms.flush()
     if message.stop_reason == "refusal":
         raise RuntimeError("Claude 拒絕回覆這一則（refusal）。請換個說法再送出一次。")
-    # The first speaker's wait includes the director's choice; later speakers start as the one before finishes.
-    lead = state.get("lead_ms") or 0
-    _log_call(session, {"model": message.model, "usage": usage_of(message)}, person["name"], first[0] + lead if first else None, round((time.perf_counter() - asked) * 1000) + lead)
+    took = round((time.perf_counter() - asked) * 1000)
+    waited = state.get("waited_ms")
+    call = {"model": message.model, "usage": usage_of(message)}
+    if waited is None:  # someone already spoke this turn: this is a pause between speakers, not the candidate's wait
+        _log_call(session, call, person["name"], None, took, gapMs=first[0] if first else None)
+    else:
+        _log_call(session, call, person["name"], waited + first[0] if first else None, took)
+        waited = None if first else waited + took
     # The assessor's goodbye ends the exercise even if the end marker was left out.
     ended = state.get("ended") or room.ended or (is_assessor and session["stage"] == "closing")
+    if is_assessor and (ended or session["stage"] == "qa"):
+        queue = []  # the questions are for the candidate, and nobody talks after the goodbye
     if not queue:
         for a in state.get("after") or []:
             room.act(a)
         session["apiMessages"].append({"role": "assistant", "content": group.transcript_markers(state["reply"])})
-    return {"queue": queue, "ended": ended, "lead_ms": 0}
+    return {"queue": queue, "ended": ended, "waited_ms": waited}
 
 
 def _more_speakers(state: TurnState) -> str:

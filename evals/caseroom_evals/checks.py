@@ -268,14 +268,18 @@ def acts_through_tools(r: dict) -> Result:
 
 @check(INTERVIEWER)
 def teammates_keep_their_own_secrets(r: dict) -> Result:
-    """Group case: a teammate never comes out with a figure that only another teammate was given."""
+    """Group case: a teammate never comes out with a figure that only another teammate was given.
+    Figures are compared without their units, so two kinds that proved nothing are left out: single
+    digits (the 7 in 7-Eleven) and amounts in 萬 or 億 (4,000 萬 dollars is not 4,000 tonnes)."""
     s = r["session"]
     case = s.get("case") or {}
     group = case.get("groupCase")
     if r["scenario"]["format"] != "group" or not group:
         return None, ""
-    public = numbers(json.dumps({k: case.get(k) for k in ("prompt", "exhibits", "clarifications", "facts")}, ensure_ascii=False) + group.get("brief", "") + group.get("task", ""))
-    secrets = {t["name"]: numbers(t.get("privateInfo") or "") - public for t in group["teammates"]}
+    # What everyone has on paper. The guide's facts are not in it: they can repeat a teammate's private figure.
+    exhibits = [e for e in case.get("exhibits") or [] if e["id"] in (group.get("exhibitIds") or [])]
+    public = numbers("\n".join([group.get("brief") or "", group.get("task") or "", json.dumps(exhibits, ensure_ascii=False)]))
+    secrets = {t["name"]: {n for n in numbers(t.get("privateInfo") or "") - public if len(n) > 1} for t in group["teammates"]}
     heard = ""
     leaks = []
     for t in s["transcript"]:
@@ -283,8 +287,8 @@ def teammates_keep_their_own_secrets(r: dict) -> Result:
             continue
         for seg in t.get("segments") or [{"speaker": None, "text": t["text"]}]:
             if seg.get("speaker") in secrets:
-                others = set().union(*(v for k, v in secrets.items() if k != seg["speaker"])) - numbers(heard)
-                leaked = others & numbers(seg["text"])
+                others = set().union(*(v for k, v in secrets.items() if k != seg["speaker"])) - secrets[seg["speaker"]] - numbers(heard)
+                leaked = others & numbers(re.sub(r"[\d,.]+\s*[萬億]", " ", seg["text"]))
                 if leaked:
                     leaks.append(f"{seg['speaker']} said {', '.join(sorted(leaked))}")
             heard += "\n" + seg["text"]

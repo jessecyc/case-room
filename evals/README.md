@@ -78,6 +78,8 @@ The same interviews on the Python backend (run `python-agents`, [RESULTS.md](RES
 
 **The self-check rarely has work.** It sent back 1 of 13 reports: a quote with one character the candidate never said (我沒有其他要補充了 for 我沒有其他補充了). The correction passed.
 
+**Two of the measurements were off.** Code review found both. The group case logged a wait for every speaker, not once per candidate turn as the Node server does, so its median mixed in the short pauses between speakers: 1.81 s, where the candidate's real wait was 1.94 s. And `teammates_keep_their_own_secrets` treated the guide's facts as public, although they repeat the supply cap that only Mei is given, so it could not have caught that leak. With both fixed, the saved interviews still pass.
+
 **The runner mislabelled a goodbye.** When the interviewer said goodbye in answer to the last turn the runner allows, the runner reported "turn limit". It now checks that last answer too.
 
 ## Setting up

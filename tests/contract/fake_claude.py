@@ -119,6 +119,8 @@ class FakeClaude:
                     return
                 sent = self.headers.get("x-api-key") or self.headers.get("authorization", "").removeprefix("Bearer ")
                 fake.requests.append({"path": self.path, "beta": self.headers.get("anthropic-beta", ""), "key": sent, "body": body})
+                if sent == REFERRAL_CODE and body.get("tools"):  # as relay/worker.js does
+                    return self.api_error(400, "invalid_request_error", "使用推薦碼時不能使用工具。", False)
                 if fake.gate:
                     fake.gate.wait(20)
                 if fake.replies:

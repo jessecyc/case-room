@@ -232,13 +232,13 @@ def interviewer_tools(session: dict) -> list[dict]:
     panel = session["config"]["format"] == "written" and session["firm"].get("panelInWritten")
     say_props: dict = {}
     if panel:
-        say_props["speaker"] = {"type": "string", "description": "Which panelist is speaking, e.g. your own name, \"Rachel (Finance)\" or \"Marcus (Product Ops)\". Leave out for yourself."}
+        say_props["speaker"] = {"type": "string", "enum": [session["persona"]["name"], "Rachel (Finance)", "Marcus (Product Ops)"], "description": "Which panelist is speaking. The first name is you."}
     say_props["text"] = {"type": "string", "description": "Exactly what you say, in the interview language."}
     tools = [
         {
             "name": "say",
             "description": "Speak to the candidate. Everything the candidate hears goes here, word for word.",
-            "input_schema": {"type": "object", "properties": say_props, "required": ["text"]},
+            "input_schema": {"type": "object", "properties": say_props, "required": list(say_props)},
             "eager_input_streaming": True,
         },
         {
