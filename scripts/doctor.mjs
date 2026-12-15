@@ -23,6 +23,13 @@ for (const dep of ["@anthropic-ai/sdk", "express", "zod", "marked", "dompurify"]
   else fail(`缺少套件 ${dep} — 請執行 npm install`);
 }
 
+// Optional: without it the launcher uses the Node backend.
+const { findUv, pythonPath } = await import(pathToFileURL(path.join(root, "scripts", "python-env.mjs")).href);
+if (process.env.CASEROOM_BACKEND === "node" || fs.existsSync(path.join(root, ".caseroom-backend.json"))) console.log("  • 已選擇使用 Node 後端");
+else if (fs.existsSync(pythonPath())) ok("Python 後端的環境（.python-env）");
+else if (findUv()) console.log("  • Python 後端還沒準備，執行 npm start 時會自動安裝");
+else console.log("  • 沒有 uv，會使用 Node 後端（安裝方式見 INSTALL.md）");
+
 const { validateCase } = await import(pathToFileURL(path.join(root, "scripts", "validate-cases.mjs")).href);
 let caseCount = 0;
 for (const dir of ["data/cases", "data/generated"]) {

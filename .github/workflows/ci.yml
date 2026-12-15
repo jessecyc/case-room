@@ -44,6 +44,26 @@ jobs:
           cache-dependency-path: pyproject.toml
       - run: npm ci
       - run: pip install -e ".[dev]"
+      - run: uv lock --check
       - run: pytest
         env:
           CASEROOM_SERVER_CMD: ${{ matrix.backend == 'python' && '["python","-m","caseroom"]' || '' }}
+
+  # What the double-click files do, on a fresh copy on each system: install Python with uv, open,
+  # update from inside the app, and fall back to Node when Python cannot be prepared.
+  launcher:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest uv
+      - run: pytest tests/launcher

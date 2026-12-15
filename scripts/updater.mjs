@@ -17,7 +17,8 @@ const UA = { "User-Agent": "case-room-updater", Accept: "application/vnd.github+
 const PROTECTED = [
   /^\.env($|\.)/, /^data\/sessions\//, /^data\/generated\//, /^data\/settings\.json$/, /^data\/drill-log\.jsonl$/,
   /^node_modules\//, /^\.git\//, /^\.claude\//, /^\.caseroom-install\.json$/,
-  /^\.venv\//, /^\.wrangler\//, // the Python environment and the relay's deploy cache are built locally
+  // built or chosen on this computer: Python environments, the relay's deploy cache, the backend choice
+  /^\.venv\//, /^\.python-env\//, /^\.wrangler\//, /^\.caseroom-backend\.json$/,
 ];
 // Only files in these folders are ever deleted, and only if a previous update installed them.
 const REMOVABLE = /^(server|backend|public|scripts|docs|relay|data\/(cases|drills|playbook))\//;

@@ -32,11 +32,11 @@
 
 1. 打開這個網址：**<https://github.com/jessecyc/case-room/releases/latest>**
 2. 頁面往下捲，找到 **Assets** 這一區，點 **Source code (zip)**。不要點 tar.gz 那個。
-3. 檔案會存到「下載」資料夾，名稱像 `case-room-1.1.0.zip`。
+3. 檔案會存到「下載」資料夾，名稱像 `case-room-1.2.0.zip`。
 
 ### 第 2 步：解壓縮
 
-- **Windows：** 在剛下載的檔案上按右鍵，選「**解壓縮全部**」，位置選桌面，再按「解壓縮」。桌面上會出現一個資料夾，名稱像 `case-room-1.1.0`。
+- **Windows：** 在剛下載的檔案上按右鍵，選「**解壓縮全部**」，位置選桌面，再按「解壓縮」。桌面上會出現一個資料夾，名稱像 `case-room-1.2.0`。
   一定要先解壓縮。直接在壓縮檔裡面點兩下的話，Case Room 不會動。
 - **Mac：** 下載完通常會自動變成資料夾。沒有的話，在檔案上點兩下就會解開。
 
@@ -48,13 +48,15 @@
 2. 第一次可能會遇到兩個視窗，照著按就好：
    - 「Windows 已保護您的電腦」：按「**其他資訊**」，再按「**仍要執行**」。
    - 問你要不要安裝 Node.js（Case Room 需要它才能跑）：按「**是**」，等一兩分鐘裝好，**再雙擊一次 `Case Room`**。
-3. 會出現一個黑色視窗，第一次要等大約一分鐘準備。好了之後，瀏覽器會自己打開 Case Room。
+3. 會出現一個黑色視窗。第一次它會問你要不要安裝 **uv**（一個免費的小工具，用來準備新版的 AI 面試官）：直接按 **Enter**，等大約兩分鐘，不要關掉視窗。好了之後，瀏覽器會自己打開 Case Room。
+   不想裝也可以：輸入 `n` 再按 Enter，Case Room 會用原本的版本執行，一樣能練。
    瀏覽器沒有自己打開的話，手動打開 Chrome 或 Edge，在網址列輸入 `localhost:3210`。
 
 **Mac**
 
 1. 第一次請在 **`Case Room.command`** 上按右鍵，選「打開」，再按一次「打開」。網路上下載的檔案 macOS 只會這樣問一次，之後直接雙擊就可以。
 2. 還沒有 Node.js 的話：有裝 Homebrew 會問你要不要直接安裝；沒有的話會幫你打開 Node.js 官網，下載 LTS 版本裝好後再打開一次。
+3. 第一次也會問你要不要安裝 **uv**，按 **Enter** 就好，大約兩分鐘。
 
 **Linux：** 執行 `./case-room.sh`，需要 Node.js 20.12 以上。
 
@@ -81,7 +83,7 @@ AI 的費用會從你自己的 Claude 帳戶扣，Case Room 不經手任何費�
 
 金鑰會存在你電腦上 Case Room 資料夾裡的 `.env` 檔，之後每次開啟、更新到新版本都會沿用。
 
-**大概會花多少？** 用預設的 Claude Opus 5.5，一場 40 分鐘左右的面試大約 US$0.3，評分報告再加一點，一場合計多半在 US$0.3–0.6 之間。在設定裡改用 Claude Sonnet 5.5 大約便宜一半。
+**大概會花多少？** 用預設的 Claude Opus 5.5，一場 40 分鐘左右的面試大約 US$0.3，評分報告再加一點，一場合計多半在 US$0.3–0.6 之間。團體面試比較貴，大約 US$1，因為每位隊友都是各自獨立的 AI。在設定裡改用 Claude Sonnet 5.5 大約便宜一半。
 
 **C. 先看看就好**
 
@@ -97,6 +99,7 @@ AI 的費用會從你自己的 Claude 帳戶扣，Case Room 不經手任何費�
 |---|---|
 | 雙擊之後什麼都沒發生，或黑色視窗一閃就不見 | 多半是還沒解壓縮。回第 2 步，從解壓縮出來的資料夾裡打開。 |
 | 裝完 Node.js 之後沒有反應 | 再雙擊一次 `Case Room`。 |
+| 黑色視窗說「這次先用原本的版本」 | 可以照常使用，只是少了新版的團體面試和報告自我檢查。下次打開會再試一次；一直這樣的話看 [INSTALL.md](INSTALL.md)。 |
 | 瀏覽器沒有自己打開 | 在 Chrome 或 Edge 的網址列輸入 `localhost:3210`。 |
 | 黑色視窗說連接埠 3210 被占用 | Case Room 可能已經開著了，直接打開 `localhost:3210` 就好。 |
 | 推薦碼說「不正確或已停用」 | 確認大小寫和有沒有多打空白，或問給你推薦碼的人。 |
@@ -191,15 +194,16 @@ AI 說自己評得準不算數，所以我寫了一套評測：讓 AI 扮演強�
 ```bash
 npm install
 npm start        # 和啟動檔一樣（會檢查更新）
-npm run serve    # 直接啟動伺服器，不檢查更新
+npm run serve    # 直接啟動 Node 後端，不檢查更新
 npm test         # 語法、案例格式、內容檔、金鑰外洩掃描
 pytest           # 功能檢查、後端與評測的測試，用假的 Claude，不花錢（要先裝 Python，見 evals/README.md）
-python -m caseroom   # 改用 Python 後端啟動（FastAPI + LangGraph）
+python -m caseroom   # 直接啟動 Python 後端（FastAPI + LangGraph）
+pytest tests/launcher   # 在一份全新的複本上測試啟動檔（要連網路）
 ```
 
 - 前端是不需要打包的原生 JavaScript（`public/`）。後端有兩套，API 完全相同：
-  - **Python**（`backend/caseroom/`）：FastAPI，每一輪面試由 LangGraph 的圖執行。面試官用工具呼叫行動，團體面試的每位隊友是各自獨立的 AI，評分報告寫完會先自我檢查。
-  - **Node.js + Express**（`server/`）：目前啟動檔預設用這一套。
+  - **Python**（`backend/caseroom/`）：啟動檔預設用這一套，用 uv 依 `uv.lock` 安裝。FastAPI，每一輪面試由 LangGraph 的圖執行。面試官用工具呼叫行動，團體面試的每位隊友是各自獨立的 AI，評分報告寫完會先自我檢查。
+  - **Node.js + Express**（`server/`）：Python 準備不起來時的備援。只修 bug，不再加新功能。
   - 兩套都用官方的 Anthropic SDK，也都要通過同一組 109 項功能檢查。
 - 推薦碼轉發站在 `relay/`（Cloudflare Worker），架設方式見 [relay/README.md](relay/README.md)。
 - 新增案例：照 [docs/CASE_SCHEMA.md](docs/CASE_SCHEMA.md) 寫一個 `data/cases/<id>.json`，用 `npm run validate` 檢查，數字前後要對得起來。

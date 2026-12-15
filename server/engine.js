@@ -9,6 +9,7 @@ import { EvaluationSchema, buildEvaluatorSystem, buildEvaluatorUser } from "./pr
 import { buildCoachSystem, buildCoachUser } from "./prompts/support.js";
 import { nowIso, nowMs, passTime } from "./clock.js";
 import * as demo from "./demo.js";
+import { historyInMarkers, withToolResults } from "./history.js";
 
 export const FORMATS = ["interviewer_led", "candidate_led", "written", "group", "fit", "async_video", "market_sizing"];
 const NO_CASE_FORMATS = ["fit", "async_video"];
@@ -380,7 +381,7 @@ export async function runTurn(sessionId, input, emit, signal) {
   }
   if (cand.hidden) session.transcript.push({ id: `t${session.transcript.length}`, role: "event", text: "面試開始", ts: now, hidden: true });
 
-  session.apiMessages.push({ role: "user", content: cand.content });
+  session.apiMessages.push({ role: "user", content: withToolResults(session.apiMessages, cand.content) });
 
   if (input.kind === "slides") {
     session.phase = "present";
@@ -470,7 +471,7 @@ export async function runTurn(sessionId, input, emit, signal) {
       let firstTextMs = null;
       const message = await streamTurn({
         system,
-        messages: session.apiMessages,
+        messages: historyInMarkers(session.apiMessages, defaultSpeaker),
         onText: (t) => {
           firstTextMs ??= Math.round(performance.now() - askedAt);
           ms.push(t);

@@ -268,7 +268,7 @@ async def _updater(command: str, timeout: float) -> dict:
 @app.get("/api/version")
 async def version():
     pkg = read_package()
-    return {"name": pkg["name"], "version": pkg["version"], "author": pkg.get("author"), "homepage": pkg.get("homepage"), "installType": _install_type(), "supervised": SUPERVISED}
+    return {"name": pkg["name"], "version": pkg["version"], "author": pkg.get("author"), "homepage": pkg.get("homepage"), "installType": _install_type(), "supervised": SUPERVISED, "backend": "python"}
 
 
 _update_cache: dict = {"at": 0.0, "info": None}
