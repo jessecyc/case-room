@@ -5,6 +5,7 @@
 //   4. starts the server, opens the browser, and restarts the server after an in-app update
 // Flags: --no-update  --no-open
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 import crypto from "node:crypto";
 import readline from "node:readline";
@@ -62,7 +63,10 @@ if (fs.existsSync(envFile)) {
   }
 }
 const PORT = Number(process.env.PORT || 3210);
-const URL_ = `http://localhost:${PORT}`;
+// Where this computer reaches the server: HOST, unless HOST means "every address".
+const CHECK_HOST = { "0.0.0.0": "127.0.0.1", "::": "::1" }[process.env.HOST] || process.env.HOST || "127.0.0.1";
+const LOOPBACK = ["127.0.0.1", "::1", "localhost"].includes(CHECK_HOST);
+const URL_ = `http://${LOOPBACK ? "localhost" : CHECK_HOST.includes(":") ? `[${CHECK_HOST}]` : CHECK_HOST}:${PORT}`;
 let pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 
 console.log();
@@ -70,18 +74,27 @@ say(`${bold("Case Room 個案面試練習室")}  ${dim(`v${pkg.version}`)}`);
 say(dim("─".repeat(40)));
 
 // Already running (e.g. double-clicked twice)? Just open it.
-async function ping(timeout = 1200) {
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), timeout);
-    const res = await fetch(`http://127.0.0.1:${PORT}/api/version`, { signal: ctrl.signal });
-    clearTimeout(t);
-    if (!res.ok) return null;
-    const j = await res.json();
-    return j.name === "case-room" ? j : null;
-  } catch {
-    return null;
-  }
+// Asks under the name localhost, which the server always answers to, whatever address it listens on.
+function ping(timeout = 1200) {
+  return new Promise((resolve) => {
+    const req = http.get({ host: CHECK_HOST, port: PORT, path: "/api/version", headers: { host: `localhost:${PORT}` }, agent: false, timeout }, (res) => {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (d) => (body += d));
+      res.on("error", () => resolve(null));
+      res.on("end", () => {
+        try {
+          const j = JSON.parse(body);
+          resolve(j.name === "case-room" ? j : null); // some other program may be using the port
+        } catch {
+          resolve(null);
+        }
+      });
+    });
+    const giveUp = setTimeout(() => req.destroy(new Error("timeout")), timeout);
+    req.on("close", () => clearTimeout(giveUp));
+    req.on("error", () => resolve(null));
+  });
 }
 
 function openBrowser(url) {
@@ -185,7 +198,7 @@ async function ask(question) {
 async function pickBackend() {
   const { preparePython, pythonServerEnv } = await import(pathToFileURL(path.join(ROOT, "scripts", "python-env.mjs")).href);
   const { python, reason } = await preparePython({ say, ask: process.stdin.isTTY ? ask : undefined });
-  if (python) return { name: "python", command: python, args: ["-m", "caseroom"], env: pythonServerEnv(), patience: 90000 };
+  if (python) return { name: "python", command: python, args: ["-m", "caseroom"], env: pythonServerEnv(), patience: Number(process.env.CASEROOM_START_SECONDS || 90) * 1000 };
   if (reason) say(yellow(`${reason}。這次先用原本的版本，功能一樣可以用。`));
   return nodeBackend();
 }
@@ -224,7 +237,12 @@ async function startServer(backend, openAfter) {
 
   watchStart(server, backend.patience).then((state) => {
     ready = state === "ready";
-    if (state === "slow" && backend.name === "python") return server.kill(); // handled below, like a failed start
+    if (state === "slow" && backend.name === "python") {
+      // Handled below, like a failed start. One that is stuck may not listen to a polite request.
+      server.kill();
+      setTimeout(() => server.kill("SIGKILL"), 5000).unref();
+      return;
+    }
     if (!openAfter || state === "exited") return;
     if (!ready) return say(yellow(`網站啟動得比較慢，等一下請自己打開 ${URL_}`));
     openBrowser(URL_);
@@ -234,6 +252,7 @@ async function startServer(backend, openAfter) {
   });
 
   const code = await exited;
+  await new Promise((r) => setTimeout(r, 200)); // Ctrl+C reaches the server and us at the same time
   if (stopping) process.exit(0);
   if (code === RESTART_CODE) {
     say(yellow("正在套用更新並重新啟動⋯"));
@@ -244,7 +263,8 @@ async function startServer(backend, openAfter) {
     await waitForEnter(); // the server has already said what to do
     process.exit(1);
   }
-  if (code !== 0 && !ready && backend.name === "python") {
+  if (!ready && backend.name === "python") {
+    // However it ended, nobody has seen a page yet.
     say(yellow("新版沒有啟動成功。這次先用原本的版本，功能一樣可以用。"));
     return startServer(nodeBackend(), openAfter);
   }

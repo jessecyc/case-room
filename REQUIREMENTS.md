@@ -30,7 +30,7 @@ Python 3.11 以上（啟動檔會裝 3.13）。**啟動檔預設用這個後端*
 
 啟動流程（`scripts/launcher.mjs`、`scripts/python-env.mjs`）：
 - 用 `uv sync --frozen` 裝進 `.python-env/`，只有 `uv.lock` 的套件有變動時才重裝。
-- 以下任何一種情況都會改用 Node 後端並說明原因：沒有 uv、使用者選擇不裝、套件安裝失敗、Python 後端啟動失敗、90 秒內沒有準備好。
+- 以下任何一種情況都會改用 Node 後端並說明原因：沒有 uv、使用者選擇不裝、套件安裝失敗、Python 後端還沒準備好就結束（不論原因）、90 秒內沒有準備好（卡住時會強制結束）。唯一的例外是連接埠被占用：Node 也用不了，所以只說明怎麼處理。
 - 後端以結束代碼和啟動檔溝通：75 是更新後請重新啟動，76 是連接埠被占用。
 - `GET /api/version` 的 `backend` 欄位是 `python` 或 `node`。
 
@@ -78,6 +78,7 @@ Python 後端比 Node 版多做的三件事：
 |---|---|
 | `CASEROOM_USER_DIR` | 個人檔案（金鑰、面試紀錄、設定）改放這個資料夾，讓測試不會碰到真正的資料 |
 | `CASEROOM_SERVER_CMD` | 功能檢查與評測要啟動哪個後端，例如 `["python","-m","caseroom"]`；沒設定時用 Node 後端 |
+| `CASEROOM_START_SECONDS` | 啟動檔等 Python 後端準備好的秒數，預設 90；超過就改用 Node |
 | `CASEROOM_SIM_CLOCK=1` | 面試時鐘可以快轉（`simSeconds`），讓模擬面試有正常的時間壓力；沒設定時完全無效 |
 
 ### 推薦碼相關設定

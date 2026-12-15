@@ -6,12 +6,14 @@ Needs Node, uv and the network, so it is not part of the default `pytest` run:
 """
 
 import contextlib
+import http.client
 import io
 import json
 import os
 import shutil
 import socket
 import subprocess
+import sys
 import tarfile
 import threading
 import time
@@ -42,15 +44,15 @@ def copy(tmp_path_factory) -> Path:
 
 
 class Launched:
-    def __init__(self, proc, port, log):
-        self.proc, self.port, self.log = proc, port, log
+    def __init__(self, proc, port, log, host="127.0.0.1"):
+        self.proc, self.port, self.log, self.host = proc, port, log, host
 
     @property
     def said(self) -> str:
         return self.log.read_text(encoding="utf-8", errors="replace")
 
     def call(self, path: str, method: str = "GET"):
-        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", method=method, data=b"{}" if method == "POST" else None, headers={"content-type": "application/json"})
+        req = urllib.request.Request(f"http://{self.host}:{self.port}{path}", method=method, data=b"{}" if method == "POST" else None, headers={"content-type": "application/json"})
         with urllib.request.urlopen(req, timeout=60) as r:
             body = r.read()
             return json.loads(body) if "json" in r.headers["content-type"] else body.decode("utf-8")
@@ -79,7 +81,7 @@ def launch(home: Path, *args, **env):
         proc = subprocess.Popen(["node", "scripts/launcher.mjs", "--no-open", *args], cwd=home, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                                 env=clean | {"PORT": str(port), "ANTHROPIC_API_KEY": "", "CASEROOM_RELAY_URL": ""} | env, start_new_session=os.name != "nt")
         try:
-            yield Launched(proc, port, log)
+            yield Launched(proc, port, log, {"::1": "[::1]", "::": "[::1]", None: "127.0.0.1"}.get(env.get("HOST"), env.get("HOST")))
         finally:
             if os.name == "nt":
                 subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
@@ -137,6 +139,9 @@ def test_an_update_from_inside_the_app_comes_back_on_python(copy):
     try:
         with launch(copy, "--no-update", CASEROOM_UPDATE_FEED=f"http://127.0.0.1:{feed.server_port}/release") as app:
             app.wait(ready)
+            page = http.client.HTTPConnection("127.0.0.1", app.port)  # an open page keeps its connection
+            page.request("GET", "/api/version")
+            page.getresponse().read()
             assert app.call("/api/update/apply", "POST")["restarting"] is True
             v = app.wait(lambda v: v["version"] == "99.0.0")
             assert v["backend"] == "python", app.said
@@ -150,15 +155,64 @@ def test_choosing_node_is_respected(copy):
         assert app.wait(ready)["backend"] == "node"
 
 
-def test_a_python_backend_that_cannot_start_falls_back(copy):
+STUCK = """
+import signal, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+while True:
+    time.sleep(1)
+"""
+
+
+@pytest.mark.parametrize("program", ["raise SystemExit('broken on purpose')", "raise SystemExit(0)", STUCK], ids=["fails", "just ends", "is stuck"])
+def test_a_python_backend_that_cannot_start_falls_back(copy, program):
     main = copy / "backend" / "caseroom" / "__main__.py"
     good = main.read_bytes()
-    main.write_text("raise SystemExit('broken on purpose')", encoding="utf-8")
+    main.write_text(program, encoding="utf-8")
     try:
-        with launch(copy, "--no-update") as app:
+        with launch(copy, "--no-update", CASEROOM_START_SECONDS="4") as app:
             assert app.wait(ready)["backend"] == "node" and "新版沒有啟動成功" in app.said
     finally:
         main.write_bytes(good)
+
+
+def test_it_also_opens_on_an_ipv6_address(copy):
+    with launch(copy, "--no-update", HOST="::1") as app:
+        assert app.wait(ready)["backend"] == "python", app.said
+        until = time.monotonic() + 20
+        while "網站已啟動" not in app.said:  # the launcher noticed too, or it would give up on Python later
+            assert time.monotonic() < until, app.said
+            time.sleep(0.3)
+
+
+def test_a_port_in_use_is_explained_once(copy):
+    """Node could not use the port either, so there is nothing to fall back to."""
+    with socket.socket() as other:
+        other.bind(("127.0.0.1", 0))
+        other.listen()
+        with launch(copy, "--no-update", PORT=str(other.getsockname()[1])) as app:
+            assert app.proc.wait(60) == 1
+            assert app.said.count("已經被其他程式使用") == 1 and "這次先用原本的版本" not in app.said
+            assert "網站已啟動" not in app.said  # or the browser would open the other program
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="macOS has no 127.0.0.2")
+def test_on_another_address_it_opens_that_address(copy):
+    with launch(copy, "--no-update", HOST="127.0.0.2", ALLOWED_HOSTS="127.0.0.2") as app:
+        assert app.wait(ready)["backend"] == "python", app.said
+        until = time.monotonic() + 20
+        while f"網站已啟動：http://127.0.0.2:{app.port}" not in app.said:
+            assert time.monotonic() < until, app.said
+            time.sleep(0.3)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="listening on every address makes the Windows firewall ask")
+def test_an_ipv4_program_does_not_block_ipv6(copy):
+    with socket.socket() as other:
+        other.bind(("0.0.0.0", 0))
+        other.listen()
+        with launch(copy, "--no-update", HOST="::", PORT=str(other.getsockname()[1])) as app:
+            app.port = other.getsockname()[1]
+            assert app.wait(ready)["backend"] == "python", app.said
 
 
 def test_a_failed_package_install_falls_back(copy):
