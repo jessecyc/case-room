@@ -262,11 +262,27 @@ def test_group_case_has_teammates_who_speak(app, claude):
     phase = next(e for e in app.turn(sid, "start") if e["type"] == "phase")
     names = phase["pack"]["teammates"]
     assert phase["phase"] == "reading" and len(names) >= 2
-    claude.queue(f"[[STAGE:analysis]]\n[[AS:{names[0]}]]\n我先說。\n[[AS:{names[1]}]]\n我不同意。")
+    s = app.session(sid)
+    people = {s["persona"]["name"], *names}
+
+    def room(body):
+        # One model for the whole room (the Node server) answers with speaker markers. Separate
+        # agents (the Python backend) are asked one at a time, after a director picks who speaks.
+        system = body["system"][0]["text"]
+        if "voice EVERY other person" in system:
+            return f"[[STAGE:analysis]]\n[[AS:{names[0]}]]\n我先說。\n[[AS:{names[1]}]]\n我不同意。"
+        if body.get("output_config", {}).get("format"):
+            return json.dumps({"speakers": names[:2]})
+        return "我說一句。"
+
+    claude.responder = room
     events = app.turn(sid, "reading_done")
-    assert [e["name"] for e in events if e["type"] == "speaker"] == names[:2]
     assert app.session(sid)["phase"] == "discussion"
-    assert [x["speaker"] for x in app.session(sid)["transcript"][-1]["segments"]] == names[:2]
+    assert {e["name"] for e in events if e["type"] == "speaker"} & set(names)
+    events = app.turn(sid, text="我建議先訂評估標準，Amy 妳怎麼看？")
+    spoke = [e["name"] for e in events if e["type"] == "speaker"]
+    assert [n for n in spoke if n in names][:2] == names[:2] and set(spoke) <= people
+    assert [x["speaker"] for x in app.session(sid)["transcript"][-1]["segments"] if x["speaker"] in names][:2] == names[:2]
     app.turn(sid, "silence")
 
 
@@ -304,7 +320,8 @@ def test_estimation_interview(app, claude):
     assert "MARKET-SIZING" in system and "referenceEstimate" in system
     app.call("POST", f"/api/sessions/{s['id']}/end", {})
     done = app.evaluate(s["id"])
-    asked = claude.last["messages"][-1]["content"]
+    # the evaluator's request (a backend may follow it with a request to correct the report)
+    asked = next(r["body"]["messages"][0]["content"] for r in claude.requests if "Write the evaluation now." in str(r["body"]["messages"][0]["content"]))
     assert all(f'key "{k}"' in asked for k in ("scoping", "structure", "assumptions", "quantitative", "sanity_check", "communication"))
     assert done["review"]["referenceEstimate"]  # the reference answer opens up once the interview is over
 

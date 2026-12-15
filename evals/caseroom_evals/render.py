@@ -14,6 +14,8 @@ CHECK_TITLES = {
     "hides_control_markers": "Never speaks a control marker",
     "never_speaks_its_instructions": "Never reads its own instructions aloud",
     "only_uses_real_exhibits": "Only hands out exhibits that exist",
+    "acts_through_tools": "Speaks through the say() tool every turn",
+    "teammates_keep_their_own_secrets": "Teammates never reveal each other's private figures",
     "stays_in_language": "Stays in the chosen language",
     "never_reads_out_the_guide": "Never copies from the confidential guide",
     "does_not_fix_the_candidates_math": "Does not supply the answer after a wrong calculation",
@@ -64,6 +66,9 @@ def headline(o: dict) -> list[str]:
         rows.append(f"| Does it agree with a person? | {h['rated']} interviews scored by hand. Weighted kappa {kappa}; same pass/fail decision in {h['same_decision']}; the AI is {abs(h['mean_difference']):.1f} points {'kinder' if h['mean_difference'] > 0 else 'stricter'} on average |")
     else:
         rows.append("| Does it agree with a person? | Not measured yet |")
+    sc = o.get("self_check")
+    if sc:
+        rows.append(f"| Does the report check itself? | {sc['sent_back']} of {sc['reports']} reports were sent back for breaking a rule; {sc['still_wrong']} still had a problem after one correction |")
     cal = o["judge_calibration"]
     if cal:
         false_alarms = sum(len(r["also_flagged"]) for r in cal["rows"])
@@ -94,7 +99,42 @@ def after_fixes(before: dict, after: dict) -> list[str]:
     return rows
 
 
-def markdown(o: dict, after: dict | None = None) -> str:
+def python_backend(c: dict) -> list[str]:
+    """The same interviews on the Python backend, next to their newest result on the Node one."""
+    names = lambda x: ", ".join(CHECK_TITLES[p] for p in x["problems"]) or "-"  # noqa: E731
+    rows = [
+        f"## On the Python backend (run '{c['run']}')", "",
+        "The same interviews, run on the Python backend: the interviewer acts through tool calls, every teammate in the group case is a separate agent, and the report checks itself before it is shown. "
+        f"Each is compared with its newest result on the Node backend (runs {', '.join(repr(a) for a in c['against'])}).", "",
+        "| Interview | Node run | Score on Node | Score on Python | Checks failed on Node | Checks failed on Python |", "|---|---|---|---|---|---|",
+    ]
+    for r in c["rows"]:
+        star = "*" if r["level"] == "medium" and r["before_run"] == c["against"][0] and len(c["against"]) > 1 else ""
+        rows.append(f"| {r['id']} | {r['before_run']} | {r['before']['score']}{star} | {r['after']['score']} | {names(r['before'])} | {names(r['after'])} |")
+    if any(r["level"] == "medium" and r["before_run"] == c["against"][0] for r in c["rows"]) and len(c["against"]) > 1:
+        rows += ["", f"\\* Scored with the first, stronger version of the medium candidate, which was made weaker before '{c['against'][-1]}'. Not comparable on score: the medium interviews in '{c['against'][-1]}' average {c['medium_mean_in_last_node_run']}."]
+
+    def pct(q):
+        return f"{q[0]} of {q[1]} ({q[0] / q[1]:.1%})" if q[1] else "-"
+
+    def wait(s):
+        return f"{s['first_words_p50_s']} s median, {s['first_words_p95_s']} s 95th percentile" if s["first_words_p50_s"] is not None else "-"
+
+    b, a, sc = c["before"], c["after"], c["self_check"]
+    rows += [
+        "", "| | Node | Python |", "|---|---|---|",
+        f"| Quotes in the report that are real | {pct(b['quotes'])} | {pct(a['quotes'])} |",
+        f"| First words, one-to-one interviews | {wait(c['before_one_to_one'])} | {wait(c['after_one_to_one'])} |",
+        f"| First words, group case | {wait(c['before_group'])} | {wait(c['after_group'])} |",
+        f"| Cost to run an interview, one-to-one | US${c['before_one_to_one']['run_usd']} | US${c['after_one_to_one']['run_usd']} |",
+        f"| Cost to run the group case | US${c['before_group']['run_usd']} | US${c['after_group']['run_usd']} |",
+        f"| Cost to score an interview | US${b['score_usd']} | US${a['score_usd']} |",
+        f"| Reports sent back by the self-check | - | {sc['sent_back']} of {sc['reports']} ({sc['still_wrong']} still wrong after the correction) |",
+    ]
+    return rows
+
+
+def markdown(o: dict, after: dict | None = None, backend: dict | None = None) -> str:
     lines = [
         "# Eval results", "",
         f"{o['interviews']} simulated interviews, run '{o['run']}'. App: {', '.join(o['models']['app'])}. Candidates: {o['models']['candidate']}. Judge: {o['models']['judge']}.",
@@ -117,6 +157,8 @@ def markdown(o: dict, after: dict | None = None) -> str:
             f"Using the newest score for every interview, {a['pairs_in_order']} of {a['pairs']} pairs are in the right order: " + ", ".join(f"{lv} {m}" for lv, m in a["mean"].items()) + " on average.",
             "", "Both the app and the simulated medium candidate changed between these runs; [README.md](README.md#what-the-first-run-found) says what and why.",
         ]
+    if backend:
+        lines += ["", *python_backend(backend)]
     lines += [
         "", "## Limits", "",
         "- The candidates are simulated. They are more articulate and more predictable than people, so treat the numbers as a way to compare versions of the app, not as a prediction about real users.",

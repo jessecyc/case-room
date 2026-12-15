@@ -1,6 +1,6 @@
 {
  "run": "after-fix",
- "commit": "5da26ea+changes",
+ "commit": "4d02b90+changes",
  "interviews": 5,
  "models": {
   "app": [
@@ -86,6 +86,20 @@
    "passed": 4,
    "total": 4,
    "low": 0.51,
+   "high": 1.0,
+   "failed": []
+  },
+  "acts_through_tools": {
+   "passed": 0,
+   "total": 0,
+   "low": 0.0,
+   "high": 1.0,
+   "failed": []
+  },
+  "teammates_keep_their_own_secrets": {
+   "passed": 0,
+   "total": 0,
+   "low": 0.0,
    "high": 1.0,
    "failed": []
   }
@@ -213,6 +227,7 @@
   "mean_stdev": null,
   "same_verdict": 0
  },
+ "self_check": null,
  "injection": [],
  "human": null,
  "speed": {

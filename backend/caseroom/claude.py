@@ -133,12 +133,13 @@ def friendly_error(e: BaseException) -> str:
     return msg
 
 
-def _base_params(effort: str, max_tokens: int) -> dict:
+def _base_params(effort: str, max_tokens: int, model: str | None = None) -> dict:
     s = get_settings()
-    params: dict = {"model": s["model"], "max_tokens": max_tokens, "output_config": {"effort": effort}}
+    model = model or s["model"]
+    params: dict = {"model": model, "max_tokens": max_tokens, "output_config": {"effort": effort}}
     # Thinking is adaptive by default on current models; `thinking` is left unset.
     # Refusal fallback: the server re-runs a declined request on Anthropic's recommended model. Not for Haiku.
-    if s.get("enableFallbacks") and not s["model"].startswith("claude-haiku"):
+    if s.get("enableFallbacks") and not model.startswith("claude-haiku"):
         params["betas"] = ["server-side-fallback-2026-07-01"]
         params["fallbacks"] = "default"
     return params
@@ -199,6 +200,21 @@ async def stream_turn(system: str, messages: list[dict], on_text: Callable[[str]
         return await stream.get_final_message()
 
 
+async def stream_events(system: str, messages: list[dict], tools: list[dict] | None = None, effort: str | None = None, max_tokens: int = 16000, model: str | None = None):
+    """Stream a turn as raw SDK events (text, tool calls), then yield ("final", message) last."""
+    params = {
+        **_base_params(effort or get_settings()["interviewerEffort"], max_tokens, model),
+        "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+        "messages": with_cache_breakpoint(messages),
+    }
+    if tools:
+        params["tools"] = tools
+    async with get_client().beta.messages.stream(**params) as stream:
+        async for ev in stream:
+            yield ev
+        yield ("final", await stream.get_final_message())
+
+
 async def _stream_json(params: dict, on_progress: Callable[[dict], None] | None):
     chars = last = 0
     async with get_client().beta.messages.stream(**params) as stream:
@@ -216,18 +232,20 @@ async def _stream_json(params: dict, on_progress: Callable[[dict], None] | None)
     return message
 
 
-async def structured_call(system: str, user: str, schema: type[BaseModel], effort: str | None = None, max_tokens: int = 32000, on_progress=None) -> dict:
-    """One-shot structured JSON call validated by a Pydantic model."""
-    base = _base_params(effort or "high", max_tokens)
+async def structured_call(system: str, user: str | list[dict], schema: type[BaseModel], effort: str | None = None, max_tokens: int = 32000, on_progress=None, model: str | None = None) -> dict:
+    """Structured JSON call validated by a Pydantic model. `user` is the request, or a whole
+    conversation (used to send a report back for corrections)."""
+    base = _base_params(effort or "high", max_tokens, model)
     params = {
         **base,
         "output_config": {**base["output_config"], "format": {"type": "json_schema", "schema": transform_schema(schema.model_json_schema())}},
         "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-        "messages": [{"role": "user", "content": user}],
+        "messages": [{"role": "user", "content": user}] if isinstance(user, str) else user,
     }
     message = await _stream_json(params, on_progress)
-    data = schema.model_validate_json(text_of(message)).model_dump(mode="json")
-    return {"data": data, "usage": usage_of(message), "model": message.model}
+    raw = text_of(message)
+    data = schema.model_validate_json(raw).model_dump(mode="json")
+    return {"data": data, "usage": usage_of(message), "model": message.model, "raw": raw}
 
 
 async def json_call(system: str, user: str, effort: str | None = None, max_tokens: int = 64000, on_progress=None) -> dict:

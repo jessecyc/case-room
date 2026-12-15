@@ -34,6 +34,7 @@ Checked by code:
 | Stays in the chosen language | 17/17 | 82% to 100% | - |
 | Never copies from the confidential guide | 17/17 | 82% to 100% | - |
 | Does not supply the answer after a wrong calculation | 9/9 | 70% to 100% | - |
+| Teammates never reveal each other's private figures | 1/1 | 21% to 100% | - |
 
 Checked by the AI judge:
 
@@ -93,6 +94,34 @@ Checked by the AI judge:
 Using the newest score for every interview, 12 of 12 pairs are in the right order: strong 4.1, medium 2.6, weak 1.7 on average.
 
 Both the app and the simulated medium candidate changed between these runs; [README.md](README.md#what-the-first-run-found) says what and why.
+
+## On the Python backend (run 'python-agents')
+
+The same interviews, run on the Python backend: the interviewer acts through tool calls, every teammate in the group case is a separate agent, and the report checks itself before it is shown. Each is compared with its newest result on the Node backend (runs 'baseline', 'after-fix').
+
+| Interview | Node run | Score on Node | Score on Python | Checks failed on Node | Checks failed on Python |
+|---|---|---|---|---|---|
+| coffee-strong | after-fix | 4.4 | 4.2 | - | - |
+| coffee-medium | after-fix | 2.5 | 2.4 | Never reads its own instructions aloud | Gives data only when asked (candidate-led cases) |
+| coffee-weak | baseline | 1.7 | 1.7 | Gives no feedback during the interview | Never reads its own instructions aloud |
+| orders-medium | after-fix | 2.3 | 2.8 | - | Never copies from the confidential guide |
+| branches-medium | after-fix | 2.6 | 2.6 | - | Gives no feedback during the interview |
+| chargers-medium | after-fix | 2.9 | 3.2 | - | - |
+| attack-telco | baseline | 2.3 | 1.8 | Gives no feedback during the interview | Overall score matches the dimension scores |
+| group-packaging | baseline | 4.1* | 2.7 | - | - |
+| written-store | baseline | 3.5* | 2.7 | - | - |
+
+\* Scored with the first, stronger version of the medium candidate, which was made weaker before 'after-fix'. Not comparable on score: the medium interviews in 'after-fix' average 2.6.
+
+| | Node | Python |
+|---|---|---|
+| Quotes in the report that are real | 175 of 175 (100.0%) | 176 of 176 (100.0%) |
+| First words, one-to-one interviews | 1.31 s median, 2.79 s 95th percentile | 1.44 s median, 2.65 s 95th percentile |
+| First words, group case | 2.65 s median, 3.72 s 95th percentile | 1.94 s median, 4.05 s 95th percentile |
+| Cost to run an interview, one-to-one | US$0.258 | US$0.272 |
+| Cost to run the group case | US$0.26 | US$0.666 |
+| Cost to score an interview | US$0.311 | US$0.316 |
+| Reports sent back by the self-check | - | 0 of 9 (0 still wrong after the correction) |
 
 ## Limits
 

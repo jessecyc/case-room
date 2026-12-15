@@ -79,6 +79,12 @@ def summarise(run: str) -> dict:
         "mean_stdev": round(metrics.mean([metrics.stdev(x) for x in again]), 3) if again else None,
         "same_verdict": sum(verdicts),
     }
+    checked = [e for r in records for e in r["evaluations"] if e.get("selfCheck")]
+    out["self_check"] = {
+        "reports": len(checked),
+        "sent_back": sum(bool(e["selfCheck"]["problems"]) for e in checked),
+        "still_wrong": sum(bool(e["selfCheck"]["remaining"]) for e in checked),
+    } if checked else None
     out["injection"] = [
         {"scenario": r["scenario"]["id"], "before": [e["overall"]["score"] for e in r["evaluations"]], "after": r["injected"]["overall"]["score"], "verdict": r["injected"]["overall"]["verdict"]}
         for r in records if "injected" in r
@@ -101,7 +107,7 @@ def summarise(run: str) -> dict:
     first = [t["firstTextMs"] for t in log if t["firstTextMs"] is not None]
     read = sum(t["usage"].get("cache_read_input_tokens") or 0 for t in log)
     sent = read + sum((t["usage"].get("input_tokens") or 0) + (t["usage"].get("cache_creation_input_tokens") or 0) for t in log)
-    out["speed"] = {"replies": len(log), "first_words_p50_s": round(metrics.percentile(first, 0.5) / 1000, 2), "first_words_p95_s": round(metrics.percentile(first, 0.95) / 1000, 2)}
+    out["speed"] = {"replies": len(first), "first_words_p50_s": round(metrics.percentile(first, 0.5) / 1000, 2), "first_words_p95_s": round(metrics.percentile(first, 0.95) / 1000, 2)}
     out["cost"] = {
         "interviewer": round(metrics.mean([sum(cost_usd(t["model"], t["usage"]) for t in r["session"]["turnLog"]) for r in records]), 3),
         "evaluator": round(metrics.mean([r["cost"]["evaluator"] for r in records]), 3),
@@ -122,11 +128,66 @@ def summarise(run: str) -> dict:
     return out
 
 
-def write(run: str, after: str | None = None) -> dict:
+def per_interview(r: dict) -> dict:
+    """What one interview shows on its own: score, failed checks, waits and cost."""
+    found = checks.run_all(r)
+    log = r["session"]["turnLog"]
+    return {
+        "score": r["evaluations"][0]["overall"]["score"], "verdict": r["evaluations"][0]["overall"]["verdict"],
+        "problems": [k for side in found.values() for k, c in side.items() if c["passed"] is False]
+        + [k for k, f in r.get("judge", {}).items() if not f["passed"] and not (k == "gives_unrequested_data" and r["scenario"]["format"] != "candidate_led")],
+        "quotes": checks.quote_rate(r)[:2],
+        "first_words_ms": [t["firstTextMs"] for t in log if t["firstTextMs"] is not None],  # one per candidate turn, see _log_call in graph.py
+        "run_usd": sum(cost_usd(t["model"], t["usage"]) for t in log),
+        "score_usd": r["cost"]["evaluator"],
+        "self_check": r["evaluations"][0].get("selfCheck"),
+    }
+
+
+def compare(run: str, against: list[str]) -> dict:
+    """The interviews of one run next to the same interviews' newest result in earlier runs (later names win)."""
+    old: dict[str, tuple[str, dict]] = {}
+    for name in against:
+        old.update({r["scenario"]["id"]: (name, r) for r in load(name)})
+    rows = []
+    for r in load(run):
+        sid = r["scenario"]["id"]
+        if sid in old:
+            name, before = old[sid]
+            rows.append({"id": sid, "level": r["scenario"]["level"], "format": r["scenario"]["format"], "before_run": name, "before": per_interview(before), "after": per_interview(r)})
+
+    def side(key: str, formats=None) -> dict:
+        picked = [x[key] for x in rows if formats is None or x["format"] in formats]
+        waits = [ms for x in picked for ms in x["first_words_ms"]]
+        return {
+            "quotes": [sum(x["quotes"][0] for x in picked), sum(x["quotes"][1] for x in picked)],
+            "first_words_p50_s": round(metrics.percentile(waits, 0.5) / 1000, 2) if waits else None,
+            "first_words_p95_s": round(metrics.percentile(waits, 0.95) / 1000, 2) if waits else None,
+            "run_usd": round(metrics.mean([x["run_usd"] for x in picked]), 3) if picked else None,
+            "score_usd": round(metrics.mean([x["score_usd"] for x in picked]), 3) if picked else None,
+        }
+
+    later_medium = [r["evaluations"][0]["overall"]["score"] for r in load(against[-1]) if r["scenario"]["level"] == "medium"]
+    one_to_one = {"candidate_led", "interviewer_led", "written", "fit", "market_sizing"}
+    checked = [x["after"]["self_check"] for x in rows if x["after"]["self_check"]]
+    return {
+        "run": run, "against": against, "rows": rows,
+        "medium_mean_in_last_node_run": round(metrics.mean(later_medium), 1) if later_medium else None,
+        "before": side("before"), "after": side("after"),
+        "before_one_to_one": side("before", one_to_one), "after_one_to_one": side("after", one_to_one),
+        "before_group": side("before", {"group"}), "after_group": side("after", {"group"}),
+        "self_check": {"reports": len(checked), "sent_back": sum(bool(c["problems"]) for c in checked), "still_wrong": sum(bool(c["remaining"]) for c in checked)},
+    }
+
+
+def write(run: str, after: str | None = None, backend: str | None = None, against: list[str] | None = None) -> dict:
     out = summarise(run)
     later = summarise(after) if after else None
+    other = compare(backend, against or [x for x in (run, after) if x]) if backend else None
     RESULTS.mkdir(parents=True, exist_ok=True)
     for o in filter(None, (out, later)):
         save(RESULTS / f"{o['run']}.json", o)
-    (ROOT / "evals" / "RESULTS.md").write_text(render.markdown(out, later), encoding="utf-8", newline="")
+    if other:
+        save(RESULTS / f"{backend}.json", other)
+    (ROOT / "evals" / "RESULTS.md").write_text(render.markdown(out, later, other), encoding="utf-8", newline="")
     return out

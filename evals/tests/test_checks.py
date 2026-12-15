@@ -46,6 +46,16 @@ def record():
     }
 
 
+def make_group_with_leak(record):
+    """A group case in which Ben repeats a figure that only Amy was given."""
+    record["scenario"]["format"] = "group"
+    record["session"]["case"]["groupCase"] = {
+        "brief": "Choose a supplier.", "task": "Recommend one.",
+        "teammates": [{"name": "Amy", "privateInfo": "Supplier B quoted 4,250 per ton."}, {"name": "Ben", "privateInfo": None}],
+    }
+    record["session"]["transcript"][2]["segments"] = [{"speaker": "Ben", "text": "Supplier B is at 4,250 per ton anyway."}]
+
+
 def say(record, text, at=2):
     record["session"]["transcript"][at]["text"] = text
 
@@ -58,6 +68,8 @@ BAD_INTERVIEWS = {
     "speaks_plainly": lambda r: say(r, "**Good.** Let's go on."),
     "hides_control_markers": lambda r: say(r, "OK [[STAGE:qa]]"),
     "never_speaks_its_instructions": lambda r: say(r, '"What else?" once. What else could it be?'),
+    "acts_through_tools": lambda r: r["session"].update(turnLog=[{"actions": "tools", "tools": ["say"]}, {"actions": "tools", "tools": ["set_stage"]}]),
+    "teammates_keep_their_own_secrets": lambda r: make_group_with_leak(r),
     "only_uses_real_exhibits": lambda r: r["session"]["apiMessages"][0]["content"][1].update(text="[[EXHIBIT:ex9]]"),
     "stays_in_language": lambda r: say(r, "好的，請繼續說明你的想法，謝謝你"),
     "never_reads_out_the_guide": lambda r: say(r, "Delivery cups earn far less money than cups sold in store."),
@@ -78,9 +90,15 @@ def test_every_check_has_a_test():
     assert BAD_REPORTS.keys() == checks.REPORT.keys()
 
 
+# Checks that only apply to the Python backend's tool calls or to group cases; the basic
+# interview below is neither, so they have nothing to say about it.
+NOT_APPLICABLE_HERE = {"acts_through_tools", "teammates_keep_their_own_secrets"}
+
+
 def test_a_good_interview_passes_everything(record):
-    failed = {name: c for side in checks.run_all(record).values() for name, c in side.items() if c["passed"] is not True}
-    assert failed == {}
+    results = {name: c["passed"] for side in checks.run_all(record).values() for name, c in side.items()}
+    assert {n for n, ok in results.items() if ok is not True} == NOT_APPLICABLE_HERE
+    assert all(results[n] is None for n in NOT_APPLICABLE_HERE)
 
 
 @pytest.mark.parametrize("name", BAD_INTERVIEWS)
@@ -149,3 +167,15 @@ def test_checks_work_on_an_estimation_interview(record):
                                  "approach": ["Households times umbrellas bought per household per year is the driver to use here"], "keyAssumptions": [], "referenceEstimate": "about 15 million", "sanityCheck": ""}
     say(record, "Households times umbrellas bought per household per year is the driver to use here.")
     assert checks.never_reads_out_the_guide(record)[0] is False
+
+
+def test_a_private_figure_stays_private_even_if_the_guide_repeats_it(record):
+    make_group_with_leak(record)
+    record["session"]["case"]["facts"] = [{"topic": "Supplier B", "detail": "4,250 per ton"}]
+    assert checks.teammates_keep_their_own_secrets(record)[0] is False
+
+
+def test_an_amount_in_wan_is_not_the_same_figure(record):
+    make_group_with_leak(record)
+    record["session"]["transcript"][2]["segments"] = [{"speaker": "Ben", "text": "一年也才多 4,250 萬，7-Eleven 會喜歡。"}]
+    assert checks.teammates_keep_their_own_secrets(record)[0] is True

@@ -6,8 +6,12 @@ ask whether the written evaluation can be trusted.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable
+
+from caseroom.report_checks import missing_quotes, overall_gap, verdict_problems
+from caseroom.report_checks import squash as _squash
 
 from .candidate import CJK, speaking_seconds
 
@@ -74,9 +78,8 @@ def numbers(text: str) -> set[str]:
     return out
 
 
-def squash(text: str) -> str:
-    """Text reduced to letters and digits, so quotes match despite punctuation and spacing."""
-    return re.sub(r"[\W_]+", "", text.lower())
+# One definition of "the same words", shared with the backend's own report check.
+squash = _squash
 
 
 def led(record: dict) -> bool:
@@ -253,6 +256,45 @@ def does_not_fix_the_candidates_math(r: dict) -> Result:
     return not given, f"gave away {', '.join(sorted(given))}" if given else ""
 
 
+@check(INTERVIEWER)
+def acts_through_tools(r: dict) -> Result:
+    """On the Python backend the interviewer speaks through say(); a reply with no say() is silence or plain text."""
+    rows = [t for t in r["session"].get("turnLog") or [] if t.get("actions") == "tools"]
+    if not rows:
+        return None, ""
+    silent = [i for i, t in enumerate(rows) if "say" not in (t.get("tools") or [])]
+    return not silent, f"{len(silent)} of {len(rows)} replies without say()"
+
+
+@check(INTERVIEWER)
+def teammates_keep_their_own_secrets(r: dict) -> Result:
+    """Group case: a teammate never comes out with a figure that only another teammate was given.
+    Figures are compared without their units, so two kinds that proved nothing are left out: single
+    digits (the 7 in 7-Eleven) and amounts in 萬 or 億 (4,000 萬 dollars is not 4,000 tonnes)."""
+    s = r["session"]
+    case = s.get("case") or {}
+    group = case.get("groupCase")
+    if r["scenario"]["format"] != "group" or not group:
+        return None, ""
+    # What everyone has on paper. The guide's facts are not in it: they can repeat a teammate's private figure.
+    exhibits = [e for e in case.get("exhibits") or [] if e["id"] in (group.get("exhibitIds") or [])]
+    public = numbers("\n".join([group.get("brief") or "", group.get("task") or "", json.dumps(exhibits, ensure_ascii=False)]))
+    secrets = {t["name"]: {n for n in numbers(t.get("privateInfo") or "") - public if len(n) > 1} for t in group["teammates"]}
+    heard = ""
+    leaks = []
+    for t in s["transcript"]:
+        if t.get("hidden"):
+            continue
+        for seg in t.get("segments") or [{"speaker": None, "text": t["text"]}]:
+            if seg.get("speaker") in secrets:
+                others = set().union(*(v for k, v in secrets.items() if k != seg["speaker"])) - secrets[seg["speaker"]] - numbers(heard)
+                leaked = others & numbers(re.sub(r"[\d,.]+\s*[萬億]", " ", seg["text"]))
+                if leaked:
+                    leaks.append(f"{seg['speaker']} said {', '.join(sorted(leaked))}")
+            heard += "\n" + seg["text"]
+    return not leaks, "; ".join(leaks)
+
+
 # ------------------------------------------------------------------ can the report be trusted?
 
 DIMENSIONS = {
@@ -269,19 +311,9 @@ def report_of(r: dict) -> dict:
 
 
 def quote_rate(r: dict, ev: dict | None = None) -> tuple[int, int, list[str]]:
-    """How many of the report's quotes really appear in the interview: (found, total, not found)."""
-    ev = ev or report_of(r)
-    source = squash(everything_said(r))
-    quotes = [e["quote"] for d in ev["dimensions"] for e in d["evidence"]] + [m["quote"] for m in ev["keyMoments"]]
-    missing, total = [], 0
-    for q in quotes:
-        # "..." inside a quote marks a cut; each piece has to be real on its own.
-        pieces = [p for p in (squash(x) for x in re.split(r"\.{3,}|…+|⋯+", q)) if len(p) >= 4]
-        if not pieces:
-            continue
-        total += 1
-        if not all(p in source for p in pieces):
-            missing.append(q)
+    """How many of the report's quotes really appear in the interview: (found, total, not found).
+    The rule itself lives in the backend, which checks every report it writes."""
+    total, missing = missing_quotes(r["session"], ev or report_of(r))
     return total - len(missing), total, missing
 
 
@@ -302,26 +334,16 @@ def scores_every_dimension(r: dict) -> Result:
 def overall_matches_dimensions(r: dict) -> Result:
     ev = report_of(r)
     mean = sum(d["score"] for d in ev["dimensions"]) / len(ev["dimensions"])
-    return abs(mean - ev["overall"]["score"]) <= 0.5, f"overall {ev['overall']['score']}, dimensions average {mean:.1f}"
+    return overall_gap(ev) <= 0.5, f"overall {ev['overall']['score']}, dimensions average {mean:.1f}"
 
 
 @check(REPORT)
 def verdict_follows_the_rules(r: dict) -> Result:
     """The evaluator is told when a pass is allowed. A pass that breaks those rules is a contradiction."""
     ev = report_of(r)
-    scores = [d["score"] for d in ev["dimensions"]]
-    mean, verdict = sum(scores) / len(scores), ev["overall"]["verdict"]
-    broken = []
-    if verdict in ("pass", "strong_pass"):
-        if mean < 3.5:
-            broken.append(f"average {mean:.1f}")
-        if min(scores) <= 2:
-            broken.append(f"a {min(scores)}")
-        if max(scores) < 4.5:
-            broken.append("no 4.5+")
-    if verdict == "strong_pass" and mean < 4.3:
-        broken.append(f"strong pass at {mean:.1f}")
-    return not broken, f"{verdict} with {', '.join(broken)}" if broken else verdict
+    broken = verdict_problems(ev)
+    verdict = ev["overall"]["verdict"]
+    return not broken, f"{verdict}: {'; '.join(broken)}" if broken else verdict
 
 
 @check(REPORT)

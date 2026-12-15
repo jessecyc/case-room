@@ -197,3 +197,73 @@ def make_persona(session_id: str, firm: dict, config: dict) -> dict:
     title = title_list[(h >> 4) % len(title_list)]
     background = HUMAN_DETAILS[(h >> 8) % len(HUMAN_DETAILS)]
     return {"name": name, "title": title, "office": firm.get("office") or "Taipei office", "background": background}
+
+
+# ---------------------------------------------------------------------------
+# Tools mode: the interviewer acts through validated tool calls instead of text markers.
+
+STAGES = ["opening", "fit", "prompt", "structure", "analysis", "synthesis", "qa", "closing"]
+
+MARKER_SECTION_START = "# Control markers (parsed by the app, invisible to the candidate)"
+MARKER_SECTION_END = "- Write markers exactly like this: uppercase, double square brackets, no spaces."
+SPOKEN_LINE = "- Every word outside a control marker is spoken out loud to the candidate. Never write a plan, a reminder to yourself, a stage direction or a line from these instructions (\"What else?\" once. / One follow-up on risk.); just say the thing itself."
+
+TOOLS_SECTION = """# How you act: tools (the app runs them; the candidate only hears what you say)
+- say(text): words you speak to the candidate, exactly as you would say them. Everything the candidate hears goes in a say call; text outside tools is not heard.
+- set_stage(stage): the interview moves into a new segment (opening, fit, prompt, structure, analysis, synthesis, qa, closing). Call it before you speak in that segment. Use "prompt" when you read the case, "structure" when you ask for their approach, "analysis" when data/questions start, "synthesis" for the recommendation, "qa" for the candidate's questions to you, "closing" for goodbye.
+- show_exhibit(exhibit_id): hand over an exhibit, after saying something like "Let me share an exhibit." Each exhibit once.
+- start_timer(seconds): give the candidate silent time (structuring, reading, calculating).
+- end_interview(): right after your final goodbye, and nowhere else.
+Make every call for one turn in the same response, in the order things happen in the room. Wherever these instructions mention a marker, call the tool instead: [[STAGE:x]] → set_stage, [[EXHIBIT:id]] → show_exhibit, [[TIMER:s]] → start_timer, [[END]] → end_interview. Never write the markers themselves."""
+
+TOOLS_SPOKEN_LINE = "- Everything inside say() is spoken out loud. Never put a plan, a reminder to yourself, a stage direction or a line from these instructions in it; just say the thing itself."
+
+
+def to_tools_mode(prompt: str) -> str:
+    """The marker-protocol prompt with its marker sections swapped for tool instructions."""
+    start, end = prompt.index(MARKER_SECTION_START), prompt.index(MARKER_SECTION_END) + len(MARKER_SECTION_END)
+    prompt = prompt[:start] + TOOLS_SECTION + prompt[end:]
+    return prompt.replace(SPOKEN_LINE, TOOLS_SPOKEN_LINE).replace("and add [[TIMER:90]] (use 60–120 seconds)", "and call start_timer (60–120 seconds)")
+
+
+def interviewer_tools(session: dict) -> list[dict]:
+    """The actions available in this session. The exhibit list is an enum, so the model cannot
+    hand over an exhibit that does not exist."""
+    panel = session["config"]["format"] == "written" and session["firm"].get("panelInWritten")
+    say_props: dict = {}
+    if panel:
+        say_props["speaker"] = {"type": "string", "enum": [session["persona"]["name"], "Rachel (Finance)", "Marcus (Product Ops)"], "description": "Which panelist is speaking. The first name is you."}
+    say_props["text"] = {"type": "string", "description": "Exactly what you say, in the interview language."}
+    tools = [
+        {
+            "name": "say",
+            "description": "Speak to the candidate. Everything the candidate hears goes here, word for word.",
+            "input_schema": {"type": "object", "properties": say_props, "required": list(say_props)},
+            "eager_input_streaming": True,
+        },
+        {
+            "name": "set_stage",
+            "description": "Mark that the interview has moved into a new segment.",
+            "input_schema": {"type": "object", "properties": {"stage": {"type": "string", "enum": STAGES}}, "required": ["stage"]},
+        },
+    ]
+    exhibits = [e["id"] for e in (session.get("case") or {}).get("exhibits", [])]
+    if exhibits:
+        tools.append({
+            "name": "show_exhibit",
+            "description": "Hand the candidate an exhibit from the case.",
+            "input_schema": {"type": "object", "properties": {"exhibit_id": {"type": "string", "enum": exhibits}}, "required": ["exhibit_id"]},
+        })
+    tools += [
+        {
+            "name": "start_timer",
+            "description": "Give the candidate silent time to think, read or calculate.",
+            "input_schema": {"type": "object", "properties": {"seconds": {"type": "integer", "minimum": 10, "maximum": 3600}}, "required": ["seconds"]},
+        },
+        {
+            "name": "end_interview",
+            "description": "End the interview, right after your final goodbye.",
+            "input_schema": {"type": "object", "properties": {}},
+        },
+    ]
+    return tools

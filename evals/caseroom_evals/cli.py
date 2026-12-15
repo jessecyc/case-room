@@ -59,6 +59,7 @@ def main() -> None:
             c.add_argument("--no-injection", action="store_true")
         if name == "report":
             c.add_argument("--after", help="a later run of some of the same interviews, shown next to this one")
+            c.add_argument("--backend", help="a run of some of the same interviews on the Python backend, compared with the newest Node result")
 
     hand = sub.add_parser("rate", help="score interviews by hand in the browser (free)")
     hand.add_argument("--name", default="baseline")
@@ -82,7 +83,7 @@ def main() -> None:
     elif a.command == "rescore":
         rescoring.rescore(a.name, a.scenarios, a.cap, a.times, not a.no_injection, log)
     elif a.command == "report":
-        report.write(a.name, a.after)
+        report.write(a.name, a.after, a.backend)
         log(f"wrote {report.RESULTS / a.name}.json")
     elif a.command == "rate":
         rate.serve(a.name, open_browser=not a.no_browser)
